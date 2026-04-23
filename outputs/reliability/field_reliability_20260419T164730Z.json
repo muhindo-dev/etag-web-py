@@ -1,0 +1,313 @@
+{
+  "period": {
+    "start_date": "2024-11-09",
+    "end_date": "2025-11-09",
+    "days": 365
+  },
+  "summary": {
+    "operators_scored": 2,
+    "operator_grade_distribution": {
+      "excellent": 1,
+      "good": 0,
+      "fair": 1,
+      "poor": 0
+    },
+    "overall_sync_success_rate_pct": 82.61,
+    "total_submissions_analyzed": 23,
+    "total_sync_failures": 4,
+    "workflow_types_scored": 16,
+    "overall_event_error_rate_pct": 0.0,
+    "riskiest_workflow": "Pregnancy check",
+    "operators_with_event_data": 10
+  },
+  "operator_scorecards": [
+    {
+      "user_id": 1,
+      "total_submissions": 13,
+      "synced": 9,
+      "failed": 4,
+      "pending": 0,
+      "success_rate_pct": 69.23,
+      "failure_rate_pct": 30.77,
+      "distinct_change_types": 5,
+      "top_failed_change_type": "change_dob",
+      "reliability_grade": "fair"
+    },
+    {
+      "user_id": 777,
+      "total_submissions": 10,
+      "synced": 10,
+      "failed": 0,
+      "pending": 0,
+      "success_rate_pct": 100.0,
+      "failure_rate_pct": 0.0,
+      "distinct_change_types": 4,
+      "top_failed_change_type": null,
+      "reliability_grade": "excellent"
+    }
+  ],
+  "workflow_scorecards": [
+    {
+      "event_type": "Pregnancy check",
+      "total_events": 3,
+      "error_events": 1,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 33.33,
+      "success_rate_pct": 66.67,
+      "reliability_grade": "fair"
+    },
+    {
+      "event_type": "Milking",
+      "total_events": 16126,
+      "error_events": 0,
+      "farms_affected": 5,
+      "operators_involved": 5,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Roll call",
+      "total_events": 4886,
+      "error_events": 0,
+      "farms_affected": 1,
+      "operators_involved": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Batch Treatment",
+      "total_events": 2492,
+      "error_events": 0,
+      "farms_affected": 1,
+      "operators_involved": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Ownership Transfer",
+      "total_events": 154,
+      "error_events": 0,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Weight check",
+      "total_events": 143,
+      "error_events": 0,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Treatment",
+      "total_events": 39,
+      "error_events": 0,
+      "farms_affected": 3,
+      "operators_involved": 3,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Abortion",
+      "total_events": 7,
+      "error_events": 0,
+      "farms_affected": 3,
+      "operators_involved": 3,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Weaning",
+      "total_events": 6,
+      "error_events": 0,
+      "farms_affected": 3,
+      "operators_involved": 3,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Calving",
+      "total_events": 4,
+      "error_events": 0,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Disease test",
+      "total_events": 3,
+      "error_events": 0,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Service",
+      "total_events": 3,
+      "error_events": 0,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Test conducted",
+      "total_events": 3,
+      "error_events": 0,
+      "farms_affected": 3,
+      "operators_involved": 3,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Vaccination",
+      "total_events": 2,
+      "error_events": 0,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Sample taken",
+      "total_events": 2,
+      "error_events": 0,
+      "farms_affected": 2,
+      "operators_involved": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    },
+    {
+      "event_type": "Sample result",
+      "total_events": 1,
+      "error_events": 0,
+      "farms_affected": 1,
+      "operators_involved": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "reliability_grade": "excellent"
+    }
+  ],
+  "operator_event_attribution": [
+    {
+      "user_id": 709,
+      "total_events": 17,
+      "error_events": 1,
+      "distinct_event_types": 10,
+      "farms_served": 2,
+      "error_rate_pct": 5.88,
+      "success_rate_pct": 94.12,
+      "event_reliability_grade": "good"
+    },
+    {
+      "user_id": 777,
+      "total_events": 23029,
+      "error_events": 0,
+      "distinct_event_types": 10,
+      "farms_served": 2,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 5698,
+      "total_events": 720,
+      "error_events": 0,
+      "distinct_event_types": 2,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 873,
+      "total_events": 73,
+      "error_events": 0,
+      "distinct_event_types": 1,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 22268,
+      "total_events": 13,
+      "error_events": 0,
+      "distinct_event_types": 2,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 1012,
+      "total_events": 9,
+      "error_events": 0,
+      "distinct_event_types": 1,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 1098,
+      "total_events": 8,
+      "error_events": 0,
+      "distinct_event_types": 6,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 21894,
+      "total_events": 3,
+      "error_events": 0,
+      "distinct_event_types": 2,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 1,
+      "total_events": 1,
+      "error_events": 0,
+      "distinct_event_types": 1,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    },
+    {
+      "user_id": 772,
+      "total_events": 1,
+      "error_events": 0,
+      "distinct_event_types": 1,
+      "farms_served": 1,
+      "error_rate_pct": 0.0,
+      "success_rate_pct": 100.0,
+      "event_reliability_grade": "excellent"
+    }
+  ]
+}

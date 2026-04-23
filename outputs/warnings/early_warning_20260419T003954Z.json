@@ -1,0 +1,1417 @@
+{
+  "generated_at": "2026-04-19T00:39:54.948803+00:00",
+  "total_warnings": 100,
+  "critical_count": 0,
+  "high_count": 1,
+  "medium_count": 0,
+  "low_count": 99,
+  "inputs": {
+    "anomaly_report": "anomaly_report_20260419T000735Z.json",
+    "disease_risk": "disease_risk_20260419T003954Z.json",
+    "quality_scorecard": "quality_scorecard_20260418T235825Z.json"
+  },
+  "warnings": [
+    {
+      "farm_id": 186,
+      "warning_score": 63.52,
+      "warning_level": "high",
+      "disease_risk_probability": 0.5008,
+      "anomaly_signal_count": 5,
+      "top_anomaly_severity": "high",
+      "quality_penalty": 6.61,
+      "inactivity_days": 0,
+      "trigger_reasons": [
+        "5 anomaly signal(s)",
+        "elevated disease baseline risk",
+        "Activity surge: 791 events vs normal 65\u201369"
+      ],
+      "recommended_action": "Schedule inspection and targeted intervention this week"
+    },
+    {
+      "farm_id": 309,
+      "warning_score": 15.36,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3821,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 24122,
+      "warning_score": 14.95,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3825,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 103,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23571,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23569,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23570,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16893,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 14041,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16778,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 12536,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 12933,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 13154,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23468,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16892,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 12677,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23352,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16918,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23619,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23622,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 14575,
+      "warning_score": 13.92,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3407,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 22405,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 9562,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 14242,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16898,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 21208,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23615,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23616,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23617,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23618,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23624,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 19653,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 19622,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 20375,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 14301,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16777,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 14574,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 24145,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3406,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 9666,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23353,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16897,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 6122,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 21131,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 24146,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 788,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16772,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 20376,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 6482,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 388,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 19552,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 20933,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 20466,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 6483,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 449,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 541,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3405,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 4189,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 1372,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 42,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 4244,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 4292,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 793,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 1491,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23370,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 5450,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 13157,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 9647,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 7515,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 24148,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16896,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16894,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 14100,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 80,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 7666,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23375,
+      "warning_score": 13.91,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3404,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 1499,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 7357,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 7740,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 24150,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 7788,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 13174,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 5287,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 6319,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23611,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23612,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23623,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16754,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 14104,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 16895,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 3329,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 13358,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 17273,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 19842,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3403,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 22764,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 8066,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 19587,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 3142,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 12230,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 15795,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 133,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 125,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    },
+    {
+      "farm_id": 23726,
+      "warning_score": 13.9,
+      "warning_level": "low",
+      "disease_risk_probability": 0.3402,
+      "anomaly_signal_count": 0,
+      "top_anomaly_severity": "low",
+      "quality_penalty": 6.61,
+      "inactivity_days": 180,
+      "trigger_reasons": [
+        "extended inactivity window"
+      ],
+      "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+    }
+  ]
+}

@@ -1,0 +1,1385 @@
+{
+  "generated_at": "2026-04-19T01:39:00.519564+00:00",
+  "days_back": 30,
+  "summary": {
+    "status_level": "healthy",
+    "anchor_date": "2025-10-29",
+    "narrative_summary": "Milk production this week: 0.0L (\u2192 flat). Active farms: 1/24044. Data quality alert: events table(s) rated Poor \u2014 cleanup recommended. No high-severity anomalies detected this period.",
+    "farms_scored": 24044,
+    "warnings_total": 50,
+    "warnings_high": 1,
+    "disease_high_risk_farms": 0,
+    "mortality_high_risk_farms": 1,
+    "advanced_anomaly_signals": 12,
+    "advanced_high_severity": 5,
+    "forecast_farms_modeled": 2,
+    "quality_level": "Fair"
+  },
+  "sources": {
+    "weekly_json": "outputs/reports/weekly_insight_20260419T013900Z.json",
+    "weekly_markdown": "outputs/reports/weekly_insight_20260419T013900Z.md",
+    "disease_risk": "outputs/models/disease_risk_20260419T013819Z.json",
+    "mortality_risk": "outputs/models/mortality_risk_20260419T013841Z.json",
+    "milk_forecast": "outputs/models/milk_forecast_20260419T002045Z.json",
+    "quality_scorecard": "outputs/quality_scores/quality_scorecard_20260418T235825Z.json",
+    "early_warning": "outputs/warnings/early_warning_20260419T013819Z.json",
+    "advanced_anomalies": "outputs/anomalies/advanced_anomaly_report_20260419T013818Z.json",
+    "butchery_summary": "outputs/butchery/butchery_summary_smoketest.json",
+    "alert_delivery": "outputs/alerts/alert_outbox_20260419T033000Z.json"
+  },
+  "sections": {
+    "weekly_kpis": [
+      {
+        "label": "Total Milk (7d)",
+        "value": 0.0,
+        "unit": "L",
+        "trend": "flat",
+        "trend_emoji": "\u2192"
+      },
+      {
+        "label": "Total Events (30d)",
+        "value": 27,
+        "unit": "events",
+        "trend": "flat",
+        "trend_emoji": "\u2192"
+      },
+      {
+        "label": "Active Farms",
+        "value": "1/24044",
+        "unit": "farms",
+        "trend": "flat",
+        "trend_emoji": "\u2192"
+      }
+    ],
+    "weekly_top_alerts": [],
+    "early_warnings": [
+      {
+        "farm_id": 186,
+        "warning_score": 63.52,
+        "warning_level": "high",
+        "disease_risk_probability": 0.5008,
+        "anomaly_signal_count": 5,
+        "top_anomaly_severity": "high",
+        "quality_penalty": 6.61,
+        "inactivity_days": 0,
+        "trigger_reasons": [
+          "5 anomaly signal(s)",
+          "elevated disease baseline risk",
+          "Activity surge: 791 events vs normal 65\u201369"
+        ],
+        "recommended_action": "Schedule inspection and targeted intervention this week"
+      },
+      {
+        "farm_id": 309,
+        "warning_score": 15.36,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3821,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 24122,
+        "warning_score": 14.95,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3825,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 103,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 23571,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 23569,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 23570,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 16893,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 14041,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 16778,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 12536,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 12933,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 13154,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 23468,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 16892,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 12677,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 23352,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 16918,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 23619,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 23622,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 14575,
+        "warning_score": 13.92,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3407,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 22405,
+        "warning_score": 13.91,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3406,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 9562,
+        "warning_score": 13.91,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3406,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 14242,
+        "warning_score": 13.91,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3406,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 16898,
+        "warning_score": 13.91,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3406,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      },
+      {
+        "farm_id": 21208,
+        "warning_score": 13.91,
+        "warning_level": "low",
+        "disease_risk_probability": 0.3406,
+        "anomaly_signal_count": 0,
+        "top_anomaly_severity": "low",
+        "quality_penalty": 6.61,
+        "inactivity_days": 180,
+        "trigger_reasons": [
+          "extended inactivity window"
+        ],
+        "recommended_action": "Monitor in weekly review and refresh signals after next data cycle"
+      }
+    ],
+    "mortality_top_risks": [
+      {
+        "farm_id": 186,
+        "risk_score": 0.7291,
+        "risk_probability": 0.7981,
+        "risk_level": "high",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0001,
+        "treatment_rate": 0.08,
+        "avg_animal_age_years": 3.5,
+        "inactivity_days": 0,
+        "disease_risk_probability": 0.5008,
+        "notes": "high abortion signal; high treatment burden; older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 309,
+        "risk_score": 0.5691,
+        "risk_probability": 0.6022,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 3.57,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3821,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 349,
+        "risk_score": 0.5687,
+        "risk_probability": 0.6016,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 1.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 2.3,
+        "inactivity_days": 130,
+        "disease_risk_probability": 0.0,
+        "notes": "high abortion signal; older herd profile"
+      },
+      {
+        "farm_id": 388,
+        "risk_score": 0.5297,
+        "risk_probability": 0.5445,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 14.46,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3405,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 42,
+        "risk_score": 0.5292,
+        "risk_probability": 0.5437,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 5.91,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3404,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 24122,
+        "risk_score": 0.529,
+        "risk_probability": 0.5434,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 2.93,
+        "inactivity_days": 103,
+        "disease_risk_probability": 0.3825,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 133,
+        "risk_score": 0.529,
+        "risk_probability": 0.5433,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 5.72,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3402,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 21208,
+        "risk_score": 0.5288,
+        "risk_probability": 0.5431,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 2.78,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3406,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 80,
+        "risk_score": 0.5288,
+        "risk_probability": 0.5431,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 4.81,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3404,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 125,
+        "risk_score": 0.5288,
+        "risk_probability": 0.5431,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 5.32,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3402,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 14100,
+        "risk_score": 0.5287,
+        "risk_probability": 0.5429,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 3.04,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3404,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 23611,
+        "risk_score": 0.5284,
+        "risk_probability": 0.5425,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.21,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3403,
+        "notes": "older herd profile; linked disease-risk pressure"
+      },
+      {
+        "farm_id": 12536,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 12677,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 12933,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 13154,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 14041,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 14575,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 16778,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 16892,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 16893,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 16918,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 23352,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 23468,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      },
+      {
+        "farm_id": 23569,
+        "risk_score": 0.4794,
+        "risk_probability": 0.4691,
+        "risk_level": "medium",
+        "slaughter_rate": 0.0,
+        "abortion_rate": 0.0,
+        "treatment_rate": 0.0,
+        "avg_animal_age_years": 0.0,
+        "inactivity_days": 180,
+        "disease_risk_probability": 0.3407,
+        "notes": "linked disease-risk pressure"
+      }
+    ],
+    "disease_top_risks": [
+      {
+        "farm_id": 186,
+        "district_id": 14,
+        "risk_score": 0.5005,
+        "risk_probability": 0.5008,
+        "risk_level": "medium",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.08,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0001,
+        "milk_volatility": 0.1223,
+        "inactivity_days": 0,
+        "notes": "high treatment intensity; abortion events detected"
+      },
+      {
+        "farm_id": 24122,
+        "district_id": 24,
+        "risk_score": 0.4202,
+        "risk_probability": 0.3825,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.4776,
+        "inactivity_days": 103,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 309,
+        "district_id": 23,
+        "risk_score": 0.4199,
+        "risk_probability": 0.3821,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 23571,
+        "district_id": 19,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 23569,
+        "district_id": 19,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 23570,
+        "district_id": 19,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 16893,
+        "district_id": 14,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 14041,
+        "district_id": 95,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 16778,
+        "district_id": 82,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 12536,
+        "district_id": 132,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 12933,
+        "district_id": 132,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 13154,
+        "district_id": 61,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 23468,
+        "district_id": 132,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 16892,
+        "district_id": 14,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 12677,
+        "district_id": 132,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 23352,
+        "district_id": 1002432,
+        "risk_score": 0.39,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 16918,
+        "district_id": 13,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 23619,
+        "district_id": 23,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 23622,
+        "district_id": 23,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 14575,
+        "district_id": 61,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3407,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 22405,
+        "district_id": 13,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3406,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 9562,
+        "district_id": 1002432,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3406,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 14242,
+        "district_id": 14,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3406,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 16898,
+        "district_id": 61,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3406,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      },
+      {
+        "farm_id": 21208,
+        "district_id": 23,
+        "risk_score": 0.3899,
+        "risk_probability": 0.3406,
+        "risk_level": "low",
+        "sick_cases_history": 0,
+        "treatment_rate": 0.0,
+        "fever_rate": 0.0,
+        "abortion_rate": 0.0,
+        "milk_volatility": 0.0,
+        "inactivity_days": 180,
+        "notes": "baseline monitoring"
+      }
+    ],
+    "advanced_anomalies": [
+      {
+        "entity_id": 128,
+        "entity_type": "farm",
+        "anomaly_type": "reproduction",
+        "severity": "high",
+        "metric_value": 0.9068,
+        "expected_range": [
+          0.0,
+          0.25
+        ],
+        "detection_method": "rule_based",
+        "reason": "High abortion ratio: 331/365 pregnancies",
+        "recommended_action": "Review breeding practices, pregnancy follow-up, and abortion causes",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 14100,
+        "entity_type": "farm",
+        "anomaly_type": "reproduction",
+        "severity": "high",
+        "metric_value": 0.5,
+        "expected_range": [
+          0.0,
+          0.25
+        ],
+        "detection_method": "rule_based",
+        "reason": "High abortion ratio: 1/2 pregnancies",
+        "recommended_action": "Review breeding practices, pregnancy follow-up, and abortion causes",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 34,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "high",
+        "metric_value": -292.0,
+        "expected_range": [
+          0.0,
+          null
+        ],
+        "detection_method": "rule_based",
+        "reason": "Negative available carcass weight detected",
+        "recommended_action": "Reconcile carcass allocation and downstream distribution weights",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 36,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "high",
+        "metric_value": -32.0,
+        "expected_range": [
+          0.0,
+          null
+        ],
+        "detection_method": "rule_based",
+        "reason": "Negative available carcass weight detected",
+        "recommended_action": "Reconcile carcass allocation and downstream distribution weights",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 37,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "high",
+        "metric_value": -109.0,
+        "expected_range": [
+          0.0,
+          null
+        ],
+        "detection_method": "rule_based",
+        "reason": "Negative available carcass weight detected",
+        "recommended_action": "Reconcile carcass allocation and downstream distribution weights",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 28,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "medium",
+        "metric_value": null,
+        "expected_range": null,
+        "detection_method": "rule_based",
+        "reason": "Incomplete slaughter record contains post-grade fields",
+        "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 29,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "medium",
+        "metric_value": null,
+        "expected_range": null,
+        "detection_method": "rule_based",
+        "reason": "Incomplete slaughter record contains post-grade fields",
+        "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 30,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "medium",
+        "metric_value": null,
+        "expected_range": null,
+        "detection_method": "rule_based",
+        "reason": "Incomplete slaughter record contains post-grade fields",
+        "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 31,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "medium",
+        "metric_value": null,
+        "expected_range": null,
+        "detection_method": "rule_based",
+        "reason": "Incomplete slaughter record contains post-grade fields",
+        "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 33,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "medium",
+        "metric_value": null,
+        "expected_range": null,
+        "detection_method": "rule_based",
+        "reason": "Incomplete slaughter record contains post-grade fields",
+        "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 8,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "medium",
+        "metric_value": 66.0,
+        "expected_range": [
+          8.85,
+          15.8
+        ],
+        "detection_method": "iqr",
+        "reason": "Packaging total weight outlier",
+        "recommended_action": "Verify package composition totals and barcode batch integrity",
+        "detected_on": "2026-02-01"
+      },
+      {
+        "entity_id": 10,
+        "entity_type": "operation",
+        "anomaly_type": "butchery",
+        "severity": "medium",
+        "metric_value": 62.0,
+        "expected_range": [
+          8.85,
+          15.8
+        ],
+        "detection_method": "iqr",
+        "reason": "Packaging total weight outlier",
+        "recommended_action": "Verify package composition totals and barcode batch integrity",
+        "detected_on": "2026-02-01"
+      }
+    ],
+    "quality_snapshot": [
+      {
+        "table_name": "animals",
+        "row_count": 20340,
+        "completeness_score": 47.44,
+        "validity_score": 95.0,
+        "uniqueness_score": 74.83,
+        "consistency_score": 95.0,
+        "overall_score": 71.94,
+        "quality_level": "Fair"
+      },
+      {
+        "table_name": "events",
+        "row_count": 63570,
+        "completeness_score": 41.94,
+        "validity_score": 95.0,
+        "uniqueness_score": 34.8,
+        "consistency_score": 95.0,
+        "overall_score": 61.74,
+        "quality_level": "Poor"
+      },
+      {
+        "table_name": "farms",
+        "row_count": 24044,
+        "completeness_score": 87.68,
+        "validity_score": 95.0,
+        "uniqueness_score": 67.0,
+        "consistency_score": 95.0,
+        "overall_score": 86.47,
+        "quality_level": "Good"
+      }
+    ],
+    "forecast_preview": [
+      {
+        "farm_id": 186,
+        "forecast_dates": [
+          "2025-08-26",
+          "2025-08-27",
+          "2025-08-28",
+          "2025-08-29",
+          "2025-08-30",
+          "2025-08-31",
+          "2025-09-01"
+        ],
+        "forecast_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.73
+        ],
+        "last_known_date": "2025-08-25",
+        "last_known_value": 295.0,
+        "model_mae": 55.08,
+        "model_rmse": 71.98,
+        "confidence": "high"
+      },
+      {
+        "farm_id": 7384,
+        "forecast_dates": [
+          "2024-12-10",
+          "2024-12-11",
+          "2024-12-12",
+          "2024-12-13",
+          "2024-12-14",
+          "2024-12-15",
+          "2024-12-16"
+        ],
+        "forecast_values": [
+          147.94,
+          109.52,
+          137.09,
+          132.2,
+          139.31,
+          137.8,
+          82.42
+        ],
+        "last_known_date": "2024-12-09",
+        "last_known_value": 147.0,
+        "model_mae": 99.21,
+        "model_rmse": 109.79,
+        "confidence": "low"
+      }
+    ],
+    "butchery_summary": {
+      "run_ts": "smoketest",
+      "days_back": 365,
+      "files": {
+        "slaughter_overview": "outputs/butchery/slaughter_overview_smoketest.json",
+        "distribution_cut_mix": "outputs/butchery/distribution_cut_mix_smoketest.json",
+        "packaging_throughput": "outputs/butchery/packaging_throughput_smoketest.json",
+        "label_tasks": "outputs/butchery/label_tasks_smoketest.json"
+      },
+      "row_counts": {
+        "slaughter_overview": 1,
+        "distribution_cut_mix": 5,
+        "packaging_throughput": 5,
+        "label_tasks": 1
+      }
+    },
+    "alert_delivery": {
+      "generated_at": "2026-04-19T03:30:00+00:00",
+      "min_level": "high",
+      "count": 1,
+      "suppressed_count": 0,
+      "alerts": [
+        {
+          "farm_id": 999001,
+          "warning_score": 88.0,
+          "warning_level": "critical",
+          "disease_risk_probability": 0.74,
+          "anomaly_signal_count": 4,
+          "top_anomaly_severity": "high",
+          "quality_penalty": 8.0,
+          "inactivity_days": 12,
+          "trigger_reasons": [
+            "escalated pressure"
+          ],
+          "recommended_action": "Immediate escalation",
+          "escalation_stage": "immediate",
+          "cooldown_hours": 6,
+          "consecutive_hits": 3,
+          "level_increased": true
+        }
+      ],
+      "suppressed": []
+    }
+  }
+}

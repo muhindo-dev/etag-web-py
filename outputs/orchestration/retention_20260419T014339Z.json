@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-04-19T01:43:39.381356+00:00",
+  "dry_run": true,
+  "keep_rules": {
+    "alerts": 6,
+    "warnings": 6,
+    "anomalies": 6,
+    "models": 6,
+    "butchery": 4,
+    "reports": 6,
+    "reports/executive": 4,
+    "orchestration": 10
+  },
+  "deleted_count": 54,
+  "deleted_files": [
+    "outputs/alerts/alert_outbox_20260419T013818Z.json",
+    "outputs/alerts/alert_outbox_20260419T013248Z.json",
+    "outputs/alerts/alert_outbox_20260419T013217Z.json",
+    "outputs/alerts/alert_outbox_20260419T013000Z.json",
+    "outputs/alerts/alert_outbox_20260419T012303Z.json",
+    "outputs/alerts/alert_outbox_20260419T010751Z.json",
+    "outputs/alerts/alert_outbox_20260419T004900Z.json",
+    "outputs/alerts/alert_outbox_20260419T003954Z.json",
+    "outputs/alerts/alert_outbox_20260419T003950Z.json",
+    "outputs/alerts/webhook_stub_20260419T010751Z.json",
+    "outputs/alerts/webhook_stub_20260419T003950Z.json",
+    "outputs/warnings/early_warning_20260419T012304Z.json",
+    "outputs/warnings/early_warning_20260419T010752Z.json",
+    "outputs/warnings/early_warning_20260419T004900Z.json",
+    "outputs/warnings/early_warning_20260419T003954Z.json",
+    "outputs/warnings/early_warning_20260419T003946Z.json",
+    "outputs/anomalies/advanced_anomaly_report_20260419T012303Z.json",
+    "outputs/anomalies/advanced_anomaly_report_20260419T012045Z.json",
+    "outputs/models/disease_risk_20260419T012304Z.json",
+    "outputs/models/disease_risk_20260419T010752Z.json",
+    "outputs/models/disease_risk_20260419T004900Z.json",
+    "outputs/models/disease_risk_20260419T003954Z.json",
+    "outputs/models/disease_risk_20260419T002908Z.json",
+    "outputs/models/disease_risk_20260419T002853Z.json",
+    "outputs/models/mortality_risk_20260419T012324Z.json",
+    "outputs/models/mortality_risk_20260419T012044Z.json",
+    "outputs/reports/weekly_insight_20260419T014110Z.md",
+    "outputs/reports/weekly_insight_20260419T014110Z.json",
+    "outputs/reports/weekly_insight_20260419T013900Z.md",
+    "outputs/reports/weekly_insight_20260419T013900Z.json",
+    "outputs/reports/weekly_insight_20260419T013820Z.md",
+    "outputs/reports/weekly_insight_20260419T013820Z.json",
+    "outputs/reports/weekly_insight_20260419T000755Z.md",
+    "outputs/reports/weekly_insight_20260419T000755Z.json",
+    "outputs/reports/executive/executive_pack_20260419T014251Z.xlsx",
+    "outputs/reports/executive/executive_pack_20260419T014251Z.pdf",
+    "outputs/reports/executive/executive_pack_20260419T014251Z.md",
+    "outputs/reports/executive/executive_pack_20260419T014251Z.json",
+    "outputs/reports/executive/executive_pack_20260419T014201Z.xlsx",
+    "outputs/reports/executive/executive_pack_20260419T014201Z.pdf",
+    "outputs/reports/executive/executive_pack_20260419T014201Z.md",
+    "outputs/reports/executive/executive_pack_20260419T014201Z.json",
+    "outputs/reports/executive/executive_pack_20260419T014110Z.xlsx",
+    "outputs/reports/executive/executive_pack_20260419T014110Z.pdf",
+    "outputs/reports/executive/executive_pack_20260419T014110Z.md",
+    "outputs/reports/executive/executive_pack_20260419T014110Z.json",
+    "outputs/reports/executive/executive_pack_20260419T013900Z.xlsx",
+    "outputs/reports/executive/executive_pack_20260419T013900Z.pdf",
+    "outputs/reports/executive/executive_pack_20260419T013900Z.md",
+    "outputs/reports/executive/executive_pack_20260419T013900Z.json",
+    "outputs/reports/executive/executive_pack_20260419T013820Z.xlsx",
+    "outputs/reports/executive/executive_pack_20260419T013820Z.pdf",
+    "outputs/reports/executive/executive_pack_20260419T013820Z.md",
+    "outputs/reports/executive/executive_pack_20260419T013820Z.json"
+  ],
+  "groups": [
+    {
+      "directory": "alerts",
+      "prefix": "alert_outbox",
+      "total_files": 15,
+      "kept_files": 6,
+      "deleted_files": 9
+    },
+    {
+      "directory": "alerts",
+      "prefix": "webhook_stub",
+      "total_files": 8,
+      "kept_files": 6,
+      "deleted_files": 2
+    },
+    {
+      "directory": "warnings",
+      "prefix": "early_warning",
+      "total_files": 11,
+      "kept_files": 6,
+      "deleted_files": 5
+    },
+    {
+      "directory": "anomalies",
+      "prefix": "advanced_anomaly_report",
+      "total_files": 8,
+      "kept_files": 6,
+      "deleted_files": 2
+    },
+    {
+      "directory": "anomalies",
+      "prefix": "anomaly_report",
+      "total_files": 1,
+      "kept_files": 1,
+      "deleted_files": 0
+    },
+    {
+      "directory": "models",
+      "prefix": "milk_forecast",
+      "total_files": 1,
+      "kept_files": 1,
+      "deleted_files": 0
+    },
+    {
+      "directory": "models",
+      "prefix": "disease_risk",
+      "total_files": 12,
+      "kept_files": 6,
+      "deleted_files": 6
+    },
+    {
+      "directory": "models",
+      "prefix": "mortality_risk",
+      "total_files": 8,
+      "kept_files": 6,
+      "deleted_files": 2
+    },
+    {
+      "directory": "butchery",
+      "prefix": "slaughter_overview",
+      "total_files": 4,
+      "kept_files": 4,
+      "deleted_files": 0
+    },
+    {
+      "directory": "butchery",
+      "prefix": "distribution_cut_mix",
+      "total_files": 4,
+      "kept_files": 4,
+      "deleted_files": 0
+    },
+    {
+      "directory": "butchery",
+      "prefix": "label_tasks",
+      "total_files": 4,
+      "kept_files": 4,
+      "deleted_files": 0
+    },
+    {
+      "directory": "butchery",
+      "prefix": "butchery_summary",
+      "total_files": 4,
+      "kept_files": 4,
+      "deleted_files": 0
+    },
+    {
+      "directory": "butchery",
+      "prefix": "packaging_throughput",
+      "total_files": 4,
+      "kept_files": 4,
+      "deleted_files": 0
+    },
+    {
+      "directory": "reports",
+      "prefix": "weekly_insight",
+      "total_files": 14,
+      "kept_files": 6,
+      "deleted_files": 8
+    },
+    {
+      "directory": "reports/executive",
+      "prefix": "executive_pack",
+      "total_files": 24,
+      "kept_files": 4,
+      "deleted_files": 20
+    },
+    {
+      "directory": "orchestration",
+      "prefix": "batch4_cycle",
+      "total_files": 3,
+      "kept_files": 3,
+      "deleted_files": 0
+    },
+    {
+      "directory": "orchestration",
+      "prefix": "retention",
+      "total_files": 1,
+      "kept_files": 1,
+      "deleted_files": 0
+    }
+  ]
+}

@@ -1,0 +1,6513 @@
+{
+  "period": {
+    "start_date": "2023-02-02",
+    "end_date": "2025-10-29",
+    "days": 1000
+  },
+  "summary": {
+    "total_income": 126596696.0,
+    "total_expense": -36357980.0,
+    "net_profit": 162954676.0,
+    "profitability_pct": 128.72
+  },
+  "by_category": {
+    "income": {
+      "19th July Milk Sales": 50000.0,
+      "Amount from from ( from 16 to 31 January)": 4080800.0,
+      "Amount from milk from 15th to 31st March ": 4579300.0,
+      "Amount from milk sales ": 2507900.0,
+      "Amount got from milk ": 6254640.0,
+      "Amount got from milk from 16 to 30 of November 2023 (Total litres=4191)": 1975000.0,
+      "Amount got from milk from a period of  1 to 15 march": 4085950.0,
+      "Amount got from milk sales": 4650000.0,
+      "Amount got from milk sales ": 34500000.0,
+      "Amount got from milk sales btn 1st to 15th April 2025": 5388940.0,
+      "Amount got from milk sales from 1 to 15 Jan 2024": 3660700.0,
+      "Amount got from milk sales from 1 to 15 January 2025": 2798750.0,
+      "Amount got from milk sales from 15th t0 31st july": 4903470.0,
+      "Amount got from milk sales from 15th to 31st may 2024": 5211670.0,
+      "Amount got from milk sales from 1st to 15th may 2024": 5694480.0,
+      "Amount got from milk sales from 1st to 15th of August ": 4005040.0,
+      "Amount obtained from dairy ": 2854100.0,
+      "Amount obtained from milk (1 to 15) July 2024": 3375600.0,
+      "Amount obtained from milk sales from (15 to 31) July 2024": 4044600.0,
+      "Amount obtained from milk sales from 15 to 30 September ": 1498450.0,
+      "Amount obtained from milk sales from 16 to 30 of june": 3354150.0,
+      "Amount obtained from milk sales from 16 to 31 August ": 2523700.0,
+      "Amount of milking delivered to dairy from 16 to 30 of November ( 4191 litres)": 0.0,
+      "Dinner is at ": 20000.0,
+      "Got from milk sales from 1 to 15 October ": 1082850.0,
+      "Milk for Feb 1, 23": 204800.0,
+      "Milk for Febuary 1, 2023": 56.0,
+      "Milk sales from 16 to 31 December ": 3234200.0,
+      "Received from dairy for milk sales": 3137350.0,
+      "Sold a cow": 1500000.0,
+      "Sold a heifer": 450000.0,
+      "Spent on paying workers ": 1900000.0,
+      "Test postitive transaction": 20000.0,
+      "Test transaction": 50000.0,
+      "Today's milk sales": 5000.0,
+      "Total amount of milk sales from 16 to 29th of February 2024": 2995200.0
+    },
+    "expense": {
+      "2552700 shillings spent on purchasing animals drugs for the whole of February ": -2552700.0,
+      "300000 shillings spent on animals drugs": -300000.0,
+      "50000": 0.0,
+      "534000 shillings spent on purchasing animal drugs": -534000.0,
+      "Amount spent on workers": -1600000.0,
+      "For electricity for pumping water ": -60000.0,
+      "Paid workers JUNE": -700000.0,
+      "Payment of workers ": -1900000.0,
+      "Product details": -15000.0,
+      "Purchased drugs": -20000.0,
+      "Purchased feeds": -350000.0,
+      "Purchased feeds for calves ": -35000.0,
+      "Purchased fees for calves ": -75000.0,
+      "Reverse txn": -14000.0,
+      "Reversing the first entry": -56.0,
+      "Salary payment for February ": -1600000.0,
+      "Salary payment for January ": -1600000.0,
+      "Salary payment for farm workers ": -1650000.0,
+      "Salary payment for herds men ": -1600000.0,
+      "Salary payments for workers on the month of December ": -1900000.0,
+      "Spent on 12 litres of nortraz and 2 bottles of pen strep ": -796912.0,
+      "Spent on Animal salt and drugs": -343000.0,
+      "Spent on buying acaricides": -365000.0,
+      "Spent on paying workers at the farm": -1600000.0,
+      "Spent on paying workers at the farm ": -1800000.0,
+      "Spent on paying workers at the farm for the month of July ": -1900000.0,
+      "Spent on payment of workers ": -1900000.0,
+      "Spent on purchasing Animal": -1744400.0,
+      "Spent on purchasing Animal drugs": -1600000.0,
+      "Spent on purchasing Animal drugs ": -4527000.0,
+      "Spent on purchasing Animal drugs and salt": -1592000.0,
+      "Spent on purchasing Animal salt": -180000.0,
+      "Spent on purchasing Animal salt ": -280000.0,
+      "Spent on purchasing animal drugs ": -1219912.0,
+      "asaa": -4000.0
+    }
+  },
+  "trends": {
+    "daily": [
+      {
+        "date": "2023-02-03",
+        "income": 204856.0,
+        "expense": -14056.0,
+        "net_profit": 218912.0
+      },
+      {
+        "date": "2023-02-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-15",
+        "income": 20000.0,
+        "expense": 0.0,
+        "net_profit": 20000.0
+      },
+      {
+        "date": "2023-05-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-07",
+        "income": 0.0,
+        "expense": -20000.0,
+        "net_profit": 20000.0
+      },
+      {
+        "date": "2023-09-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-19",
+        "income": 50000.0,
+        "expense": 0.0,
+        "net_profit": 50000.0
+      },
+      {
+        "date": "2023-10-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-08",
+        "income": 50000.0,
+        "expense": 0.0,
+        "net_profit": 50000.0
+      },
+      {
+        "date": "2023-11-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-16",
+        "income": 0.0,
+        "expense": -35000.0,
+        "net_profit": 35000.0
+      },
+      {
+        "date": "2023-11-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-19",
+        "income": 1970000.0,
+        "expense": -794000.0,
+        "net_profit": 2764000.0
+      },
+      {
+        "date": "2023-11-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-25",
+        "income": 0.0,
+        "expense": -350000.0,
+        "net_profit": 350000.0
+      },
+      {
+        "date": "2023-11-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-27",
+        "income": 5000.0,
+        "expense": -534000.0,
+        "net_profit": 539000.0
+      },
+      {
+        "date": "2023-11-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-30",
+        "income": 1975000.0,
+        "expense": 0.0,
+        "net_profit": 1975000.0
+      },
+      {
+        "date": "2023-12-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-02",
+        "income": 0.0,
+        "expense": -2446912.0,
+        "net_profit": 2446912.0
+      },
+      {
+        "date": "2023-12-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-02",
+        "income": 3234200.0,
+        "expense": -1600000.0,
+        "net_profit": 4834200.0
+      },
+      {
+        "date": "2024-01-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-08",
+        "income": 4044600.0,
+        "expense": 0.0,
+        "net_profit": 4044600.0
+      },
+      {
+        "date": "2024-01-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-15",
+        "income": 3660700.0,
+        "expense": 0.0,
+        "net_profit": 3660700.0
+      },
+      {
+        "date": "2024-01-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-27",
+        "income": 0.0,
+        "expense": -2552700.0,
+        "net_profit": 2552700.0
+      },
+      {
+        "date": "2024-01-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-03",
+        "income": 4080800.0,
+        "expense": 0.0,
+        "net_profit": 4080800.0
+      },
+      {
+        "date": "2024-02-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-05",
+        "income": 0.0,
+        "expense": -1600000.0,
+        "net_profit": 1600000.0
+      },
+      {
+        "date": "2024-02-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-01",
+        "income": 2995200.0,
+        "expense": 0.0,
+        "net_profit": 2995200.0
+      },
+      {
+        "date": "2024-03-02",
+        "income": 0.0,
+        "expense": -1600000.0,
+        "net_profit": 1600000.0
+      },
+      {
+        "date": "2024-03-03",
+        "income": 0.0,
+        "expense": -60000.0,
+        "net_profit": 60000.0
+      },
+      {
+        "date": "2024-03-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-13",
+        "income": 0.0,
+        "expense": -300000.0,
+        "net_profit": 300000.0
+      },
+      {
+        "date": "2024-03-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-12",
+        "income": 0.0,
+        "expense": -1219912.0,
+        "net_profit": 1219912.0
+      },
+      {
+        "date": "2024-06-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-18",
+        "income": 2854100.0,
+        "expense": 0.0,
+        "net_profit": 2854100.0
+      },
+      {
+        "date": "2024-06-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-02",
+        "income": 3354150.0,
+        "expense": -1800000.0,
+        "net_profit": 5154150.0
+      },
+      {
+        "date": "2024-07-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-17",
+        "income": 3375600.0,
+        "expense": 0.0,
+        "net_profit": 3375600.0
+      },
+      {
+        "date": "2024-07-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-03",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2024-08-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-31",
+        "income": 2523700.0,
+        "expense": 0.0,
+        "net_profit": 2523700.0
+      },
+      {
+        "date": "2024-09-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-15",
+        "income": 0.0,
+        "expense": -685000.0,
+        "net_profit": 685000.0
+      },
+      {
+        "date": "2024-09-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-05",
+        "income": 1498450.0,
+        "expense": -1471000.0,
+        "net_profit": 2969450.0
+      },
+      {
+        "date": "2024-10-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-16",
+        "income": 1082850.0,
+        "expense": 0.0,
+        "net_profit": 1082850.0
+      },
+      {
+        "date": "2024-10-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-01",
+        "income": 2507900.0,
+        "expense": 0.0,
+        "net_profit": 2507900.0
+      },
+      {
+        "date": "2024-12-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-05",
+        "income": 1900000.0,
+        "expense": -1211000.0,
+        "net_profit": 3111000.0
+      },
+      {
+        "date": "2024-12-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-24",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2024-12-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-04",
+        "income": 34500000.0,
+        "expense": -1160000.0,
+        "net_profit": 35660000.0
+      },
+      {
+        "date": "2025-01-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-16",
+        "income": 2798750.0,
+        "expense": 0.0,
+        "net_profit": 2798750.0
+      },
+      {
+        "date": "2025-01-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-25",
+        "income": 0.0,
+        "expense": -280000.0,
+        "net_profit": 280000.0
+      },
+      {
+        "date": "2025-01-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-03",
+        "income": 3137350.0,
+        "expense": 0.0,
+        "net_profit": 3137350.0
+      },
+      {
+        "date": "2025-02-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-13",
+        "income": 0.0,
+        "expense": -343000.0,
+        "net_profit": 343000.0
+      },
+      {
+        "date": "2025-03-14",
+        "income": 0.0,
+        "expense": -365000.0,
+        "net_profit": 365000.0
+      },
+      {
+        "date": "2025-03-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-18",
+        "income": 4085950.0,
+        "expense": 0.0,
+        "net_profit": 4085950.0
+      },
+      {
+        "date": "2025-03-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-22",
+        "income": 0.0,
+        "expense": -1744400.0,
+        "net_profit": 1744400.0
+      },
+      {
+        "date": "2025-03-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-03",
+        "income": 4579300.0,
+        "expense": 0.0,
+        "net_profit": 4579300.0
+      },
+      {
+        "date": "2025-04-04",
+        "income": 0.0,
+        "expense": -1600000.0,
+        "net_profit": 1600000.0
+      },
+      {
+        "date": "2025-04-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-16",
+        "income": 5388940.0,
+        "expense": -1592000.0,
+        "net_profit": 6980940.0
+      },
+      {
+        "date": "2025-04-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-01",
+        "income": 6254640.0,
+        "expense": 0.0,
+        "net_profit": 6254640.0
+      },
+      {
+        "date": "2025-05-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-04",
+        "income": 0.0,
+        "expense": -1600000.0,
+        "net_profit": 1600000.0
+      },
+      {
+        "date": "2025-05-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-16",
+        "income": 5694480.0,
+        "expense": 0.0,
+        "net_profit": 5694480.0
+      },
+      {
+        "date": "2025-05-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-18",
+        "income": 0.0,
+        "expense": -1600000.0,
+        "net_profit": 1600000.0
+      },
+      {
+        "date": "2025-05-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-02",
+        "income": 5211670.0,
+        "expense": 0.0,
+        "net_profit": 5211670.0
+      },
+      {
+        "date": "2025-06-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-01",
+        "income": 4650000.0,
+        "expense": 0.0,
+        "net_profit": 4650000.0
+      },
+      {
+        "date": "2025-07-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-09",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2025-07-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-01",
+        "income": 4903470.0,
+        "expense": 0.0,
+        "net_profit": 4903470.0
+      },
+      {
+        "date": "2025-08-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-06",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2025-08-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-16",
+        "income": 4005040.0,
+        "expense": 0.0,
+        "net_profit": 4005040.0
+      },
+      {
+        "date": "2025-08-17",
+        "income": 0.0,
+        "expense": -180000.0,
+        "net_profit": 180000.0
+      }
+    ],
+    "weekly": [
+      {
+        "date": "2023-02-05",
+        "income": 204856.0,
+        "expense": -14056.0,
+        "net_profit": 218912.0
+      },
+      {
+        "date": "2023-02-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-02-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-03-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-04-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-05-21",
+        "income": 20000.0,
+        "expense": 0.0,
+        "net_profit": 20000.0
+      },
+      {
+        "date": "2023-05-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-04",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-06-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-07-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-06",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-08-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-10",
+        "income": 0.0,
+        "expense": -20000.0,
+        "net_profit": 20000.0
+      },
+      {
+        "date": "2023-09-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-09-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-10-22",
+        "income": 50000.0,
+        "expense": 0.0,
+        "net_profit": 50000.0
+      },
+      {
+        "date": "2023-10-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-11-12",
+        "income": 50000.0,
+        "expense": 0.0,
+        "net_profit": 50000.0
+      },
+      {
+        "date": "2023-11-19",
+        "income": 1970000.0,
+        "expense": -829000.0,
+        "net_profit": 2799000.0
+      },
+      {
+        "date": "2023-11-26",
+        "income": 0.0,
+        "expense": -350000.0,
+        "net_profit": 350000.0
+      },
+      {
+        "date": "2023-12-03",
+        "income": 1980000.0,
+        "expense": -2980912.0,
+        "net_profit": 4960912.0
+      },
+      {
+        "date": "2023-12-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2023-12-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-01-07",
+        "income": 3234200.0,
+        "expense": -1600000.0,
+        "net_profit": 4834200.0
+      },
+      {
+        "date": "2024-01-14",
+        "income": 4044600.0,
+        "expense": 0.0,
+        "net_profit": 4044600.0
+      },
+      {
+        "date": "2024-01-21",
+        "income": 3660700.0,
+        "expense": 0.0,
+        "net_profit": 3660700.0
+      },
+      {
+        "date": "2024-01-28",
+        "income": 0.0,
+        "expense": -2552700.0,
+        "net_profit": 2552700.0
+      },
+      {
+        "date": "2024-02-04",
+        "income": 4080800.0,
+        "expense": 0.0,
+        "net_profit": 4080800.0
+      },
+      {
+        "date": "2024-02-11",
+        "income": 0.0,
+        "expense": -1600000.0,
+        "net_profit": 1600000.0
+      },
+      {
+        "date": "2024-02-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-02-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-03",
+        "income": 2995200.0,
+        "expense": -1660000.0,
+        "net_profit": 4655200.0
+      },
+      {
+        "date": "2024-03-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-17",
+        "income": 0.0,
+        "expense": -300000.0,
+        "net_profit": 300000.0
+      },
+      {
+        "date": "2024-03-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-03-31",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-07",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-21",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-04-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-05",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-19",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-05-26",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-06-16",
+        "income": 0.0,
+        "expense": -1219912.0,
+        "net_profit": 1219912.0
+      },
+      {
+        "date": "2024-06-23",
+        "income": 2854100.0,
+        "expense": 0.0,
+        "net_profit": 2854100.0
+      },
+      {
+        "date": "2024-06-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-07",
+        "income": 3354150.0,
+        "expense": -1800000.0,
+        "net_profit": 5154150.0
+      },
+      {
+        "date": "2024-07-14",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-07-21",
+        "income": 3375600.0,
+        "expense": 0.0,
+        "net_profit": 3375600.0
+      },
+      {
+        "date": "2024-07-28",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-04",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2024-08-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-18",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-08-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-01",
+        "income": 2523700.0,
+        "expense": 0.0,
+        "net_profit": 2523700.0
+      },
+      {
+        "date": "2024-09-08",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-15",
+        "income": 0.0,
+        "expense": -685000.0,
+        "net_profit": 685000.0
+      },
+      {
+        "date": "2024-09-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-09-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-06",
+        "income": 1498450.0,
+        "expense": -1471000.0,
+        "net_profit": 2969450.0
+      },
+      {
+        "date": "2024-10-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-10-20",
+        "income": 1082850.0,
+        "expense": 0.0,
+        "net_profit": 1082850.0
+      },
+      {
+        "date": "2024-10-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-03",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-10",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-17",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-11-24",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-01",
+        "income": 2507900.0,
+        "expense": 0.0,
+        "net_profit": 2507900.0
+      },
+      {
+        "date": "2024-12-08",
+        "income": 1900000.0,
+        "expense": -1211000.0,
+        "net_profit": 3111000.0
+      },
+      {
+        "date": "2024-12-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2024-12-29",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2025-01-05",
+        "income": 34500000.0,
+        "expense": -1160000.0,
+        "net_profit": 35660000.0
+      },
+      {
+        "date": "2025-01-12",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-01-19",
+        "income": 2798750.0,
+        "expense": 0.0,
+        "net_profit": 2798750.0
+      },
+      {
+        "date": "2025-01-26",
+        "income": 0.0,
+        "expense": -280000.0,
+        "net_profit": 280000.0
+      },
+      {
+        "date": "2025-02-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-09",
+        "income": 3137350.0,
+        "expense": 0.0,
+        "net_profit": 3137350.0
+      },
+      {
+        "date": "2025-02-16",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-02-23",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-02",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-09",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-03-16",
+        "income": 0.0,
+        "expense": -708000.0,
+        "net_profit": 708000.0
+      },
+      {
+        "date": "2025-03-23",
+        "income": 4085950.0,
+        "expense": -1744400.0,
+        "net_profit": 5830350.0
+      },
+      {
+        "date": "2025-03-30",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-06",
+        "income": 4579300.0,
+        "expense": -1600000.0,
+        "net_profit": 6179300.0
+      },
+      {
+        "date": "2025-04-13",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-04-20",
+        "income": 5388940.0,
+        "expense": -1592000.0,
+        "net_profit": 6980940.0
+      },
+      {
+        "date": "2025-04-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-04",
+        "income": 6254640.0,
+        "expense": -1600000.0,
+        "net_profit": 7854640.0
+      },
+      {
+        "date": "2025-05-11",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-05-18",
+        "income": 5694480.0,
+        "expense": -1600000.0,
+        "net_profit": 7294480.0
+      },
+      {
+        "date": "2025-05-25",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-01",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-08",
+        "income": 5211670.0,
+        "expense": 0.0,
+        "net_profit": 5211670.0
+      },
+      {
+        "date": "2025-06-15",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-22",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-06-29",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-06",
+        "income": 4650000.0,
+        "expense": 0.0,
+        "net_profit": 4650000.0
+      },
+      {
+        "date": "2025-07-13",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2025-07-20",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-07-27",
+        "income": 0.0,
+        "expense": 0.0,
+        "net_profit": 0.0
+      },
+      {
+        "date": "2025-08-03",
+        "income": 4903470.0,
+        "expense": 0.0,
+        "net_profit": 4903470.0
+      },
+      {
+        "date": "2025-08-10",
+        "income": 0.0,
+        "expense": -1900000.0,
+        "net_profit": 1900000.0
+      },
+      {
+        "date": "2025-08-17",
+        "income": 4005040.0,
+        "expense": -180000.0,
+        "net_profit": 4185040.0
+      }
+    ]
+  },
+  "farm_metrics": {
+    "128": {
+      "farm_id": 128,
+      "total_income": 20000.0,
+      "total_expense": 0.0,
+      "net_profit": 20000.0,
+      "profitability_pct": 100.0,
+      "cost_per_liter": 0.0
+    },
+    "186": {
+      "farm_id": 186,
+      "total_income": 124506696.0,
+      "total_expense": -35158980.0,
+      "net_profit": 159665676.0,
+      "profitability_pct": 128.24,
+      "cost_per_liter": -198.36
+    },
+    "298": {
+      "farm_id": 298,
+      "total_income": 2070000.0,
+      "total_expense": -1199000.0,
+      "net_profit": 3269000.0,
+      "profitability_pct": 157.92,
+      "cost_per_liter": -99916.67
+    }
+  },
+  "profitability_rank": [
+    {
+      "farm_id": 186,
+      "total_income": 124506696.0,
+      "total_expense": -35158980.0,
+      "net_profit": 159665676.0,
+      "profitability_pct": 128.24,
+      "cost_per_liter": -198.36
+    },
+    {
+      "farm_id": 298,
+      "total_income": 2070000.0,
+      "total_expense": -1199000.0,
+      "net_profit": 3269000.0,
+      "profitability_pct": 157.92,
+      "cost_per_liter": -99916.67
+    },
+    {
+      "farm_id": 128,
+      "total_income": 20000.0,
+      "total_expense": 0.0,
+      "net_profit": 20000.0,
+      "profitability_pct": 100.0,
+      "cost_per_liter": 0.0
+    }
+  ],
+  "forecast_30_days": {
+    "forecasted_income": 252144.14,
+    "forecasted_expense": 0,
+    "forecasted_net": 252144.14
+  }
+}

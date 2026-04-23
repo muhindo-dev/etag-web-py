@@ -1,0 +1,1195 @@
+{
+  "period": {
+    "anchor_date": "2025-11-09",
+    "days": 60,
+    "pre_window": {
+      "start_date": "2025-09-09",
+      "end_date": "2025-10-09"
+    },
+    "post_window": {
+      "start_date": "2025-10-10",
+      "end_date": "2025-11-09"
+    }
+  },
+  "summary": {
+    "farms_evaluated": 46,
+    "improved_farms": 0,
+    "declined_farms": 0,
+    "stable_farms": 46,
+    "avg_outcome_score": 50.0,
+    "intervention_alerted_farms": 46
+  },
+  "farm_outcomes": [
+    {
+      "farm_id": 8889,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 11121,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 11132,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 11208,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 11248,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 11925,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 12365,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 13611,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 16640,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 17051,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 19223,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 19224,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 20399,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 20447,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 20527,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21781,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21838,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21889,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21891,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21899,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21901,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21906,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21931,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21934,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21936,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21990,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21991,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21995,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21997,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21998,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 21999,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22103,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22115,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22207,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22231,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22234,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22396,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22399,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22401,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 22652,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 23244,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 23245,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 23247,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 23248,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 23476,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    },
+    {
+      "farm_id": 23523,
+      "intervention_alerts": 1,
+      "pre_window": {
+        "start_date": "2025-09-09",
+        "end_date": "2025-10-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "post_window": {
+        "start_date": "2025-10-10",
+        "end_date": "2025-11-09",
+        "animals_vaccinated": 0.0,
+        "sick_cases": 0.0,
+        "net_profit": 0.0
+      },
+      "deltas": {
+        "vaccination_animals_pct": null,
+        "sick_cases_pct": null,
+        "net_profit_pct": null
+      },
+      "outcome_score": 50.0,
+      "outcome_status": "stable"
+    }
+  ],
+  "top_improvements": [],
+  "top_declines": [],
+  "system_sync_outcomes": {
+    "pre_window": {
+      "start_date": "2025-09-09",
+      "end_date": "2025-10-09",
+      "total": 0,
+      "failed": 0,
+      "failure_rate_pct": 0
+    },
+    "post_window": {
+      "start_date": "2025-10-10",
+      "end_date": "2025-11-09",
+      "total": 23,
+      "failed": 4,
+      "failure_rate_pct": 17.39
+    },
+    "failure_rate_delta_pct_points": 17.39,
+    "stale_queue_count": 4,
+    "outcome_status": "declined"
+  }
+}

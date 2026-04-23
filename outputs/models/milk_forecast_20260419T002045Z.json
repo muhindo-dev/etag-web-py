@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-04-19T00:20:45.294142+00:00",
+  "farms_modeled": 2,
+  "farms_skipped": 3,
+  "avg_mae": 77.14,
+  "avg_rmse": 90.89,
+  "forecast_horizon_days": 7,
+  "forecasts": [
+    {
+      "farm_id": 186,
+      "forecast_dates": [
+        "2025-08-26",
+        "2025-08-27",
+        "2025-08-28",
+        "2025-08-29",
+        "2025-08-30",
+        "2025-08-31",
+        "2025-09-01"
+      ],
+      "forecast_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.73
+      ],
+      "last_known_date": "2025-08-25",
+      "last_known_value": 295.0,
+      "model_mae": 55.08,
+      "model_rmse": 71.98,
+      "confidence": "high"
+    },
+    {
+      "farm_id": 7384,
+      "forecast_dates": [
+        "2024-12-10",
+        "2024-12-11",
+        "2024-12-12",
+        "2024-12-13",
+        "2024-12-14",
+        "2024-12-15",
+        "2024-12-16"
+      ],
+      "forecast_values": [
+        147.94,
+        109.52,
+        137.09,
+        132.2,
+        139.31,
+        137.8,
+        82.42
+      ],
+      "last_known_date": "2024-12-09",
+      "last_known_value": 147.0,
+      "model_mae": 99.21,
+      "model_rmse": 109.79,
+      "confidence": "low"
+    }
+  ]
+}

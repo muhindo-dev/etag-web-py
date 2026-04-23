@@ -1,0 +1,64 @@
+{
+  "week_start": "2025-09-29",
+  "week_end": "2025-10-29",
+  "generated_at": "2026-04-19T01:42:01.405444+00:00",
+  "kpis": [
+    {
+      "label": "Total Milk (7d)",
+      "value": 0.0,
+      "unit": "L",
+      "trend": "flat",
+      "trend_emoji": "\u2192"
+    },
+    {
+      "label": "Total Events (30d)",
+      "value": 27,
+      "unit": "events",
+      "trend": "flat",
+      "trend_emoji": "\u2192"
+    },
+    {
+      "label": "Active Farms",
+      "value": "1/24044",
+      "unit": "farms",
+      "trend": "flat",
+      "trend_emoji": "\u2192"
+    }
+  ],
+  "top_alerts": [],
+  "farm_risk_ranking": [],
+  "quality_snapshot": [
+    {
+      "table_name": "animals",
+      "completeness_score": 47.44,
+      "validity_score": 95.0,
+      "uniqueness_score": 74.83,
+      "consistency_score": 95.0,
+      "overall_score": 71.94,
+      "quality_level": "Fair",
+      "top_recommendation": null
+    },
+    {
+      "table_name": "events",
+      "completeness_score": 41.94,
+      "validity_score": 95.0,
+      "uniqueness_score": 34.8,
+      "consistency_score": 95.0,
+      "overall_score": 61.74,
+      "quality_level": "Poor",
+      "top_recommendation": null
+    },
+    {
+      "table_name": "farms",
+      "completeness_score": 87.68,
+      "validity_score": 95.0,
+      "uniqueness_score": 67.0,
+      "consistency_score": 95.0,
+      "overall_score": 86.47,
+      "quality_level": "Good",
+      "top_recommendation": null
+    }
+  ],
+  "narrative_summary": "Milk production this week: 0.0L (\u2192 flat). Active farms: 1/24044. Data quality alert: events table(s) rated Poor \u2014 cleanup recommended. No high-severity anomalies detected this period.",
+  "status_level": "healthy"
+}

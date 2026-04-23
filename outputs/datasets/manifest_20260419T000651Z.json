@@ -1,0 +1,11 @@
+{
+  "run_ts": "20260419T000651Z",
+  "days_back": 90,
+  "files": [
+    "outputs/datasets/daily_milk_20260419T000651Z.json",
+    "outputs/datasets/daily_events_20260419T000651Z.json",
+    "outputs/datasets/daily_weight_20260419T000651Z.json",
+    "outputs/datasets/farm_summary_20260419T000651Z.json",
+    "outputs/datasets/district_summary_20260419T000651Z.json"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-04-19T00:07:35.759652+00:00",
+  "days_analyzed": 90,
+  "total_signals": 5,
+  "high_severity": 1,
+  "medium_severity": 4,
+  "low_severity": 0,
+  "signals": [
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "activity",
+      "severity": "high",
+      "metric_value": 791.0,
+      "expected_range": [
+        65.0,
+        69.0
+      ],
+      "detection_method": "iqr",
+      "reason": "Activity surge: 791 events vs normal 65\u201369",
+      "recommended_action": "Check for bulk data imports or system error",
+      "detected_on": "2026-04-19"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "metric_value": 206.0,
+      "expected_range": [
+        65.0,
+        69.0
+      ],
+      "detection_method": "iqr",
+      "reason": "Activity surge: 206 events vs normal 65\u201369",
+      "recommended_action": "Check for bulk data imports or system error",
+      "detected_on": "2026-04-19"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "metric_value": 81.0,
+      "expected_range": [
+        65.0,
+        69.0
+      ],
+      "detection_method": "iqr",
+      "reason": "Activity drop: 81 events vs normal 65\u201369",
+      "recommended_action": "Check farm connectivity or data collection gap",
+      "detected_on": "2026-04-19"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "metric_value": 1.0,
+      "expected_range": [
+        65.0,
+        69.0
+      ],
+      "detection_method": "iqr",
+      "reason": "Activity drop: 1 events vs normal 65\u201369",
+      "recommended_action": "Check farm connectivity or data collection gap",
+      "detected_on": "2026-04-19"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "metric_value": 26.0,
+      "expected_range": [
+        65.0,
+        69.0
+      ],
+      "detection_method": "iqr",
+      "reason": "Activity drop: 26 events vs normal 65\u201369",
+      "recommended_action": "Check farm connectivity or data collection gap",
+      "detected_on": "2026-04-19"
+    }
+  ],
+  "farm_risk_ranking": [
+    {
+      "farm_id": 186,
+      "risk_score": 11,
+      "signal_count": 5,
+      "top_severity": "high"
+    }
+  ]
+}

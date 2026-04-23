@@ -1,0 +1,810 @@
+{
+  "generated_at": "2026-04-18T23:38:57.328973+00:00",
+  "tables": [
+    {
+      "table_name": "animals",
+      "row_count": 20340,
+      "null_rates": {
+        "id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "created_at": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "updated_at": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "administrator_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "district_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "sub_county_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "parish_id": {
+          "null_count": 17,
+          "null_rate": 0.000836
+        },
+        "status": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "type": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "current_worth": {
+          "null_count": 20337,
+          "null_rate": 0.999853
+        },
+        "e_id": {
+          "null_count": 1,
+          "null_rate": 4.9e-05
+        },
+        "v_id": {
+          "null_count": 1,
+          "null_rate": 4.9e-05
+        },
+        "lhc": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "breed": {
+          "null_count": 678,
+          "null_rate": 0.033333
+        },
+        "sex": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "conception_method": {
+          "null_count": 20338,
+          "null_rate": 0.999902
+        },
+        "dob": {
+          "null_count": 6,
+          "null_rate": 0.000295
+        },
+        "color": {
+          "null_count": 17891,
+          "null_rate": 0.879597
+        },
+        "farm_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "fmd": {
+          "null_count": 4798,
+          "null_rate": 0.23589
+        },
+        "trader": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "destination": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "destination_slaughter_house": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        },
+        "destination_farm": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        },
+        "details": {
+          "null_count": 12689,
+          "null_rate": 0.623845
+        },
+        "deleted_at": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        },
+        "for_sale": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "price": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "weight": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "decline_reason": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "origin_latitude": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "origin_longitude": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "address": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "phone_number": {
+          "null_count": 20242,
+          "null_rate": 0.995182
+        },
+        "has_parent": {
+          "null_count": 464,
+          "null_rate": 0.022812
+        },
+        "parent_id": {
+          "null_count": 20059,
+          "null_rate": 0.986185
+        },
+        "photo": {
+          "null_count": 15638,
+          "null_rate": 0.76883
+        },
+        "stage": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "average_milk": {
+          "null_count": 4657,
+          "null_rate": 0.228958
+        },
+        "weight_text": {
+          "null_count": 19929,
+          "null_rate": 0.979794
+        },
+        "slaughter_house_id": {
+          "null_count": 19457,
+          "null_rate": 0.956588
+        },
+        "movement_id": {
+          "null_count": 19457,
+          "null_rate": 0.956588
+        },
+        "has_more_info": {
+          "null_count": 18694,
+          "null_rate": 0.919076
+        },
+        "was_purchases": {
+          "null_count": 19275,
+          "null_rate": 0.94764
+        },
+        "purchase_date": {
+          "null_count": 20219,
+          "null_rate": 0.994051
+        },
+        "purchase_from": {
+          "null_count": 20220,
+          "null_rate": 0.9941
+        },
+        "purchase_price": {
+          "null_count": 20219,
+          "null_rate": 0.994051
+        },
+        "current_price": {
+          "null_count": 19356,
+          "null_rate": 0.951622
+        },
+        "weight_at_birth": {
+          "null_count": 19357,
+          "null_rate": 0.951672
+        },
+        "conception": {
+          "null_count": 19275,
+          "null_rate": 0.94764
+        },
+        "genetic_donor": {
+          "null_count": 3030,
+          "null_rate": 0.148968
+        },
+        "group_id": {
+          "null_count": 930,
+          "null_rate": 0.045723
+        },
+        "comments": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "local_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "registered_by_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "has_fmd": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "registered_id": {
+          "null_count": 18343,
+          "null_rate": 0.901819
+        },
+        "weight_change": {
+          "null_count": 1435,
+          "null_rate": 0.070551
+        },
+        "has_produced_before": {
+          "null_count": 951,
+          "null_rate": 0.046755
+        },
+        "age_at_first_calving": {
+          "null_count": 19980,
+          "null_rate": 0.982301
+        },
+        "weight_at_first_calving": {
+          "null_count": 19980,
+          "null_rate": 0.982301
+        },
+        "has_been_inseminated": {
+          "null_count": 957,
+          "null_rate": 0.04705
+        },
+        "age_at_first_insemination": {
+          "null_count": 20241,
+          "null_rate": 0.995133
+        },
+        "weight_at_first_insemination": {
+          "null_count": 20241,
+          "null_rate": 0.995133
+        },
+        "inter_calving_interval": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "calf_mortality_rate": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "weight_gain_per_day": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "number_of_isms_per_conception": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "is_a_calf": {
+          "null_count": 1549,
+          "null_rate": 0.076155
+        },
+        "is_weaned_off": {
+          "null_count": 1549,
+          "null_rate": 0.076155
+        },
+        "wean_off_weight": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "wean_off_age": {
+          "null_count": 20244,
+          "null_rate": 0.99528
+        },
+        "last_profile_update_date": {
+          "null_count": 19275,
+          "null_rate": 0.94764
+        },
+        "profile_updated": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "birth_position": {
+          "null_count": 20066,
+          "null_rate": 0.986529
+        },
+        "age": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "service_type": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        },
+        "semen_number": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        },
+        "sire_e_id": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        },
+        "sire_id": {
+          "null_count": 20335,
+          "null_rate": 0.999754
+        },
+        "is_pregnant": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "pregnancy_delivery_expected_date": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        },
+        "service_date": {
+          "null_count": 20340,
+          "null_rate": 1.0
+        }
+      },
+      "duplicate_checks": {
+        "duplicate_rows_by_id": 0
+      },
+      "uniqueness": {
+        "id": {
+          "distinct_count": 20340,
+          "duplicate_count": 0,
+          "uniqueness_ratio": 1.0
+        },
+        "e_id": {
+          "distinct_count": 20280,
+          "duplicate_count": 60,
+          "uniqueness_ratio": 0.99705
+        },
+        "v_id": {
+          "distinct_count": 20253,
+          "duplicate_count": 87,
+          "uniqueness_ratio": 0.995723
+        },
+        "registered_id": {
+          "distinct_count": 7,
+          "duplicate_count": 20333,
+          "uniqueness_ratio": 0.000344
+        }
+      },
+      "freshness_window": {
+        "column": "updated_at",
+        "min_timestamp": "2024-09-22 21:06:27",
+        "max_timestamp": "2025-11-09 08:16:27",
+        "staleness_days": 160
+      }
+    },
+    {
+      "table_name": "events",
+      "row_count": 63570,
+      "null_rates": {
+        "id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "created_at": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "updated_at": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "administrator_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "district_id": {
+          "null_count": 701,
+          "null_rate": 0.011027
+        },
+        "sub_county_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "parish_id": {
+          "null_count": 37424,
+          "null_rate": 0.588705
+        },
+        "farm_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "animal_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "type": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "approved_by": {
+          "null_count": 63338,
+          "null_rate": 0.99635
+        },
+        "detail": {
+          "null_count": 3,
+          "null_rate": 4.7e-05
+        },
+        "animal_type": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "disease_id": {
+          "null_count": 63521,
+          "null_rate": 0.999229
+        },
+        "vaccine_id": {
+          "null_count": 63528,
+          "null_rate": 0.999339
+        },
+        "medicine_id": {
+          "null_count": 60913,
+          "null_rate": 0.958204
+        },
+        "is_batch_import": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "time_stamp": {
+          "null_count": 3991,
+          "null_rate": 0.062781
+        },
+        "import_file": {
+          "null_count": 63570,
+          "null_rate": 1.0
+        },
+        "description": {
+          "null_count": 3,
+          "null_rate": 4.7e-05
+        },
+        "temperature": {
+          "null_count": 63525,
+          "null_rate": 0.999292
+        },
+        "e_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "v_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "status": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "disease_text": {
+          "null_count": 63568,
+          "null_rate": 0.999969
+        },
+        "short_description": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "medicine_text": {
+          "null_count": 63420,
+          "null_rate": 0.99764
+        },
+        "medicine_quantity": {
+          "null_count": 60918,
+          "null_rate": 0.958282
+        },
+        "medicine_name": {
+          "null_count": 63429,
+          "null_rate": 0.997782
+        },
+        "medicine_batch_number": {
+          "null_count": 63430,
+          "null_rate": 0.997798
+        },
+        "medicine_supplier": {
+          "null_count": 63430,
+          "null_rate": 0.997798
+        },
+        "medicine_manufacturer": {
+          "null_count": 63430,
+          "null_rate": 0.997798
+        },
+        "medicine_expiry_date": {
+          "null_count": 63430,
+          "null_rate": 0.997798
+        },
+        "medicine_image": {
+          "null_count": 63570,
+          "null_rate": 1.0
+        },
+        "vaccination": {
+          "null_count": 63553,
+          "null_rate": 0.999733
+        },
+        "weight": {
+          "null_count": 149,
+          "null_rate": 0.002344
+        },
+        "milk": {
+          "null_count": 77,
+          "null_rate": 0.001211
+        },
+        "photo": {
+          "null_count": 63570,
+          "null_rate": 1.0
+        },
+        "session_id": {
+          "null_count": 942,
+          "null_rate": 0.014818
+        },
+        "is_present": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "drug_worth": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "price": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "reproduction_type": {
+          "null_count": 63570,
+          "null_rate": 1.0
+        },
+        "service_type": {
+          "null_count": 63567,
+          "null_rate": 0.999953
+        },
+        "service_date": {
+          "null_count": 63568,
+          "null_rate": 0.999969
+        },
+        "male_id": {
+          "null_count": 63570,
+          "null_rate": 1.0
+        },
+        "male_breed": {
+          "null_count": 63570,
+          "null_rate": 1.0
+        },
+        "simen_code": {
+          "null_count": 63569,
+          "null_rate": 0.999984
+        },
+        "inseminator": {
+          "null_count": 63559,
+          "null_rate": 0.999827
+        },
+        "calving_date": {
+          "null_count": 63567,
+          "null_rate": 0.999953
+        },
+        "calf_id": {
+          "null_count": 63565,
+          "null_rate": 0.999921
+        },
+        "calf_sex": {
+          "null_count": 63566,
+          "null_rate": 0.999937
+        },
+        "calf_weight": {
+          "null_count": 63566,
+          "null_rate": 0.999937
+        },
+        "wean_date": {
+          "null_count": 63563,
+          "null_rate": 0.99989
+        },
+        "wean_weight": {
+          "null_count": 63564,
+          "null_rate": 0.999906
+        },
+        "wean_milk": {
+          "null_count": 63570,
+          "null_rate": 1.0
+        },
+        "has_error": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "error_code": {
+          "null_count": 63569,
+          "null_rate": 0.999984
+        },
+        "error_status": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "error_message": {
+          "null_count": 63569,
+          "null_rate": 0.999984
+        },
+        "error_solution": {
+          "null_count": 63569,
+          "null_rate": 0.999984
+        },
+        "pregnancy_check_results": {
+          "null_count": 63569,
+          "null_rate": 0.999984
+        },
+        "pregnancy_delivery_expected_date": {
+          "null_count": 63569,
+          "null_rate": 0.999984
+        }
+      },
+      "duplicate_checks": {
+        "duplicate_rows_by_id": 0
+      },
+      "uniqueness": {
+        "id": {
+          "distinct_count": 63570,
+          "duplicate_count": 0,
+          "uniqueness_ratio": 1.0
+        },
+        "e_id": {
+          "distinct_count": 1395,
+          "duplicate_count": 62175,
+          "uniqueness_ratio": 0.021944
+        },
+        "v_id": {
+          "distinct_count": 1395,
+          "duplicate_count": 62175,
+          "uniqueness_ratio": 0.021944
+        }
+      },
+      "freshness_window": {
+        "column": "updated_at",
+        "min_timestamp": "2022-11-30 01:27:27",
+        "max_timestamp": "2025-10-29 12:00:00",
+        "staleness_days": 171
+      }
+    },
+    {
+      "table_name": "farms",
+      "row_count": 24044,
+      "null_rates": {
+        "id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "created_at": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "updated_at": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "administrator_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "district_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "sub_county_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "farm_type": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "holding_code": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "size": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "latitude": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "longitude": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "dfm": {
+          "null_count": 20899,
+          "null_rate": 0.869198
+        },
+        "name": {
+          "null_count": 353,
+          "null_rate": 0.014681
+        },
+        "village": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "animals_count": {
+          "null_count": 23285,
+          "null_rate": 0.968433
+        },
+        "sheep_count": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "goats_count": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "cattle_count": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "farm_owner_is_new": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "is_processed": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "has_fmd": {
+          "null_count": 237,
+          "null_rate": 0.009857
+        },
+        "farm_owner_name": {
+          "null_count": 542,
+          "null_rate": 0.022542
+        },
+        "farm_owner_nin": {
+          "null_count": 542,
+          "null_rate": 0.022542
+        },
+        "farm_owner_phone_number": {
+          "null_count": 356,
+          "null_rate": 0.014806
+        },
+        "pigs_count": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "local_id": {
+          "null_count": 353,
+          "null_rate": 0.014681
+        },
+        "registered_id": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "duplicate_checked": {
+          "null_count": 0,
+          "null_rate": 0.0
+        },
+        "duplicate_results": {
+          "null_count": 18294,
+          "null_rate": 0.760855
+        },
+        "permissions": {
+          "null_count": 24009,
+          "null_rate": 0.998544
+        }
+      },
+      "duplicate_checks": {
+        "duplicate_rows_by_id": 0
+      },
+      "uniqueness": {
+        "id": {
+          "distinct_count": 24044,
+          "duplicate_count": 0,
+          "uniqueness_ratio": 1.0
+        },
+        "holding_code": {
+          "distinct_count": 24044,
+          "duplicate_count": 0,
+          "uniqueness_ratio": 1.0
+        },
+        "registered_id": {
+          "distinct_count": 241,
+          "duplicate_count": 23803,
+          "uniqueness_ratio": 0.010023
+        }
+      },
+      "freshness_window": {
+        "column": "updated_at",
+        "min_timestamp": "2024-07-02 23:31:42",
+        "max_timestamp": "2025-12-16 13:59:45",
+        "staleness_days": 123
+      }
+    }
+  ]
+}

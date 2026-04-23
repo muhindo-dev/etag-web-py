@@ -1,0 +1,1922 @@
+{
+  "period": {
+    "start_date": "2024-10-29",
+    "end_date": "2025-10-29",
+    "days": 365
+  },
+  "summary": {
+    "active_pregnancies": 184,
+    "avg_calving_interval_days": 0,
+    "herd_fertility_score": 0,
+    "breeding_efficiency_pct": 0.0
+  },
+  "pregnancy_status_distribution": {
+    "counts": {
+      "pregnant": 0,
+      "lactating": 0,
+      "open": 0,
+      "culled": 0
+    },
+    "percentages": {
+      "pregnant": 0,
+      "lactating": 0,
+      "open": 0,
+      "culled": 0
+    },
+    "total_females": 0
+  },
+  "pregnancy_analytics": {
+    "total_pregnancies": 130,
+    "successful": 0,
+    "aborted": 0,
+    "active": 130,
+    "success_rate_pct": 0.0,
+    "abort_rate_pct": 0.0,
+    "avg_gestation_days": 0
+  },
+  "calving_interval": {
+    "herd_avg_days": 0,
+    "farm_distribution": {},
+    "animal_count": 0
+  },
+  "fertility_score": {
+    "herd_fertility_score": 0,
+    "farm_breakdown": {
+      "128": {
+        "fertility_score": 999,
+        "total_pregnancies": 124,
+        "successful_conceptions": 0,
+        "attempts_per_success": 999
+      },
+      "186": {
+        "fertility_score": 999,
+        "total_pregnancies": 1,
+        "successful_conceptions": 0,
+        "attempts_per_success": 999
+      },
+      "7384": {
+        "fertility_score": 999,
+        "total_pregnancies": 3,
+        "successful_conceptions": 0,
+        "attempts_per_success": 999
+      },
+      "14100": {
+        "fertility_score": 999,
+        "total_pregnancies": 2,
+        "successful_conceptions": 0,
+        "attempts_per_success": 999
+      }
+    }
+  },
+  "active_pregnancies": {
+    "pregnancy_count": 184,
+    "pregnancies": [
+      {
+        "pregnancy_id": 136,
+        "animal_id": 19944,
+        "farm_id": 128,
+        "animal_visual_id": "0076",
+        "conception_date": "2024-11-06",
+        "expected_calving_date": "2024-11-27",
+        "days_until_calving": -508,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 17,
+        "animal_id": 15915,
+        "farm_id": 128,
+        "animal_visual_id": "temp-224400012-3",
+        "conception_date": "2024-09-05",
+        "expected_calving_date": "2024-12-01",
+        "days_until_calving": -504,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 336,
+        "animal_id": 19912,
+        "farm_id": 128,
+        "animal_visual_id": "0040",
+        "conception_date": "2024-08-27",
+        "expected_calving_date": "2024-12-11",
+        "days_until_calving": -494,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 113,
+        "animal_id": 19944,
+        "farm_id": 128,
+        "animal_visual_id": "0076",
+        "conception_date": "2024-11-01",
+        "expected_calving_date": "2024-12-11",
+        "days_until_calving": -494,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 305,
+        "animal_id": 19912,
+        "farm_id": 128,
+        "animal_visual_id": "0040",
+        "conception_date": "2024-10-02",
+        "expected_calving_date": "2024-12-12",
+        "days_until_calving": -493,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 293,
+        "animal_id": 19883,
+        "farm_id": 128,
+        "animal_visual_id": "0011",
+        "conception_date": "2024-10-20",
+        "expected_calving_date": "2024-12-15",
+        "days_until_calving": -490,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 316,
+        "animal_id": 15916,
+        "farm_id": 128,
+        "animal_visual_id": "temp-224400012-4",
+        "conception_date": "2024-09-03",
+        "expected_calving_date": "2024-12-16",
+        "days_until_calving": -489,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 118,
+        "animal_id": 19917,
+        "farm_id": 128,
+        "animal_visual_id": "0045",
+        "conception_date": "2024-10-18",
+        "expected_calving_date": "2024-12-17",
+        "days_until_calving": -488,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 127,
+        "animal_id": 19951,
+        "farm_id": 128,
+        "animal_visual_id": "0083",
+        "conception_date": "2024-12-09",
+        "expected_calving_date": "2024-12-18",
+        "days_until_calving": -487,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 259,
+        "animal_id": 19884,
+        "farm_id": 128,
+        "animal_visual_id": "0012",
+        "conception_date": "2024-10-17",
+        "expected_calving_date": "2024-12-22",
+        "days_until_calving": -483,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 133,
+        "animal_id": 19935,
+        "farm_id": 128,
+        "animal_visual_id": "0067",
+        "conception_date": "2024-10-06",
+        "expected_calving_date": "2024-12-22",
+        "days_until_calving": -483,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 126,
+        "animal_id": 19928,
+        "farm_id": 128,
+        "animal_visual_id": "0059",
+        "conception_date": "2024-09-15",
+        "expected_calving_date": "2024-12-23",
+        "days_until_calving": -482,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 248,
+        "animal_id": 19939,
+        "farm_id": 128,
+        "animal_visual_id": "0071",
+        "conception_date": "2024-11-08",
+        "expected_calving_date": "2024-12-23",
+        "days_until_calving": -482,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 47,
+        "animal_id": 19903,
+        "farm_id": 128,
+        "animal_visual_id": "0031",
+        "conception_date": "2024-11-26",
+        "expected_calving_date": "2024-12-25",
+        "days_until_calving": -480,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 48,
+        "animal_id": 19932,
+        "farm_id": 128,
+        "animal_visual_id": "0064",
+        "conception_date": "2024-10-18",
+        "expected_calving_date": "2024-12-25",
+        "days_until_calving": -480,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 366,
+        "animal_id": 19900,
+        "farm_id": 128,
+        "animal_visual_id": "0028",
+        "conception_date": "2024-09-30",
+        "expected_calving_date": "2024-12-26",
+        "days_until_calving": -479,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 254,
+        "animal_id": 19881,
+        "farm_id": 128,
+        "animal_visual_id": "0009",
+        "conception_date": "2024-11-19",
+        "expected_calving_date": "2024-12-27",
+        "days_until_calving": -478,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 330,
+        "animal_id": 19910,
+        "farm_id": 128,
+        "animal_visual_id": "0038",
+        "conception_date": "2024-12-05",
+        "expected_calving_date": "2024-12-28",
+        "days_until_calving": -477,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 356,
+        "animal_id": 19894,
+        "farm_id": 128,
+        "animal_visual_id": "0022",
+        "conception_date": "2024-11-30",
+        "expected_calving_date": "2024-12-29",
+        "days_until_calving": -476,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 324,
+        "animal_id": 19897,
+        "farm_id": 128,
+        "animal_visual_id": "0025",
+        "conception_date": "2024-11-25",
+        "expected_calving_date": "2024-12-31",
+        "days_until_calving": -474,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 236,
+        "animal_id": 19949,
+        "farm_id": 128,
+        "animal_visual_id": "0081",
+        "conception_date": "2024-09-12",
+        "expected_calving_date": "2024-12-31",
+        "days_until_calving": -474,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 347,
+        "animal_id": 19925,
+        "farm_id": 128,
+        "animal_visual_id": "0053",
+        "conception_date": "2024-10-04",
+        "expected_calving_date": "2025-01-02",
+        "days_until_calving": -472,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 204,
+        "animal_id": 19932,
+        "farm_id": 128,
+        "animal_visual_id": "0064",
+        "conception_date": "2024-09-29",
+        "expected_calving_date": "2025-01-02",
+        "days_until_calving": -472,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 162,
+        "animal_id": 19889,
+        "farm_id": 128,
+        "animal_visual_id": "0017",
+        "conception_date": "2024-11-05",
+        "expected_calving_date": "2025-01-04",
+        "days_until_calving": -470,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 281,
+        "animal_id": 19920,
+        "farm_id": 128,
+        "animal_visual_id": "0048",
+        "conception_date": "2024-09-29",
+        "expected_calving_date": "2025-01-07",
+        "days_until_calving": -467,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 24,
+        "animal_id": 19962,
+        "farm_id": 128,
+        "animal_visual_id": "0094",
+        "conception_date": "2024-11-08",
+        "expected_calving_date": "2025-01-08",
+        "days_until_calving": -466,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 149,
+        "animal_id": 19892,
+        "farm_id": 128,
+        "animal_visual_id": "0020",
+        "conception_date": "2024-09-18",
+        "expected_calving_date": "2025-01-09",
+        "days_until_calving": -465,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 276,
+        "animal_id": 19878,
+        "farm_id": 128,
+        "animal_visual_id": "0006",
+        "conception_date": "2024-12-01",
+        "expected_calving_date": "2025-01-10",
+        "days_until_calving": -464,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 203,
+        "animal_id": 19917,
+        "farm_id": 128,
+        "animal_visual_id": "0045",
+        "conception_date": "2024-12-08",
+        "expected_calving_date": "2025-01-10",
+        "days_until_calving": -464,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 88,
+        "animal_id": 17361,
+        "farm_id": 128,
+        "animal_visual_id": "15565",
+        "conception_date": "2024-10-09",
+        "expected_calving_date": "2025-01-11",
+        "days_until_calving": -463,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 272,
+        "animal_id": 19967,
+        "farm_id": 128,
+        "animal_visual_id": "0099",
+        "conception_date": "2024-10-23",
+        "expected_calving_date": "2025-01-13",
+        "days_until_calving": -461,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 250,
+        "animal_id": 15916,
+        "farm_id": 128,
+        "animal_visual_id": "temp-224400012-4",
+        "conception_date": "2024-08-19",
+        "expected_calving_date": "2025-01-13",
+        "days_until_calving": -461,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 268,
+        "animal_id": 19880,
+        "farm_id": 128,
+        "animal_visual_id": "0008",
+        "conception_date": "2025-01-03",
+        "expected_calving_date": "2025-01-14",
+        "days_until_calving": -460,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 25,
+        "animal_id": 19888,
+        "farm_id": 128,
+        "animal_visual_id": "0016",
+        "conception_date": "2024-12-04",
+        "expected_calving_date": "2025-01-14",
+        "days_until_calving": -460,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 313,
+        "animal_id": 19886,
+        "farm_id": 128,
+        "animal_visual_id": "0014",
+        "conception_date": "2024-10-03",
+        "expected_calving_date": "2025-01-17",
+        "days_until_calving": -457,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 289,
+        "animal_id": 19879,
+        "farm_id": 128,
+        "animal_visual_id": "0007",
+        "conception_date": "2024-11-11",
+        "expected_calving_date": "2025-01-18",
+        "days_until_calving": -456,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 93,
+        "animal_id": 19937,
+        "farm_id": 128,
+        "animal_visual_id": "0069",
+        "conception_date": "2024-11-01",
+        "expected_calving_date": "2025-01-18",
+        "days_until_calving": -456,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 185,
+        "animal_id": 19955,
+        "farm_id": 128,
+        "animal_visual_id": "0087",
+        "conception_date": "2024-10-04",
+        "expected_calving_date": "2025-01-18",
+        "days_until_calving": -456,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 27,
+        "animal_id": 19946,
+        "farm_id": 128,
+        "animal_visual_id": "0078",
+        "conception_date": "2024-11-26",
+        "expected_calving_date": "2025-01-19",
+        "days_until_calving": -455,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 199,
+        "animal_id": 19894,
+        "farm_id": 128,
+        "animal_visual_id": "0022",
+        "conception_date": "2024-09-17",
+        "expected_calving_date": "2025-01-19",
+        "days_until_calving": -455,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 120,
+        "animal_id": 19888,
+        "farm_id": 128,
+        "animal_visual_id": "0016",
+        "conception_date": "2024-11-20",
+        "expected_calving_date": "2025-01-20",
+        "days_until_calving": -454,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 215,
+        "animal_id": 19889,
+        "farm_id": 128,
+        "animal_visual_id": "0017",
+        "conception_date": "2024-12-02",
+        "expected_calving_date": "2025-01-20",
+        "days_until_calving": -454,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 142,
+        "animal_id": 19888,
+        "farm_id": 128,
+        "animal_visual_id": "0016",
+        "conception_date": "2024-12-16",
+        "expected_calving_date": "2025-01-22",
+        "days_until_calving": -452,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 53,
+        "animal_id": 19948,
+        "farm_id": 128,
+        "animal_visual_id": "0080",
+        "conception_date": "2024-09-13",
+        "expected_calving_date": "2025-01-24",
+        "days_until_calving": -450,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 76,
+        "animal_id": 19924,
+        "farm_id": 128,
+        "animal_visual_id": "0052",
+        "conception_date": "2024-10-27",
+        "expected_calving_date": "2025-01-24",
+        "days_until_calving": -450,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 301,
+        "animal_id": 15914,
+        "farm_id": 128,
+        "animal_visual_id": "0000998",
+        "conception_date": "2024-11-30",
+        "expected_calving_date": "2025-01-25",
+        "days_until_calving": -449,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 150,
+        "animal_id": 19902,
+        "farm_id": 128,
+        "animal_visual_id": "0030",
+        "conception_date": "2024-12-04",
+        "expected_calving_date": "2025-01-26",
+        "days_until_calving": -448,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 216,
+        "animal_id": 19874,
+        "farm_id": 128,
+        "animal_visual_id": "0002",
+        "conception_date": "2024-10-05",
+        "expected_calving_date": "2025-01-26",
+        "days_until_calving": -448,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 274,
+        "animal_id": 19921,
+        "farm_id": 128,
+        "animal_visual_id": "0049",
+        "conception_date": "2024-09-17",
+        "expected_calving_date": "2025-01-28",
+        "days_until_calving": -446,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 52,
+        "animal_id": 19896,
+        "farm_id": 128,
+        "animal_visual_id": "0024",
+        "conception_date": "2024-10-09",
+        "expected_calving_date": "2025-01-28",
+        "days_until_calving": -446,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 277,
+        "animal_id": 19968,
+        "farm_id": 128,
+        "animal_visual_id": "0100",
+        "conception_date": "2024-12-16",
+        "expected_calving_date": "2025-01-30",
+        "days_until_calving": -444,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 194,
+        "animal_id": 19949,
+        "farm_id": 128,
+        "animal_visual_id": "0081",
+        "conception_date": "2024-12-20",
+        "expected_calving_date": "2025-01-30",
+        "days_until_calving": -444,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 4,
+        "animal_id": 19894,
+        "farm_id": 128,
+        "animal_visual_id": "0022",
+        "conception_date": "2024-09-25",
+        "expected_calving_date": "2025-01-31",
+        "days_until_calving": -443,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 327,
+        "animal_id": 19896,
+        "farm_id": 128,
+        "animal_visual_id": "0024",
+        "conception_date": "2024-12-30",
+        "expected_calving_date": "2025-01-31",
+        "days_until_calving": -443,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 315,
+        "animal_id": 19947,
+        "farm_id": 128,
+        "animal_visual_id": "0079",
+        "conception_date": "2024-10-16",
+        "expected_calving_date": "2025-02-02",
+        "days_until_calving": -441,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 22,
+        "animal_id": 19889,
+        "farm_id": 128,
+        "animal_visual_id": "0017",
+        "conception_date": "2024-10-08",
+        "expected_calving_date": "2025-02-03",
+        "days_until_calving": -440,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 143,
+        "animal_id": 19958,
+        "farm_id": 128,
+        "animal_visual_id": "0090",
+        "conception_date": "2024-09-15",
+        "expected_calving_date": "2025-02-03",
+        "days_until_calving": -440,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 306,
+        "animal_id": 19874,
+        "farm_id": 128,
+        "animal_visual_id": "0002",
+        "conception_date": "2024-09-22",
+        "expected_calving_date": "2025-02-04",
+        "days_until_calving": -439,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 344,
+        "animal_id": 19888,
+        "farm_id": 128,
+        "animal_visual_id": "0016",
+        "conception_date": "2025-01-09",
+        "expected_calving_date": "2025-02-04",
+        "days_until_calving": -439,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 128,
+        "animal_id": 19909,
+        "farm_id": 128,
+        "animal_visual_id": "0037",
+        "conception_date": "2024-12-13",
+        "expected_calving_date": "2025-02-04",
+        "days_until_calving": -439,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 156,
+        "animal_id": 19951,
+        "farm_id": 128,
+        "animal_visual_id": "0083",
+        "conception_date": "2024-10-06",
+        "expected_calving_date": "2025-02-05",
+        "days_until_calving": -438,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 362,
+        "animal_id": 19962,
+        "farm_id": 128,
+        "animal_visual_id": "0094",
+        "conception_date": "2024-09-25",
+        "expected_calving_date": "2025-02-06",
+        "days_until_calving": -437,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 311,
+        "animal_id": 19965,
+        "farm_id": 128,
+        "animal_visual_id": "0097",
+        "conception_date": "2024-12-01",
+        "expected_calving_date": "2025-02-07",
+        "days_until_calving": -436,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 70,
+        "animal_id": 19957,
+        "farm_id": 128,
+        "animal_visual_id": "0089",
+        "conception_date": "2024-09-26",
+        "expected_calving_date": "2025-02-07",
+        "days_until_calving": -436,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 94,
+        "animal_id": 19903,
+        "farm_id": 128,
+        "animal_visual_id": "0031",
+        "conception_date": "2024-11-21",
+        "expected_calving_date": "2025-02-07",
+        "days_until_calving": -436,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 8,
+        "animal_id": 19943,
+        "farm_id": 128,
+        "animal_visual_id": "0075",
+        "conception_date": "2024-11-19",
+        "expected_calving_date": "2025-02-09",
+        "days_until_calving": -434,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 242,
+        "animal_id": 19875,
+        "farm_id": 128,
+        "animal_visual_id": "0003",
+        "conception_date": "2024-11-13",
+        "expected_calving_date": "2025-02-10",
+        "days_until_calving": -433,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 244,
+        "animal_id": 19902,
+        "farm_id": 128,
+        "animal_visual_id": "0030",
+        "conception_date": "2025-01-20",
+        "expected_calving_date": "2025-02-10",
+        "days_until_calving": -433,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 308,
+        "animal_id": 19881,
+        "farm_id": 128,
+        "animal_visual_id": "0009",
+        "conception_date": "2024-12-04",
+        "expected_calving_date": "2025-02-11",
+        "days_until_calving": -432,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 112,
+        "animal_id": 19925,
+        "farm_id": 128,
+        "animal_visual_id": "0053",
+        "conception_date": "2024-09-25",
+        "expected_calving_date": "2025-02-11",
+        "days_until_calving": -432,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 116,
+        "animal_id": 19880,
+        "farm_id": 128,
+        "animal_visual_id": "0008",
+        "conception_date": "2024-10-01",
+        "expected_calving_date": "2025-02-13",
+        "days_until_calving": -430,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 105,
+        "animal_id": 19885,
+        "farm_id": 128,
+        "animal_visual_id": "0013",
+        "conception_date": "2024-11-25",
+        "expected_calving_date": "2025-02-14",
+        "days_until_calving": -429,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 220,
+        "animal_id": 19896,
+        "farm_id": 128,
+        "animal_visual_id": "0024",
+        "conception_date": "2024-11-05",
+        "expected_calving_date": "2025-02-14",
+        "days_until_calving": -429,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 264,
+        "animal_id": 19930,
+        "farm_id": 128,
+        "animal_visual_id": "0062",
+        "conception_date": "2024-11-04",
+        "expected_calving_date": "2025-02-15",
+        "days_until_calving": -428,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 190,
+        "animal_id": 19930,
+        "farm_id": 128,
+        "animal_visual_id": "0062",
+        "conception_date": "2024-11-26",
+        "expected_calving_date": "2025-02-17",
+        "days_until_calving": -426,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 98,
+        "animal_id": 19936,
+        "farm_id": 128,
+        "animal_visual_id": "0068",
+        "conception_date": "2024-10-10",
+        "expected_calving_date": "2025-02-18",
+        "days_until_calving": -425,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 109,
+        "animal_id": 19927,
+        "farm_id": 128,
+        "animal_visual_id": "0058",
+        "conception_date": "2024-10-22",
+        "expected_calving_date": "2025-02-18",
+        "days_until_calving": -425,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 186,
+        "animal_id": 19925,
+        "farm_id": 128,
+        "animal_visual_id": "0053",
+        "conception_date": "2024-11-16",
+        "expected_calving_date": "2025-02-18",
+        "days_until_calving": -425,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 278,
+        "animal_id": 19946,
+        "farm_id": 128,
+        "animal_visual_id": "0078",
+        "conception_date": "2025-02-17",
+        "expected_calving_date": "2025-02-19",
+        "days_until_calving": -424,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 239,
+        "animal_id": 19888,
+        "farm_id": 128,
+        "animal_visual_id": "0016",
+        "conception_date": "2025-01-02",
+        "expected_calving_date": "2025-02-19",
+        "days_until_calving": -424,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 251,
+        "animal_id": 15916,
+        "farm_id": 128,
+        "animal_visual_id": "temp-224400012-4",
+        "conception_date": "2024-11-29",
+        "expected_calving_date": "2025-02-19",
+        "days_until_calving": -424,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 100,
+        "animal_id": 15914,
+        "farm_id": 128,
+        "animal_visual_id": "0000998",
+        "conception_date": "2024-12-26",
+        "expected_calving_date": "2025-02-20",
+        "days_until_calving": -423,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 121,
+        "animal_id": 19927,
+        "farm_id": 128,
+        "animal_visual_id": "0058",
+        "conception_date": "2024-08-29",
+        "expected_calving_date": "2025-02-21",
+        "days_until_calving": -422,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 319,
+        "animal_id": 15918,
+        "farm_id": 128,
+        "animal_visual_id": "0007890",
+        "conception_date": "2024-10-31",
+        "expected_calving_date": "2025-02-22",
+        "days_until_calving": -421,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 132,
+        "animal_id": 19927,
+        "farm_id": 128,
+        "animal_visual_id": "0058",
+        "conception_date": "2025-01-15",
+        "expected_calving_date": "2025-02-22",
+        "days_until_calving": -421,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 139,
+        "animal_id": 19920,
+        "farm_id": 128,
+        "animal_visual_id": "0048",
+        "conception_date": "2024-10-28",
+        "expected_calving_date": "2025-02-22",
+        "days_until_calving": -421,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 11,
+        "animal_id": 19960,
+        "farm_id": 128,
+        "animal_visual_id": "0092",
+        "conception_date": "2024-11-24",
+        "expected_calving_date": "2025-02-23",
+        "days_until_calving": -420,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 286,
+        "animal_id": 19936,
+        "farm_id": 128,
+        "animal_visual_id": "0068",
+        "conception_date": "2024-11-13",
+        "expected_calving_date": "2025-02-23",
+        "days_until_calving": -420,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 153,
+        "animal_id": 19891,
+        "farm_id": 128,
+        "animal_visual_id": "0019",
+        "conception_date": "2024-12-12",
+        "expected_calving_date": "2025-02-23",
+        "days_until_calving": -420,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 233,
+        "animal_id": 19930,
+        "farm_id": 128,
+        "animal_visual_id": "0062",
+        "conception_date": "2024-10-15",
+        "expected_calving_date": "2025-02-23",
+        "days_until_calving": -420,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 246,
+        "animal_id": 19934,
+        "farm_id": 128,
+        "animal_visual_id": "0066",
+        "conception_date": "2024-12-07",
+        "expected_calving_date": "2025-02-23",
+        "days_until_calving": -420,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 39,
+        "animal_id": 15916,
+        "farm_id": 128,
+        "animal_visual_id": "temp-224400012-4",
+        "conception_date": "2024-12-21",
+        "expected_calving_date": "2025-02-24",
+        "days_until_calving": -419,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 310,
+        "animal_id": 19895,
+        "farm_id": 128,
+        "animal_visual_id": "0023",
+        "conception_date": "2024-11-27",
+        "expected_calving_date": "2025-02-24",
+        "days_until_calving": -419,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 115,
+        "animal_id": 19950,
+        "farm_id": 128,
+        "animal_visual_id": "0082",
+        "conception_date": "2025-01-11",
+        "expected_calving_date": "2025-02-24",
+        "days_until_calving": -419,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 364,
+        "animal_id": 19963,
+        "farm_id": 128,
+        "animal_visual_id": "0095",
+        "conception_date": "2024-11-15",
+        "expected_calving_date": "2025-02-25",
+        "days_until_calving": -418,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 209,
+        "animal_id": 19883,
+        "farm_id": 128,
+        "animal_visual_id": "0011",
+        "conception_date": "2024-11-27",
+        "expected_calving_date": "2025-02-25",
+        "days_until_calving": -418,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 326,
+        "animal_id": 15918,
+        "farm_id": 128,
+        "animal_visual_id": "0007890",
+        "conception_date": "2024-12-07",
+        "expected_calving_date": "2025-02-26",
+        "days_until_calving": -417,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 174,
+        "animal_id": 19922,
+        "farm_id": 128,
+        "animal_visual_id": "0050",
+        "conception_date": "2024-10-22",
+        "expected_calving_date": "2025-02-26",
+        "days_until_calving": -417,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 298,
+        "animal_id": 19896,
+        "farm_id": 128,
+        "animal_visual_id": "0024",
+        "conception_date": "2024-12-03",
+        "expected_calving_date": "2025-02-27",
+        "days_until_calving": -416,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 63,
+        "animal_id": 19918,
+        "farm_id": 128,
+        "animal_visual_id": "0046",
+        "conception_date": "2024-10-07",
+        "expected_calving_date": "2025-02-28",
+        "days_until_calving": -415,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 124,
+        "animal_id": 19932,
+        "farm_id": 128,
+        "animal_visual_id": "0064",
+        "conception_date": "2024-10-20",
+        "expected_calving_date": "2025-02-28",
+        "days_until_calving": -415,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 7,
+        "animal_id": 19943,
+        "farm_id": 128,
+        "animal_visual_id": "0075",
+        "conception_date": "2024-11-27",
+        "expected_calving_date": "2025-03-01",
+        "days_until_calving": -414,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 151,
+        "animal_id": 19878,
+        "farm_id": 128,
+        "animal_visual_id": "0006",
+        "conception_date": "2025-01-05",
+        "expected_calving_date": "2025-03-02",
+        "days_until_calving": -413,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 50,
+        "animal_id": 15917,
+        "farm_id": 128,
+        "animal_visual_id": "temp-224400012-5",
+        "conception_date": "2024-12-02",
+        "expected_calving_date": "2025-03-03",
+        "days_until_calving": -412,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 241,
+        "animal_id": 19879,
+        "farm_id": 128,
+        "animal_visual_id": "0007",
+        "conception_date": "2024-11-26",
+        "expected_calving_date": "2025-03-03",
+        "days_until_calving": -412,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 269,
+        "animal_id": 19964,
+        "farm_id": 128,
+        "animal_visual_id": "0096",
+        "conception_date": "2024-09-14",
+        "expected_calving_date": "2025-03-04",
+        "days_until_calving": -411,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 184,
+        "animal_id": 19968,
+        "farm_id": 128,
+        "animal_visual_id": "0100",
+        "conception_date": "2025-01-13",
+        "expected_calving_date": "2025-03-04",
+        "days_until_calving": -411,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 23,
+        "animal_id": 19902,
+        "farm_id": 128,
+        "animal_visual_id": "0030",
+        "conception_date": "2024-10-18",
+        "expected_calving_date": "2025-03-05",
+        "days_until_calving": -410,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 168,
+        "animal_id": 19912,
+        "farm_id": 128,
+        "animal_visual_id": "0040",
+        "conception_date": "2024-12-22",
+        "expected_calving_date": "2025-03-05",
+        "days_until_calving": -410,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 180,
+        "animal_id": 19963,
+        "farm_id": 128,
+        "animal_visual_id": "0095",
+        "conception_date": "2024-11-19",
+        "expected_calving_date": "2025-03-05",
+        "days_until_calving": -410,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 332,
+        "animal_id": 19946,
+        "farm_id": 128,
+        "animal_visual_id": "0078",
+        "conception_date": "2024-09-17",
+        "expected_calving_date": "2025-03-06",
+        "days_until_calving": -409,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 340,
+        "animal_id": 19924,
+        "farm_id": 128,
+        "animal_visual_id": "0052",
+        "conception_date": "2024-11-12",
+        "expected_calving_date": "2025-03-06",
+        "days_until_calving": -409,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 348,
+        "animal_id": 19950,
+        "farm_id": 128,
+        "animal_visual_id": "0082",
+        "conception_date": "2024-09-21",
+        "expected_calving_date": "2025-03-06",
+        "days_until_calving": -409,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 102,
+        "animal_id": 19939,
+        "farm_id": 128,
+        "animal_visual_id": "0071",
+        "conception_date": "2025-01-30",
+        "expected_calving_date": "2025-03-06",
+        "days_until_calving": -409,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 208,
+        "animal_id": 19875,
+        "farm_id": 128,
+        "animal_visual_id": "0003",
+        "conception_date": "2024-12-01",
+        "expected_calving_date": "2025-03-06",
+        "days_until_calving": -409,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 213,
+        "animal_id": 19939,
+        "farm_id": 128,
+        "animal_visual_id": "0071",
+        "conception_date": "2025-01-24",
+        "expected_calving_date": "2025-03-06",
+        "days_until_calving": -409,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 235,
+        "animal_id": 19897,
+        "farm_id": 128,
+        "animal_visual_id": "0025",
+        "conception_date": "2024-09-20",
+        "expected_calving_date": "2025-03-06",
+        "days_until_calving": -409,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 304,
+        "animal_id": 19958,
+        "farm_id": 128,
+        "animal_visual_id": "0090",
+        "conception_date": "2024-11-18",
+        "expected_calving_date": "2025-03-07",
+        "days_until_calving": -408,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 96,
+        "animal_id": 19915,
+        "farm_id": 128,
+        "animal_visual_id": "0043",
+        "conception_date": "2024-10-21",
+        "expected_calving_date": "2025-03-07",
+        "days_until_calving": -408,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 45,
+        "animal_id": 19880,
+        "farm_id": 128,
+        "animal_visual_id": "0008",
+        "conception_date": "2024-12-05",
+        "expected_calving_date": "2025-03-09",
+        "days_until_calving": -406,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 183,
+        "animal_id": 19946,
+        "farm_id": 128,
+        "animal_visual_id": "0078",
+        "conception_date": "2024-11-17",
+        "expected_calving_date": "2025-03-09",
+        "days_until_calving": -406,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 360,
+        "animal_id": 19910,
+        "farm_id": 128,
+        "animal_visual_id": "0038",
+        "conception_date": "2024-09-15",
+        "expected_calving_date": "2025-03-10",
+        "days_until_calving": -405,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 261,
+        "animal_id": 19962,
+        "farm_id": 128,
+        "animal_visual_id": "0094",
+        "conception_date": "2024-11-21",
+        "expected_calving_date": "2025-03-11",
+        "days_until_calving": -404,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 247,
+        "animal_id": 19890,
+        "farm_id": 128,
+        "animal_visual_id": "0018",
+        "conception_date": "2024-09-26",
+        "expected_calving_date": "2025-03-11",
+        "days_until_calving": -404,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 95,
+        "animal_id": 19962,
+        "farm_id": 128,
+        "animal_visual_id": "0094",
+        "conception_date": "2025-01-24",
+        "expected_calving_date": "2025-03-12",
+        "days_until_calving": -403,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 131,
+        "animal_id": 19915,
+        "farm_id": 128,
+        "animal_visual_id": "0043",
+        "conception_date": "2024-12-05",
+        "expected_calving_date": "2025-03-12",
+        "days_until_calving": -403,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 191,
+        "animal_id": 19902,
+        "farm_id": 128,
+        "animal_visual_id": "0030",
+        "conception_date": "2024-11-02",
+        "expected_calving_date": "2025-03-12",
+        "days_until_calving": -403,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 167,
+        "animal_id": 19879,
+        "farm_id": 128,
+        "animal_visual_id": "0007",
+        "conception_date": "2024-12-31",
+        "expected_calving_date": "2025-03-14",
+        "days_until_calving": -401,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 231,
+        "animal_id": 19951,
+        "farm_id": 128,
+        "animal_visual_id": "0083",
+        "conception_date": "2024-10-14",
+        "expected_calving_date": "2025-03-14",
+        "days_until_calving": -401,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 322,
+        "animal_id": 15918,
+        "farm_id": 128,
+        "animal_visual_id": "0007890",
+        "conception_date": "2024-10-06",
+        "expected_calving_date": "2025-03-15",
+        "days_until_calving": -400,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 367,
+        "animal_id": 19879,
+        "farm_id": 128,
+        "animal_visual_id": "0007",
+        "conception_date": "2024-11-28",
+        "expected_calving_date": "2025-03-15",
+        "days_until_calving": -400,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 122,
+        "animal_id": 19878,
+        "farm_id": 128,
+        "animal_visual_id": "0006",
+        "conception_date": "2024-11-07",
+        "expected_calving_date": "2025-03-15",
+        "days_until_calving": -400,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 176,
+        "animal_id": 19949,
+        "farm_id": 128,
+        "animal_visual_id": "0081",
+        "conception_date": "2024-12-04",
+        "expected_calving_date": "2025-03-15",
+        "days_until_calving": -400,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 193,
+        "animal_id": 19890,
+        "farm_id": 128,
+        "animal_visual_id": "0018",
+        "conception_date": "2025-01-15",
+        "expected_calving_date": "2025-03-16",
+        "days_until_calving": -399,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 6,
+        "animal_id": 19891,
+        "farm_id": 128,
+        "animal_visual_id": "0019",
+        "conception_date": "2024-10-10",
+        "expected_calving_date": "2025-03-17",
+        "days_until_calving": -398,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 166,
+        "animal_id": 19903,
+        "farm_id": 128,
+        "animal_visual_id": "0031",
+        "conception_date": "2025-01-14",
+        "expected_calving_date": "2025-03-17",
+        "days_until_calving": -398,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 275,
+        "animal_id": 19890,
+        "farm_id": 128,
+        "animal_visual_id": "0018",
+        "conception_date": "2024-12-03",
+        "expected_calving_date": "2025-03-18",
+        "days_until_calving": -397,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 78,
+        "animal_id": 19949,
+        "farm_id": 128,
+        "animal_visual_id": "0081",
+        "conception_date": "2024-12-28",
+        "expected_calving_date": "2025-03-18",
+        "days_until_calving": -397,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 79,
+        "animal_id": 19956,
+        "farm_id": 128,
+        "animal_visual_id": "0088",
+        "conception_date": "2024-11-14",
+        "expected_calving_date": "2025-03-18",
+        "days_until_calving": -397,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 32,
+        "animal_id": 19914,
+        "farm_id": 128,
+        "animal_visual_id": "0042",
+        "conception_date": "2025-02-03",
+        "expected_calving_date": "2025-03-19",
+        "days_until_calving": -396,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 200,
+        "animal_id": 19888,
+        "farm_id": 128,
+        "animal_visual_id": "0016",
+        "conception_date": "2024-12-24",
+        "expected_calving_date": "2025-03-19",
+        "days_until_calving": -396,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 207,
+        "animal_id": 19889,
+        "farm_id": 128,
+        "animal_visual_id": "0017",
+        "conception_date": "2024-11-07",
+        "expected_calving_date": "2025-03-21",
+        "days_until_calving": -394,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 163,
+        "animal_id": 19914,
+        "farm_id": 128,
+        "animal_visual_id": "0042",
+        "conception_date": "2024-10-29",
+        "expected_calving_date": "2025-03-22",
+        "days_until_calving": -393,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 30,
+        "animal_id": 19890,
+        "farm_id": 128,
+        "animal_visual_id": "0018",
+        "conception_date": "2025-01-18",
+        "expected_calving_date": "2025-03-24",
+        "days_until_calving": -391,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 37,
+        "animal_id": 19941,
+        "farm_id": 128,
+        "animal_visual_id": "0073",
+        "conception_date": "2024-10-17",
+        "expected_calving_date": "2025-03-26",
+        "days_until_calving": -389,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 49,
+        "animal_id": 19892,
+        "farm_id": 128,
+        "animal_visual_id": "0020",
+        "conception_date": "2024-11-22",
+        "expected_calving_date": "2025-03-27",
+        "days_until_calving": -388,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 255,
+        "animal_id": 19895,
+        "farm_id": 128,
+        "animal_visual_id": "0023",
+        "conception_date": "2024-10-21",
+        "expected_calving_date": "2025-03-27",
+        "days_until_calving": -388,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 226,
+        "animal_id": 19874,
+        "farm_id": 128,
+        "animal_visual_id": "0002",
+        "conception_date": "2024-11-18",
+        "expected_calving_date": "2025-03-28",
+        "days_until_calving": -387,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 138,
+        "animal_id": 19903,
+        "farm_id": 128,
+        "animal_visual_id": "0031",
+        "conception_date": "2024-11-18",
+        "expected_calving_date": "2025-03-29",
+        "days_until_calving": -386,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 111,
+        "animal_id": 19902,
+        "farm_id": 128,
+        "animal_visual_id": "0030",
+        "conception_date": "2025-01-27",
+        "expected_calving_date": "2025-03-30",
+        "days_until_calving": -385,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 18,
+        "animal_id": 19935,
+        "farm_id": 128,
+        "animal_visual_id": "0067",
+        "conception_date": "2024-10-07",
+        "expected_calving_date": "2025-04-07",
+        "days_until_calving": -377,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 323,
+        "animal_id": 19940,
+        "farm_id": 128,
+        "animal_visual_id": "0072",
+        "conception_date": "2024-12-01",
+        "expected_calving_date": "2025-04-10",
+        "days_until_calving": -374,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 71,
+        "animal_id": 19958,
+        "farm_id": 128,
+        "animal_visual_id": "0090",
+        "conception_date": "2024-11-17",
+        "expected_calving_date": "2025-04-11",
+        "days_until_calving": -373,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 228,
+        "animal_id": 19963,
+        "farm_id": 128,
+        "animal_visual_id": "0095",
+        "conception_date": "2025-02-02",
+        "expected_calving_date": "2025-04-11",
+        "days_until_calving": -373,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 333,
+        "animal_id": 19928,
+        "farm_id": 128,
+        "animal_visual_id": "0059",
+        "conception_date": "2024-12-29",
+        "expected_calving_date": "2025-04-12",
+        "days_until_calving": -372,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 221,
+        "animal_id": 19936,
+        "farm_id": 128,
+        "animal_visual_id": "0068",
+        "conception_date": "2024-11-14",
+        "expected_calving_date": "2025-04-12",
+        "days_until_calving": -372,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 328,
+        "animal_id": 19898,
+        "farm_id": 128,
+        "animal_visual_id": "0026",
+        "conception_date": "2024-11-02",
+        "expected_calving_date": "2025-04-13",
+        "days_until_calving": -371,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 335,
+        "animal_id": 15915,
+        "farm_id": 128,
+        "animal_visual_id": "temp-224400012-3",
+        "conception_date": "2024-12-10",
+        "expected_calving_date": "2025-04-13",
+        "days_until_calving": -371,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 129,
+        "animal_id": 19932,
+        "farm_id": 128,
+        "animal_visual_id": "0064",
+        "conception_date": "2025-01-12",
+        "expected_calving_date": "2025-04-14",
+        "days_until_calving": -370,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 158,
+        "animal_id": 19917,
+        "farm_id": 128,
+        "animal_visual_id": "0045",
+        "conception_date": "2025-01-14",
+        "expected_calving_date": "2025-04-14",
+        "days_until_calving": -370,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 238,
+        "animal_id": 19957,
+        "farm_id": 128,
+        "animal_visual_id": "0089",
+        "conception_date": "2024-12-16",
+        "expected_calving_date": "2025-04-15",
+        "days_until_calving": -369,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 20,
+        "animal_id": 19955,
+        "farm_id": 128,
+        "animal_visual_id": "0087",
+        "conception_date": "2024-12-08",
+        "expected_calving_date": "2025-04-16",
+        "days_until_calving": -368,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 89,
+        "animal_id": 19881,
+        "farm_id": 128,
+        "animal_visual_id": "0009",
+        "conception_date": "2024-11-26",
+        "expected_calving_date": "2025-04-18",
+        "days_until_calving": -366,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 19,
+        "animal_id": 19888,
+        "farm_id": 128,
+        "animal_visual_id": "0016",
+        "conception_date": "2024-11-24",
+        "expected_calving_date": "2025-04-22",
+        "days_until_calving": -362,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 14,
+        "animal_id": 19912,
+        "farm_id": 128,
+        "animal_visual_id": "0040",
+        "conception_date": "2024-11-06",
+        "expected_calving_date": "2025-04-23",
+        "days_until_calving": -361,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 119,
+        "animal_id": 19876,
+        "farm_id": 128,
+        "animal_visual_id": "0004",
+        "conception_date": "2025-02-09",
+        "expected_calving_date": "2025-04-24",
+        "days_until_calving": -360,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 44,
+        "animal_id": 19896,
+        "farm_id": 128,
+        "animal_visual_id": "0024",
+        "conception_date": "2024-12-09",
+        "expected_calving_date": "2025-04-26",
+        "days_until_calving": -358,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 140,
+        "animal_id": 19961,
+        "farm_id": 128,
+        "animal_visual_id": "0093",
+        "conception_date": "2024-12-07",
+        "expected_calving_date": "2025-04-26",
+        "days_until_calving": -358,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 165,
+        "animal_id": 19941,
+        "farm_id": 128,
+        "animal_visual_id": "0073",
+        "conception_date": "2024-10-14",
+        "expected_calving_date": "2025-04-26",
+        "days_until_calving": -358,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 210,
+        "animal_id": 19937,
+        "farm_id": 128,
+        "animal_visual_id": "0069",
+        "conception_date": "2024-11-13",
+        "expected_calving_date": "2025-04-28",
+        "days_until_calving": -356,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 144,
+        "animal_id": 19920,
+        "farm_id": 128,
+        "animal_visual_id": "0048",
+        "conception_date": "2025-01-09",
+        "expected_calving_date": "2025-05-01",
+        "days_until_calving": -353,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 309,
+        "animal_id": 19913,
+        "farm_id": 128,
+        "animal_visual_id": "0041",
+        "conception_date": "2024-11-13",
+        "expected_calving_date": "2025-05-02",
+        "days_until_calving": -352,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 287,
+        "animal_id": 19874,
+        "farm_id": 128,
+        "animal_visual_id": "0002",
+        "conception_date": "2024-11-04",
+        "expected_calving_date": "2025-05-04",
+        "days_until_calving": -350,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 58,
+        "animal_id": 19935,
+        "farm_id": 128,
+        "animal_visual_id": "0067",
+        "conception_date": "2024-11-03",
+        "expected_calving_date": "2025-05-06",
+        "days_until_calving": -348,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 317,
+        "animal_id": 19950,
+        "farm_id": 128,
+        "animal_visual_id": "0082",
+        "conception_date": "2025-01-26",
+        "expected_calving_date": "2025-05-09",
+        "days_until_calving": -345,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 104,
+        "animal_id": 19916,
+        "farm_id": 128,
+        "animal_visual_id": "0044",
+        "conception_date": "2025-02-12",
+        "expected_calving_date": "2025-05-10",
+        "days_until_calving": -344,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 283,
+        "animal_id": 19921,
+        "farm_id": 128,
+        "animal_visual_id": "0049",
+        "conception_date": "2025-01-21",
+        "expected_calving_date": "2025-05-11",
+        "days_until_calving": -343,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 16,
+        "animal_id": 19949,
+        "farm_id": 128,
+        "animal_visual_id": "0081",
+        "conception_date": "2024-11-18",
+        "expected_calving_date": "2025-05-13",
+        "days_until_calving": -341,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 291,
+        "animal_id": 19883,
+        "farm_id": 128,
+        "animal_visual_id": "0011",
+        "conception_date": "2025-02-16",
+        "expected_calving_date": "2025-05-15",
+        "days_until_calving": -339,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 357,
+        "animal_id": 19935,
+        "farm_id": 128,
+        "animal_visual_id": "0067",
+        "conception_date": "2024-12-29",
+        "expected_calving_date": "2025-05-15",
+        "days_until_calving": -339,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 148,
+        "animal_id": 19903,
+        "farm_id": 128,
+        "animal_visual_id": "0031",
+        "conception_date": "2025-01-01",
+        "expected_calving_date": "2025-05-15",
+        "days_until_calving": -339,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 65,
+        "animal_id": 19917,
+        "farm_id": 128,
+        "animal_visual_id": "0045",
+        "conception_date": "2025-01-06",
+        "expected_calving_date": "2025-05-18",
+        "days_until_calving": -336,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 345,
+        "animal_id": 19961,
+        "farm_id": 128,
+        "animal_visual_id": "0093",
+        "conception_date": "2025-01-13",
+        "expected_calving_date": "2025-05-21",
+        "days_until_calving": -333,
+        "pregnancy_stage": "overdue"
+      },
+      {
+        "pregnancy_id": 5,
+        "animal_id": 19904,
+        "farm_id": 128,
+        "animal_visual_id": "0032",
+        "conception_date": "2025-02-09",
+        "expected_calving_date": "2025-05-27",
+        "days_until_calving": -327,
+        "pregnancy_stage": "overdue"
+      }
+    ],
+    "stage_distribution": {
+      "early_pregnancy": 0,
+      "mid_pregnancy": 0,
+      "late_pregnancy": 0,
+      "overdue": 184
+    }
+  }
+}

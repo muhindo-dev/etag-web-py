@@ -1,0 +1,16 @@
+{
+  "run_ts": "20260419T014139Z",
+  "days_back": 180,
+  "files": {
+    "slaughter_overview": "outputs/butchery/slaughter_overview_20260419T014139Z.json",
+    "distribution_cut_mix": "outputs/butchery/distribution_cut_mix_20260419T014139Z.json",
+    "packaging_throughput": "outputs/butchery/packaging_throughput_20260419T014139Z.json",
+    "label_tasks": "outputs/butchery/label_tasks_20260419T014139Z.json"
+  },
+  "row_counts": {
+    "slaughter_overview": 1,
+    "distribution_cut_mix": 5,
+    "packaging_throughput": 5,
+    "label_tasks": 1
+  }
+}

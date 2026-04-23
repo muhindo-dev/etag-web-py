@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-04-19T00:39:54.449451+00:00",
+  "finished_at": "2026-04-19T00:39:54.949999+00:00",
+  "duration_seconds": 0.5,
+  "days": 180,
+  "channels": [
+    "console",
+    "json_outbox"
+  ],
+  "artifacts": {
+    "disease_risk": "outputs/models/disease_risk_20260419T003954Z.json",
+    "early_warning": "outputs/warnings/early_warning_20260419T003954Z.json"
+  },
+  "delivery": {
+    "generated_at": "2026-04-19T00:39:54.949988+00:00",
+    "alerts_selected": 1,
+    "channels": [
+      "console",
+      "json_outbox"
+    ],
+    "delivered": {
+      "console": 1,
+      "json_outbox": "outputs/alerts/alert_outbox_20260419T003954Z.json"
+    }
+  }
+}

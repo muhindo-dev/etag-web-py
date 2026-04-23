@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-04-19T01:07:51.492308+00:00",
+  "min_level": "high",
+  "count": 1,
+  "alerts": [
+    {
+      "farm_id": 186,
+      "warning_score": 63.52,
+      "warning_level": "high",
+      "disease_risk_probability": 0.5008,
+      "anomaly_signal_count": 5,
+      "top_anomaly_severity": "high",
+      "quality_penalty": 6.61,
+      "inactivity_days": 0,
+      "trigger_reasons": [
+        "5 anomaly signal(s)",
+        "elevated disease baseline risk",
+        "Activity surge: 791 events vs normal 65\u201369"
+      ],
+      "recommended_action": "Schedule inspection and targeted intervention this week"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "run_ts": "smoketest",
+  "days_back": 365,
+  "files": {
+    "slaughter_overview": "outputs/butchery/slaughter_overview_smoketest.json",
+    "distribution_cut_mix": "outputs/butchery/distribution_cut_mix_smoketest.json",
+    "packaging_throughput": "outputs/butchery/packaging_throughput_smoketest.json",
+    "label_tasks": "outputs/butchery/label_tasks_smoketest.json"
+  },
+  "row_counts": {
+    "slaughter_overview": 1,
+    "distribution_cut_mix": 5,
+    "packaging_throughput": 5,
+    "label_tasks": 1
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-04-19T01:23:03.665339+00:00",
+  "days_analyzed": 180,
+  "total_signals": 12,
+  "high_severity": 5,
+  "medium_severity": 7,
+  "low_severity": 0,
+  "signals": [
+    {
+      "entity_id": 128,
+      "entity_type": "farm",
+      "anomaly_type": "reproduction",
+      "severity": "high",
+      "metric_value": 0.9068,
+      "expected_range": [
+        0.0,
+        0.25
+      ],
+      "detection_method": "rule_based",
+      "reason": "High abortion ratio: 331/365 pregnancies",
+      "recommended_action": "Review breeding practices, pregnancy follow-up, and abortion causes",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 14100,
+      "entity_type": "farm",
+      "anomaly_type": "reproduction",
+      "severity": "high",
+      "metric_value": 0.5,
+      "expected_range": [
+        0.0,
+        0.25
+      ],
+      "detection_method": "rule_based",
+      "reason": "High abortion ratio: 1/2 pregnancies",
+      "recommended_action": "Review breeding practices, pregnancy follow-up, and abortion causes",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 34,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "high",
+      "metric_value": -292.0,
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Negative available carcass weight detected",
+      "recommended_action": "Reconcile carcass allocation and downstream distribution weights",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 36,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "high",
+      "metric_value": -32.0,
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Negative available carcass weight detected",
+      "recommended_action": "Reconcile carcass allocation and downstream distribution weights",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 37,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "high",
+      "metric_value": -109.0,
+      "expected_range": [
+        0.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Negative available carcass weight detected",
+      "recommended_action": "Reconcile carcass allocation and downstream distribution weights",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 28,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "medium",
+      "metric_value": null,
+      "expected_range": null,
+      "detection_method": "rule_based",
+      "reason": "Incomplete slaughter record contains post-grade fields",
+      "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 29,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "medium",
+      "metric_value": null,
+      "expected_range": null,
+      "detection_method": "rule_based",
+      "reason": "Incomplete slaughter record contains post-grade fields",
+      "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 30,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "medium",
+      "metric_value": null,
+      "expected_range": null,
+      "detection_method": "rule_based",
+      "reason": "Incomplete slaughter record contains post-grade fields",
+      "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 31,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "medium",
+      "metric_value": null,
+      "expected_range": null,
+      "detection_method": "rule_based",
+      "reason": "Incomplete slaughter record contains post-grade fields",
+      "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 33,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "medium",
+      "metric_value": null,
+      "expected_range": null,
+      "detection_method": "rule_based",
+      "reason": "Incomplete slaughter record contains post-grade fields",
+      "recommended_action": "Check workflow completion flags and post-slaughter data entry",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 8,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "medium",
+      "metric_value": 66.0,
+      "expected_range": [
+        8.85,
+        15.8
+      ],
+      "detection_method": "iqr",
+      "reason": "Packaging total weight outlier",
+      "recommended_action": "Verify package composition totals and barcode batch integrity",
+      "detected_on": "2026-02-01"
+    },
+    {
+      "entity_id": 10,
+      "entity_type": "operation",
+      "anomaly_type": "butchery",
+      "severity": "medium",
+      "metric_value": 62.0,
+      "expected_range": [
+        8.85,
+        15.8
+      ],
+      "detection_method": "iqr",
+      "reason": "Packaging total weight outlier",
+      "recommended_action": "Verify package composition totals and barcode batch integrity",
+      "detected_on": "2026-02-01"
+    }
+  ],
+  "farm_risk_ranking": [
+    {
+      "farm_id": 128,
+      "risk_score": 3,
+      "signal_count": 1,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 14100,
+      "risk_score": 3,
+      "signal_count": 1,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 34,
+      "risk_score": 3,
+      "signal_count": 1,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 36,
+      "risk_score": 3,
+      "signal_count": 1,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 37,
+      "risk_score": 3,
+      "signal_count": 1,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 28,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 29,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 30,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 31,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 33,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 8,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 10,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    }
+  ]
+}

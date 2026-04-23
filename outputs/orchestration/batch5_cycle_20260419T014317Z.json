@@ -1,0 +1,165 @@
+{
+  "started_at": "2026-04-19T01:43:17.051999+00:00",
+  "finished_at": "2026-04-19T01:43:39.381718+00:00",
+  "duration_seconds": 22.33,
+  "status": "ok",
+  "days": 180,
+  "channels": [
+    "console",
+    "json_outbox"
+  ],
+  "steps": [
+    {
+      "name": "disease_risk",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:17.052024+00:00",
+      "finished_at": "2026-04-19T01:43:17.662267+00:00",
+      "duration_seconds": 0.61,
+      "result": "outputs/models/disease_risk_20260419T014317Z.json"
+    },
+    {
+      "name": "mortality_risk",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:17.662281+00:00",
+      "finished_at": "2026-04-19T01:43:38.413473+00:00",
+      "duration_seconds": 20.75,
+      "result": "outputs/models/mortality_risk_20260419T014338Z.json"
+    },
+    {
+      "name": "advanced_anomalies",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:38.413487+00:00",
+      "finished_at": "2026-04-19T01:43:38.538537+00:00",
+      "duration_seconds": 0.13,
+      "result": "outputs/anomalies/advanced_anomaly_report_20260419T014338Z.json"
+    },
+    {
+      "name": "early_warning",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:38.538549+00:00",
+      "finished_at": "2026-04-19T01:43:38.540800+00:00",
+      "duration_seconds": 0.0,
+      "result": "outputs/warnings/early_warning_20260419T014338Z.json"
+    },
+    {
+      "name": "alert_delivery",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:38.540808+00:00",
+      "finished_at": "2026-04-19T01:43:38.541178+00:00",
+      "duration_seconds": 0.0,
+      "result": {
+        "generated_at": "2026-04-19T01:43:38.540823+00:00",
+        "alerts_selected": 0,
+        "alerts_suppressed": 1,
+        "channels": [
+          "console",
+          "json_outbox"
+        ],
+        "suppressed": [
+          {
+            "farm_id": 186,
+            "warning_level": "high",
+            "reason": "cooldown_active_24h"
+          }
+        ],
+        "state_path": "outputs/alerts/alert_state_latest.json",
+        "delivered": {
+          "console": 0,
+          "json_outbox": "outputs/alerts/alert_outbox_20260419T014338Z.json"
+        }
+      }
+    },
+    {
+      "name": "butchery_analytics",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:38.541184+00:00",
+      "finished_at": "2026-04-19T01:43:38.555561+00:00",
+      "duration_seconds": 0.01,
+      "result": {
+        "slaughter_overview": "outputs/butchery/slaughter_overview_20260419T014317Z.json",
+        "distribution_cut_mix": "outputs/butchery/distribution_cut_mix_20260419T014317Z.json",
+        "packaging_throughput": "outputs/butchery/packaging_throughput_20260419T014317Z.json",
+        "label_tasks": "outputs/butchery/label_tasks_20260419T014317Z.json",
+        "summary": "outputs/butchery/butchery_summary_20260419T014317Z.json"
+      }
+    },
+    {
+      "name": "executive_pack",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:38.555576+00:00",
+      "finished_at": "2026-04-19T01:43:39.379393+00:00",
+      "duration_seconds": 0.82,
+      "result": {
+        "json": "outputs/reports/executive/executive_pack_20260419T014339Z.json",
+        "markdown": "outputs/reports/executive/executive_pack_20260419T014339Z.md",
+        "excel": "outputs/reports/executive/executive_pack_20260419T014339Z.xlsx",
+        "pdf": "outputs/reports/executive/executive_pack_20260419T014339Z.pdf"
+      }
+    },
+    {
+      "name": "retention",
+      "status": "ok",
+      "attempts": 1,
+      "started_at": "2026-04-19T01:43:39.379407+00:00",
+      "finished_at": "2026-04-19T01:43:39.381705+00:00",
+      "duration_seconds": 0.0,
+      "result": {
+        "deleted_count": 54,
+        "dry_run": true,
+        "manifest_path": "outputs/orchestration/retention_20260419T014339Z.json"
+      }
+    }
+  ],
+  "artifacts": {
+    "disease_risk": "outputs/models/disease_risk_20260419T014317Z.json",
+    "mortality_risk": "outputs/models/mortality_risk_20260419T014338Z.json",
+    "advanced_anomalies": "outputs/anomalies/advanced_anomaly_report_20260419T014338Z.json",
+    "early_warning": "outputs/warnings/early_warning_20260419T014338Z.json",
+    "alert_delivery": {
+      "generated_at": "2026-04-19T01:43:38.540823+00:00",
+      "alerts_selected": 0,
+      "alerts_suppressed": 1,
+      "channels": [
+        "console",
+        "json_outbox"
+      ],
+      "suppressed": [
+        {
+          "farm_id": 186,
+          "warning_level": "high",
+          "reason": "cooldown_active_24h"
+        }
+      ],
+      "state_path": "outputs/alerts/alert_state_latest.json",
+      "delivered": {
+        "console": 0,
+        "json_outbox": "outputs/alerts/alert_outbox_20260419T014338Z.json"
+      }
+    },
+    "butchery": {
+      "slaughter_overview": "outputs/butchery/slaughter_overview_20260419T014317Z.json",
+      "distribution_cut_mix": "outputs/butchery/distribution_cut_mix_20260419T014317Z.json",
+      "packaging_throughput": "outputs/butchery/packaging_throughput_20260419T014317Z.json",
+      "label_tasks": "outputs/butchery/label_tasks_20260419T014317Z.json",
+      "summary": "outputs/butchery/butchery_summary_20260419T014317Z.json"
+    },
+    "executive_pack": {
+      "json": "outputs/reports/executive/executive_pack_20260419T014339Z.json",
+      "markdown": "outputs/reports/executive/executive_pack_20260419T014339Z.md",
+      "excel": "outputs/reports/executive/executive_pack_20260419T014339Z.xlsx",
+      "pdf": "outputs/reports/executive/executive_pack_20260419T014339Z.pdf"
+    },
+    "retention": {
+      "deleted_count": 54,
+      "dry_run": true,
+      "manifest_path": "outputs/orchestration/retention_20260419T014339Z.json"
+    }
+  }
+}

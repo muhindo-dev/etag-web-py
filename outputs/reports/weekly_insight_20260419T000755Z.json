@@ -1,0 +1,117 @@
+{
+  "week_start": "2025-07-31",
+  "week_end": "2025-10-29",
+  "generated_at": "2026-04-19T00:07:55.930657+00:00",
+  "kpis": [
+    {
+      "label": "Total Milk (7d)",
+      "value": 7573.0,
+      "unit": "L",
+      "trend": "down",
+      "trend_emoji": "\u2193"
+    },
+    {
+      "label": "Total Events (30d)",
+      "value": 27,
+      "unit": "events",
+      "trend": "flat",
+      "trend_emoji": "\u2192"
+    },
+    {
+      "label": "Active Farms",
+      "value": "1/24044",
+      "unit": "farms",
+      "trend": "flat",
+      "trend_emoji": "\u2192"
+    }
+  ],
+  "top_alerts": [
+    {
+      "farm_id": 186,
+      "anomaly_type": "activity",
+      "severity": "high",
+      "reason": "Activity surge: 791 events vs normal 65\u201369",
+      "recommended_action": "Check for bulk data imports or system error",
+      "metric_value": 791.0,
+      "detected_on": "2026-04-19"
+    },
+    {
+      "farm_id": 186,
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "reason": "Activity surge: 206 events vs normal 65\u201369",
+      "recommended_action": "Check for bulk data imports or system error",
+      "metric_value": 206.0,
+      "detected_on": "2026-04-19"
+    },
+    {
+      "farm_id": 186,
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "reason": "Activity drop: 81 events vs normal 65\u201369",
+      "recommended_action": "Check farm connectivity or data collection gap",
+      "metric_value": 81.0,
+      "detected_on": "2026-04-19"
+    },
+    {
+      "farm_id": 186,
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "reason": "Activity drop: 1 events vs normal 65\u201369",
+      "recommended_action": "Check farm connectivity or data collection gap",
+      "metric_value": 1.0,
+      "detected_on": "2026-04-19"
+    },
+    {
+      "farm_id": 186,
+      "anomaly_type": "activity",
+      "severity": "medium",
+      "reason": "Activity drop: 26 events vs normal 65\u201369",
+      "recommended_action": "Check farm connectivity or data collection gap",
+      "metric_value": 26.0,
+      "detected_on": "2026-04-19"
+    }
+  ],
+  "farm_risk_ranking": [
+    {
+      "farm_id": 186,
+      "risk_score": 11,
+      "signal_count": 5,
+      "top_severity": "high"
+    }
+  ],
+  "quality_snapshot": [
+    {
+      "table_name": "animals",
+      "completeness_score": 47.44,
+      "validity_score": 95.0,
+      "uniqueness_score": 74.83,
+      "consistency_score": 95.0,
+      "overall_score": 71.94,
+      "quality_level": "Fair",
+      "top_recommendation": null
+    },
+    {
+      "table_name": "events",
+      "completeness_score": 41.94,
+      "validity_score": 95.0,
+      "uniqueness_score": 34.8,
+      "consistency_score": 95.0,
+      "overall_score": 61.74,
+      "quality_level": "Poor",
+      "top_recommendation": null
+    },
+    {
+      "table_name": "farms",
+      "completeness_score": 87.68,
+      "validity_score": 95.0,
+      "uniqueness_score": 67.0,
+      "consistency_score": 95.0,
+      "overall_score": 86.47,
+      "quality_level": "Good",
+      "top_recommendation": null
+    }
+  ],
+  "narrative_summary": "Milk production this week: 7573.0L (\u2193 down). Active farms: 1/24044. Data quality alert: events table(s) rated Poor \u2014 cleanup recommended. 1 high-severity anomaly signal(s) detected \u2014 review farm risk ranking.",
+  "status_level": "healthy"
+}

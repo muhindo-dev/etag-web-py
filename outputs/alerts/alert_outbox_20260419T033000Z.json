@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-04-19T03:30:00+00:00",
+  "min_level": "high",
+  "count": 1,
+  "suppressed_count": 0,
+  "alerts": [
+    {
+      "farm_id": 999001,
+      "warning_score": 88.0,
+      "warning_level": "critical",
+      "disease_risk_probability": 0.74,
+      "anomaly_signal_count": 4,
+      "top_anomaly_severity": "high",
+      "quality_penalty": 8.0,
+      "inactivity_days": 12,
+      "trigger_reasons": [
+        "escalated pressure"
+      ],
+      "recommended_action": "Immediate escalation",
+      "escalation_stage": "immediate",
+      "cooldown_hours": 6,
+      "consecutive_hits": 3,
+      "level_increased": true
+    }
+  ],
+  "suppressed": []
+}

@@ -1,0 +1,4377 @@
+{
+  "generated_at": "2026-04-19T12:20:34.018150+00:00",
+  "days_analyzed": 365,
+  "total_signals": 219,
+  "high_severity": 15,
+  "medium_severity": 26,
+  "low_severity": 178,
+  "signals": [
+    {
+      "entity_id": 11753,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 12365,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 12365,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 12367,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 14153,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19222,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19223,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 5.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 5 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19223,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19224,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 9.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19224,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19226,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19227,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 19653,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20399,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 64.0714,
+      "expected_range": [
+        0.85,
+        1.15
+      ],
+      "detection_method": "rule_based",
+      "reason": "Dose-to-animal mismatch: 1794 doses for 28 animals (ratio 64.07)",
+      "recommended_action": "Audit campaign records for duplicate doses or missing vaccinated-animal entries",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20447,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 9.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20447,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20451,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20453,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20456,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20463,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20491,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20494,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20498,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20500,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20501,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20502,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20503,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20511,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20512,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20513,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20520,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20521,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20523,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20526,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20527,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 7.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 7 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20527,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20528,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 20933,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21474,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21781,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 4.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 4 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21781,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21782,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21783,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21784,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21786,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21787,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21793,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21838,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21838,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21843,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21847,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21853,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21888,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21889,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 6.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21889,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21890,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21891,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 6.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21891,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21893,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21898,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21899,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21899,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21900,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21901,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21901,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21906,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 6.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21906,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21907,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21925,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21927,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21929,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21930,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21931,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 6.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21931,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21932,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21933,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21934,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 4.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 4 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21934,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21935,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21936,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 9.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21936,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21976,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21986,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21987,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21988,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21989,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21990,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 5.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 5 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21990,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21991,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 3.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 3 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21991,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21992,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21993,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21994,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21995,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 9.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21995,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21996,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21997,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 5.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 5 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21997,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21998,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 9.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21999,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 7.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 7 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 21999,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22040,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22059,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22086,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22096,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22103,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 7.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 7 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22103,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22105,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22115,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 6.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22115,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22148,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22152,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22156,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22157,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22160,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22165,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22178,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22201,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22203,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22204,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22207,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22207,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22227,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22230,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22231,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 4.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 4 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22231,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22232,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22233,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22234,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 6.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22234,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22247,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22251,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22255,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22272,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22282,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22372,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22395,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22396,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22396,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22397,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22398,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22399,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22399,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22400,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22401,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 2.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22401,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22402,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22403,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22404,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22474,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22475,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22618,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22652,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 1.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 1 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 22652,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23236,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23244,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 2.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23244,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23245,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 2.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23245,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23247,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 2.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23247,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23248,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "high",
+      "metric_value": 2.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23248,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23374,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23377,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23378,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23379,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23380,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23408,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23432,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23433,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23460,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23461,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23462,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23464,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23465,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23467,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23469,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23470,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23473,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23476,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 8.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23476,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23505,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23510,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23515,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23517,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23518,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23519,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23520,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23522,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23523,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "medium",
+      "metric_value": 6.0,
+      "expected_range": [
+        10.0,
+        null
+      ],
+      "detection_method": "peer_baseline",
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23523,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23524,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23525,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23526,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23527,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23528,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23529,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23530,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23531,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23532,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23558,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23559,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23560,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23561,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23562,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23566,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23567,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23573,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23782,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23864,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23865,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23867,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 23868,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 24055,
+      "entity_type": "farm",
+      "anomaly_type": "preventive_health",
+      "severity": "low",
+      "metric_value": 1.0,
+      "expected_range": [
+        2.0,
+        null
+      ],
+      "detection_method": "rule_based",
+      "reason": "Sparse vaccination reporting in lookback window",
+      "recommended_action": "Verify whether additional campaign records are pending sync",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 15,
+      "entity_type": "operation",
+      "anomaly_type": "offline_sync",
+      "severity": "high",
+      "metric_value": 3872.66,
+      "expected_range": [
+        0.0,
+        24.0
+      ],
+      "detection_method": "rule_based",
+      "reason": "Stale unsynced queue item older than 24h (age=3872.66h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 6,
+      "entity_type": "operation",
+      "anomaly_type": "offline_sync",
+      "severity": "high",
+      "metric_value": 3877.78,
+      "expected_range": [
+        0.0,
+        24.0
+      ],
+      "detection_method": "rule_based",
+      "reason": "Stale unsynced queue item older than 24h (age=3877.78h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 5,
+      "entity_type": "operation",
+      "anomaly_type": "offline_sync",
+      "severity": "high",
+      "metric_value": 3877.79,
+      "expected_range": [
+        0.0,
+        24.0
+      ],
+      "detection_method": "rule_based",
+      "reason": "Stale unsynced queue item older than 24h (age=3877.79h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "detected_on": "2025-11-09"
+    },
+    {
+      "entity_id": 1,
+      "entity_type": "operation",
+      "anomaly_type": "offline_sync",
+      "severity": "high",
+      "metric_value": 3877.83,
+      "expected_range": [
+        0.0,
+        24.0
+      ],
+      "detection_method": "rule_based",
+      "reason": "Stale unsynced queue item older than 24h (age=3877.83h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "detected_on": "2025-11-09"
+    }
+  ],
+  "farm_risk_ranking": [
+    {
+      "farm_id": 21781,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 21934,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 21991,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 22231,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 22401,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 22652,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 23244,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 23245,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 23247,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 23248,
+      "risk_score": 4,
+      "signal_count": 2,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 12365,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 19223,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 19224,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 20399,
+      "risk_score": 3,
+      "signal_count": 1,
+      "top_severity": "high"
+    },
+    {
+      "farm_id": 20447,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 20527,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21838,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21889,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21891,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21899,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21901,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21906,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21931,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21936,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21990,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21995,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21997,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21999,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 22103,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 22115,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 22207,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 22234,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 22396,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 22399,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 23476,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 23523,
+      "risk_score": 3,
+      "signal_count": 2,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 21998,
+      "risk_score": 2,
+      "signal_count": 1,
+      "top_severity": "medium"
+    },
+    {
+      "farm_id": 11753,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 12367,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 14153,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 19222,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 19226,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 19227,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 19653,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20451,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20453,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20456,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20463,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20491,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20494,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20498,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20500,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20501,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20502,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20503,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20511,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20512,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20513,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20520,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20521,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20523,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20526,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20528,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 20933,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21474,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21782,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21783,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21784,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21786,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21787,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21793,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21843,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21847,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21853,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21888,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21890,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21893,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21898,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21900,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21907,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21925,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21927,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21929,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21930,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21932,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21933,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21935,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21976,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21986,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21987,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21988,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21989,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21992,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21993,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21994,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 21996,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22040,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22059,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22086,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22096,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22105,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22148,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22152,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22156,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22157,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22160,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22165,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22178,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22201,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22203,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22204,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22227,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22230,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22232,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22233,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22247,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22251,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22255,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22272,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22282,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22372,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22395,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22397,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22398,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22400,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22402,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22403,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22404,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22474,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22475,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 22618,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23236,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23374,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23377,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23378,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23379,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23380,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23408,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23432,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23433,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23460,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23461,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23462,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23464,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23465,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23467,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23469,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23470,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23473,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23505,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23510,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23515,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23517,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23518,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23519,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23520,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23522,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23524,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23525,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23526,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23527,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23528,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23529,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23530,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23531,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23532,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23558,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23559,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23560,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23561,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23562,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23566,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23567,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23573,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23782,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23864,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23865,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23867,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 23868,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    },
+    {
+      "farm_id": 24055,
+      "risk_score": 1,
+      "signal_count": 1,
+      "top_severity": "low"
+    }
+  ]
+}

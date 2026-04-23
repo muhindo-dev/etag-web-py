@@ -1,0 +1,288 @@
+.dashboard-interventions {
+  padding: 20px;
+  background: #fbf6f0;
+  min-height: 100%;
+}
+
+/* ── Header ─────────────────────────────── */
+.interv-header {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.interv-header h2 {
+  margin: 0 0 4px;
+  color: #6B3C00;
+  font-size: 1.3rem;
+}
+
+.interv-sub {
+  margin: 0;
+  color: #6A5A49;
+  font-size: 0.85rem;
+}
+
+.interv-export-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.interv-export-row button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #6B3C00;
+  color: #fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.interv-export-row button:hover { background: #542f00; }
+
+/* ── KPI Strip ───────────────────────────── */
+.interv-kpis {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.ikpi {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  padding: 14px 18px;
+  flex: 1 1 140px;
+  min-width: 130px;
+  border-left: 4px solid #6B3C00;
+}
+
+.ikpi.red    { border-left-color: #6B3C00; }
+.ikpi.orange { border-left-color: #8A4F08; }
+.ikpi.purple { border-left-color: #A36826; }
+
+.ikpi-label {
+  font-size: 0.75rem;
+  color: #6A5A49;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-bottom: 4px;
+}
+
+.ikpi-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #6B3C00;
+}
+
+/* ── Layout rows ─────────────────────────── */
+.interv-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.interv-row.single {
+  grid-template-columns: 1fr;
+}
+
+/* ── Shared chart box ────────────────────── */
+.chart-box {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  padding: 16px 18px;
+}
+
+.chart-box h3 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: #6B3C00;
+}
+
+.chart-box.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ── Tables ──────────────────────────────── */
+.interv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.interv-table th {
+  background: #f4ebdd;
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: #6B3C00;
+  border-bottom: 2px solid #e7d5bc;
+  white-space: nowrap;
+}
+
+.interv-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #efe1ce;
+  vertical-align: middle;
+  color: #4A3826;
+}
+
+.interv-table tr:last-child td { border-bottom: none; }
+.interv-table tr:hover td { background: #f9f2e9; }
+
+/* ── Tags & badges ───────────────────────── */
+.urgency-tag,
+.scope-tag,
+.source-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.source-tag {
+  background: #6A5A49;
+  color: #fff;
+}
+
+.score-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ── Priority bar ────────────────────────── */
+.priority-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 90px;
+}
+
+.priority-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #C49A6C, #8A4F08, #6B3C00);
+  min-width: 4px;
+  max-width: 70px;
+}
+
+.priority-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6B3C00;
+}
+
+/* ── Decision Queue ──────────────────────── */
+.queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.queue-header h3 { margin: 0; }
+
+.queue-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.queue-filters select {
+  padding: 5px 10px;
+  border: 1px solid #d0d7e0;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.queue-summary-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: #6A5A49;
+  margin-bottom: 12px;
+}
+
+.queue-summary-strip .dot { font-size: 1rem; }
+.queue-summary-strip .dot.immediate { color: #6B3C00; }
+.queue-summary-strip .dot.week      { color: #8A4F08; }
+
+.queue-table .rank-cell {
+  font-weight: 700;
+  color: #6A5A49;
+  width: 32px;
+}
+
+.recommended-cell {
+  max-width: 320px;
+  white-space: normal;
+  font-size: 0.78rem;
+  color: #555;
+}
+
+/* ── Cost chart extra ────────────────────── */
+.cod-total {
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #6B3C00;
+  margin-top: 8px;
+}
+
+/* ── States ──────────────────────────────── */
+.interv-loader,
+.interv-error,
+.interv-empty {
+  padding: 30px;
+  text-align: center;
+  color: #6A5A49;
+  font-size: 0.95rem;
+}
+
+.interv-error { color: #6B3C00; }
+
+.interv-error button {
+  margin-left: 12px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #6B3C00;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 900px) {
+  .interv-row { grid-template-columns: 1fr; }
+  .ikpi       { flex: 1 1 calc(50% - 14px); }
+}
+
+@media (max-width: 600px) {
+  .dashboard-interventions { padding: 12px; }
+  .ikpi { flex: 1 1 100%; }
+  .interv-header { flex-direction: column; }
+}

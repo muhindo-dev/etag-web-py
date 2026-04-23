@@ -1,0 +1,512 @@
+{
+  "generated_at": "2026-04-19T12:23:55.797866+00:00",
+  "min_level": "medium",
+  "alert_count": 50,
+  "inputs": {
+    "preventive_ops": "preventive_ops_20260419T122355Z.json",
+    "offline_sync": "offline_sync_report_20260419T152355Z.json",
+    "vaccination": "vaccination_report_20260419T152355Z.json"
+  },
+  "alerts": [
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "operation",
+      "entity_id": 1,
+      "reason": "Stale unsynced queue item older than 24h (age=3877.88h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "anomaly_type": "offline_sync",
+      "metric_value": 3877.88
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "operation",
+      "entity_id": 5,
+      "reason": "Stale unsynced queue item older than 24h (age=3877.84h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "anomaly_type": "offline_sync",
+      "metric_value": 3877.84
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "operation",
+      "entity_id": 6,
+      "reason": "Stale unsynced queue item older than 24h (age=3877.83h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "anomaly_type": "offline_sync",
+      "metric_value": 3877.83
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "operation",
+      "entity_id": 15,
+      "reason": "Stale unsynced queue item older than 24h (age=3872.71h)",
+      "recommended_action": "Investigate queue backlog and retry blocked changes immediately",
+      "anomaly_type": "offline_sync",
+      "metric_value": 3872.71
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 20399,
+      "reason": "Dose-to-animal mismatch: 1794 doses for 28 animals (ratio 64.07)",
+      "recommended_action": "Audit campaign records for duplicate doses or missing vaccinated-animal entries",
+      "anomaly_type": "preventive_health",
+      "metric_value": 64.0714
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 21781,
+      "reason": "Low vaccination activity: 4 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 4.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 21934,
+      "reason": "Low vaccination activity: 4 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 4.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 22231,
+      "reason": "Low vaccination activity: 4 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 4.0
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 11132,
+      "reason": "Vaccination watchlist hit (animals=50.0, ratio=3.24)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 3.24
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 21991,
+      "reason": "Low vaccination activity: 3 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 3.0
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 11925,
+      "reason": "Vaccination watchlist hit (animals=60.0, ratio=3.00)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 3.0
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 8889,
+      "reason": "Vaccination watchlist hit (animals=40.0, ratio=3.00)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 3.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 22401,
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 2.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 23244,
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 2.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 23245,
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 2.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 23247,
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 2.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 23248,
+      "reason": "Low vaccination activity: 2 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 2.0
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 13611,
+      "reason": "Vaccination watchlist hit (animals=40.0, ratio=2.00)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 2.0
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 16640,
+      "reason": "Vaccination watchlist hit (animals=105.0, ratio=1.76)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 1.7619
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 11121,
+      "reason": "Vaccination watchlist hit (animals=128.0, ratio=1.70)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 1.7031
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 11248,
+      "reason": "Vaccination watchlist hit (animals=85.0, ratio=1.59)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 1.5882
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 17051,
+      "reason": "Vaccination watchlist hit (animals=475.0, ratio=1.32)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 1.3158
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 22652,
+      "reason": "Low vaccination activity: 1 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 1.0
+    },
+    {
+      "source": "vaccination_watchlist",
+      "severity": "high",
+      "entity_type": "farm",
+      "entity_id": 11208,
+      "reason": "Vaccination watchlist hit (animals=73.0, ratio=0.45)",
+      "recommended_action": "Validate farm campaign records and follow up with district veterinary team",
+      "anomaly_type": "preventive_health",
+      "metric_value": 0.4521
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 19224,
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 9.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 20447,
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 9.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21936,
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 9.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21995,
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 9.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21998,
+      "reason": "Low vaccination activity: 9 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 9.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 12365,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21838,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21899,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21901,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 22207,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 22396,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 22399,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 23476,
+      "reason": "Low vaccination activity: 8 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 8.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 20527,
+      "reason": "Low vaccination activity: 7 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 7.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21999,
+      "reason": "Low vaccination activity: 7 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 7.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 22103,
+      "reason": "Low vaccination activity: 7 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 7.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21889,
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 6.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21891,
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 6.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21906,
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 6.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21931,
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 6.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 22115,
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 6.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 22234,
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 6.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 23523,
+      "reason": "Low vaccination activity: 6 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 6.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 19223,
+      "reason": "Low vaccination activity: 5 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 5.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21990,
+      "reason": "Low vaccination activity: 5 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 5.0
+    },
+    {
+      "source": "preventive_ops_anomaly",
+      "severity": "medium",
+      "entity_type": "farm",
+      "entity_id": 21997,
+      "reason": "Low vaccination activity: 5 animals vs peer threshold 10",
+      "recommended_action": "Schedule targeted vaccination follow-up and confirm stock availability",
+      "anomaly_type": "preventive_health",
+      "metric_value": 5.0
+    }
+  ]
+}

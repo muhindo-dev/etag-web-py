@@ -1,0 +1,72 @@
+{
+  "animals": {
+    "table_name": "animals",
+    "rows_input": 2000,
+    "rows_output": 1943,
+    "rows_dropped": 57,
+    "fields_imputed": {},
+    "fields_coerced": {
+      "weight": 0,
+      "dob": 1
+    },
+    "rules_applied": [
+      "Drop rows where farm_id AND administrator_id are both null",
+      "Coerce weight to numeric; null values outside [0, 2000] kg",
+      "Coerce dob to datetime; null future dates",
+      "Drop exact duplicates on ['farm_id', 'v_id', 'e_id']"
+    ],
+    "warnings": [
+      "Dropped 57 duplicate rows on ['farm_id', 'v_id', 'e_id']"
+    ]
+  },
+  "events": {
+    "table_name": "events",
+    "rows_input": 2000,
+    "rows_output": 1598,
+    "rows_dropped": 402,
+    "fields_imputed": {},
+    "fields_coerced": {
+      "milk": 41,
+      "weight": 50,
+      "temperature": 2000,
+      "created_at": 0
+    },
+    "rules_applied": [
+      "Coerce milk/weight to numeric; clamp negatives to 0",
+      "Null temperature values outside [30, 45] \u00b0C",
+      "Null milk values on non-milking event types",
+      "Drop events with null created_at timestamp",
+      "Null milk readings above 500 L/session",
+      "Drop duplicate events on ['farm_id', 'animal_id', 'type', 'created_at']"
+    ],
+    "warnings": [
+      "Dropped 402 duplicate events on ['farm_id', 'animal_id', 'type', 'created_at']"
+    ]
+  },
+  "farms": {
+    "table_name": "farms",
+    "rows_input": 2000,
+    "rows_output": 2000,
+    "rows_dropped": 0,
+    "fields_imputed": {
+      "animals_count": 1997
+    },
+    "fields_coerced": {
+      "animals_count": 1970,
+      "cattle_count": 0,
+      "goats_count": 0,
+      "sheep_count": 0,
+      "pigs_count": 0,
+      "latitude": 2000,
+      "longitude": 2000
+    },
+    "rules_applied": [
+      "Coerce herd count columns to numeric; fill nulls with 0",
+      "Recompute animals_count from species counts where null/zero",
+      "Null latitude values outside [-90, 90]",
+      "Null longitude values outside [-180, 180]",
+      "Drop farms with null or empty name"
+    ],
+    "warnings": []
+  }
+}

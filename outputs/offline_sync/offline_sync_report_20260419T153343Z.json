@@ -1,0 +1,166 @@
+{
+  "period": {
+    "start_date": "2024-11-09",
+    "end_date": "2025-11-09",
+    "days": 365
+  },
+  "summary": {
+    "total_changes": 23,
+    "synced_changes": 19,
+    "failed_changes": 4,
+    "pending_changes": 0,
+    "success_rate_pct": 82.61,
+    "avg_processing_seconds": 19928909.21,
+    "stale_queue_count": 4,
+    "animals_affected": 49
+  },
+  "status_breakdown": {
+    "synced": 19,
+    "failed": 4
+  },
+  "change_type_breakdown": [
+    {
+      "change_type": "change_worth",
+      "total": 8,
+      "synced": 7,
+      "failed": 1,
+      "pending": 0,
+      "success_rate_pct": 87.5,
+      "avg_processing_seconds": 36061977.29
+    },
+    {
+      "change_type": "change_group",
+      "total": 7,
+      "synced": 7,
+      "failed": 0,
+      "pending": 0,
+      "success_rate_pct": 100.0,
+      "avg_processing_seconds": 3541.57
+    },
+    {
+      "change_type": "change_conception",
+      "total": 2,
+      "synced": 1,
+      "failed": 1,
+      "pending": 0,
+      "success_rate_pct": 50.0,
+      "avg_processing_seconds": 63095356.0
+    },
+    {
+      "change_type": "change_sire",
+      "total": 2,
+      "synced": 2,
+      "failed": 0,
+      "pending": 0,
+      "success_rate_pct": 100.0,
+      "avg_processing_seconds": 31547642.5
+    },
+    {
+      "change_type": "change_dob",
+      "total": 1,
+      "synced": 0,
+      "failed": 1,
+      "pending": 0,
+      "success_rate_pct": 0.0,
+      "avg_processing_seconds": 0
+    },
+    {
+      "change_type": "change_farm",
+      "total": 1,
+      "synced": 1,
+      "failed": 0,
+      "pending": 0,
+      "success_rate_pct": 100.0,
+      "avg_processing_seconds": 1.0
+    },
+    {
+      "change_type": "change_mother",
+      "total": 1,
+      "synced": 1,
+      "failed": 0,
+      "pending": 0,
+      "success_rate_pct": 100.0,
+      "avg_processing_seconds": 1.0
+    },
+    {
+      "change_type": "change_status",
+      "total": 1,
+      "synced": 0,
+      "failed": 1,
+      "pending": 0,
+      "success_rate_pct": 0.0,
+      "avg_processing_seconds": 0
+    }
+  ],
+  "trends": [
+    {
+      "date": "2025-11-09",
+      "total": 23,
+      "synced": 19,
+      "failed": 4,
+      "pending": 0
+    }
+  ],
+  "failures": {
+    "error_signatures": [
+      {
+        "error_signature": "Current worth must be a positive number",
+        "failures": 1,
+        "change_types": [
+          "change_worth"
+        ]
+      },
+      {
+        "error_signature": "Failed to update animals",
+        "failures": 1,
+        "change_types": [
+          "change_dob"
+        ]
+      },
+      {
+        "error_signature": "Invalid conception method. Must be Natural, AI, or ET",
+        "failures": 1,
+        "change_types": [
+          "change_conception"
+        ]
+      },
+      {
+        "error_signature": "Status not provided",
+        "failures": 1,
+        "change_types": [
+          "change_status"
+        ]
+      }
+    ],
+    "recent_failures": [
+      {
+        "id": 15,
+        "created_at": "2025-11-09 06:41:05",
+        "change_type": "change_status",
+        "error_message": "Status not provided",
+        "animals_affected": 2
+      },
+      {
+        "id": 6,
+        "created_at": "2025-11-09 01:33:53",
+        "change_type": "change_conception",
+        "error_message": "Invalid conception method. Must be Natural, AI, or ET",
+        "animals_affected": 1
+      },
+      {
+        "id": 5,
+        "created_at": "2025-11-09 01:33:15",
+        "change_type": "change_worth",
+        "error_message": "Current worth must be a positive number",
+        "animals_affected": 1
+      },
+      {
+        "id": 1,
+        "created_at": "2025-11-09 01:30:50",
+        "change_type": "change_dob",
+        "error_message": "Failed to update animals: 3 animal(s) not found or do not belong to user",
+        "animals_affected": 3
+      }
+    ]
+  }
+}

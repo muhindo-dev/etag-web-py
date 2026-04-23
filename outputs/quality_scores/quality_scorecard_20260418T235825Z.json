@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-04-18T23:58:25.847139+00:00",
+  "system_quality_level": "Fair",
+  "table_scores": [
+    {
+      "table_name": "animals",
+      "row_count": 20340,
+      "completeness_score": 47.44,
+      "validity_score": 95.0,
+      "uniqueness_score": 74.83,
+      "consistency_score": 95.0,
+      "overall_score": 71.94,
+      "quality_level": "Fair"
+    },
+    {
+      "table_name": "events",
+      "row_count": 63570,
+      "completeness_score": 41.94,
+      "validity_score": 95.0,
+      "uniqueness_score": 34.8,
+      "consistency_score": 95.0,
+      "overall_score": 61.74,
+      "quality_level": "Poor"
+    },
+    {
+      "table_name": "farms",
+      "row_count": 24044,
+      "completeness_score": 87.68,
+      "validity_score": 95.0,
+      "uniqueness_score": 67.0,
+      "consistency_score": 95.0,
+      "overall_score": 86.47,
+      "quality_level": "Good"
+    }
+  ],
+  "farm_scores": [
+    {
+      "farm_id": 24122,
+      "farm_name": "Peace",
+      "animals_count": 8,
+      "events_count": 13,
+      "data_completeness": 90.08,
+      "data_freshness_days": 274,
+      "overall_score": 70.08,
+      "quality_level": "Fair"
+    },
+    {
+      "farm_id": 23614,
+      "farm_name": "bukyiragye",
+      "animals_count": 44,
+      "events_count": 0,
+      "data_completeness": 90.44,
+      "data_freshness_days": 270,
+      "overall_score": 70.44,
+      "quality_level": "Fair"
+    },
+    {
+      "farm_id": 23611,
+      "farm_name": "Mtima",
+      "animals_count": 1,
+      "events_count": 0,
+      "data_completeness": 90.01,
+      "data_freshness_days": 160,
+      "overall_score": 70.01,
+      "quality_level": "Fair"
+    },
+    {
+      "farm_id": 23610,
+      "farm_name": "johns and sons farm 2",
+      "animals_count": 2,
+      "events_count": 0,
+      "data_completeness": 90.02,
+      "data_freshness_days": 331,
+      "overall_score": 70.02,
+      "quality_level": "Fair"
+    },
+    {
+      "farm_id": 23609,
+      "farm_name": "John and Sons farm 1",
+      "animals_count": 1,
+      "events_count": 0,
+      "data_completeness": 90.01,
+      "data_freshness_days": 331,
+      "overall_score": 70.01,
+      "quality_level": "Fair"
+    },
+    {
+      "farm_id": 23608,
+      "farm_name": "HM DO FARM 1",
+      "animals_count": 2,
+      "events_count": 3,
+      "data_completeness": 90.02,
+      "data_freshness_days": 331,
+      "overall_score": 70.02,
+      "quality_level": "Fair"
+    },
+    {
+      "farm_id": 23564,
+      "farm_name": "karengo farm",
+      "animals_count": 265,
+      "events_count": 0,
+      "data_completeness": 92.65,
+      "data_freshness_days": 308,
+      "overall_score": 72.65,
+      "quality_level": "Fair"
+    },
+    {
+      "farm_id": 23422,
+      "farm_name": "kirama",
+      "animals_count": 113,
+      "events_count": 0,
+      "data_completeness": 91.13,
+      "data_freshness_days": 343,
+      "overall_score": 71.13,
+      "quality_level": "Fair"
+    }
+  ],
+  "recommendations": [
+    "Table 'animals' has 52.6% missing data. Consider data cleanup or imputation.",
+    "Table 'events' quality is Poor. Review null rates and duplicates.",
+    "Table 'events' has 58.1% missing data. Consider data cleanup or imputation."
+  ]
+}
