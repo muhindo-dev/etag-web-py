@@ -111,11 +111,14 @@ export const analyticsAPI = {
 
 /* ── Farm Monitoring ── */
 export const monitoringAPI = {
+  listKpis: () => api.get('/monitoring/kpis'),
   listProfiles: (activeOnly = true) =>
     api.get('/monitoring/farms', { params: { active_only: activeOnly } }),
   getProfile: (farmId) => api.get(`/monitoring/farms/${farmId}`),
   upsertProfile: (payload) => api.post('/monitoring/farms', payload),
   deactivateProfile: (farmId) => api.delete(`/monitoring/farms/${farmId}`),
+  listResolutions: (params = {}) => api.get('/monitoring/resolutions', { params }),
+  createResolution: (payload) => api.post('/monitoring/resolutions', payload),
   evaluateFarm: (farmId) => api.get(`/monitoring/farms/${farmId}/evaluate`),
   evaluateAll: () => api.get('/monitoring/evaluate-all'),
   runLive: (payload = {}) => api.post('/monitoring/live/run', payload),

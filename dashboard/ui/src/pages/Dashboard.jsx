@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../contexts/useAuth';
 import Sidebar from '../components/Sidebar';
 import { FiMenu, FiLogOut } from 'react-icons/fi';
 
 const TITLES = {
   '/': 'U-LITS Analytics Dashboard',
-  '/users': 'Users & Drivers',
-  '/trips': 'Trips',
-  '/negotiations': 'Negotiations',
-  '/bookings': 'Scheduled Bookings',
-  '/payments': 'Payments',
+  '/health': 'Health & Risk Overview',
+  '/finance': 'Financial Performance',
+  '/reproduction': 'Reproduction & Breeding',
+  '/vaccination': 'Preventive Health & Vaccination',
+  '/offline-ops': 'Offline Operations & Sync',
+  '/interventions': 'Intervention Intelligence',
   '/monitoring': 'Farm Monitoring Setup',
+  '/monitoring/resolutions': 'Monitoring Issue Resolutions',
   '/monitoring/live': 'Live Monitoring',
 };
 

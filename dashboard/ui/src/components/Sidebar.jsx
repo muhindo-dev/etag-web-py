@@ -10,6 +10,7 @@ import {
   FiTarget,
   FiList,
   FiActivity,
+  FiClipboard,
   FiX,
 } from 'react-icons/fi';
 
@@ -22,6 +23,7 @@ const NAV = [
   { to: '/offline-ops', icon: FiCloud, label: 'Offline Operations & Sync' },
   { to: '/interventions', icon: FiTarget, label: 'Intervention Intelligence' },
   { to: '/monitoring', icon: FiList, label: 'Farm Monitoring Setup', end: true },
+  { to: '/monitoring/resolutions', icon: FiClipboard, label: 'Monitoring Resolutions' },
   { to: '/monitoring/live', icon: FiActivity, label: 'Live Monitoring' },
 ];
 

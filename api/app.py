@@ -1014,9 +1014,12 @@ def export_report(report_type: str):
 
 from controllers.farm_monitoring_controller import (  # noqa: E402
     acknowledge_alert,
+    create_issue_resolution,
     get_farm_timeline,
     get_latest_farm_snapshot,
     get_live_overview,
+    list_issue_resolutions,
+    list_kpi_catalog,
     list_profiles,
     list_alerts,
     get_profile,
@@ -1036,6 +1039,16 @@ def monitoring_list_farms():
     try:
         profiles = list_profiles(active_only=active_only)
         return jsonify({"status": "ok", "data": profiles, "count": len(profiles)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/kpis", methods=["GET"])
+def monitoring_kpi_catalog():
+    """GET /api/monitoring/kpis — return the monitoring KPI catalog metadata."""
+    try:
+        rows = list_kpi_catalog()
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1197,6 +1210,42 @@ def monitoring_live_alert_acknowledge(alert_id: int):
         if row is None:
             return _error(f"Alert not found: id={alert_id}", 404)
         return jsonify({"status": "ok", "data": row})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/resolutions", methods=["GET"])
+def monitoring_list_resolutions():
+    """GET /api/monitoring/resolutions — list KPI issue resolutions."""
+    farm_id_param = request.args.get("farm_id")
+    try:
+        limit = int(request.args.get("limit", 100))
+    except (TypeError, ValueError):
+        return _error("Invalid 'limit' value. Must be an integer.", 400)
+
+    try:
+        farm_id = int(farm_id_param) if farm_id_param else None
+    except (TypeError, ValueError):
+        return _error("Invalid 'farm_id' value. Must be an integer.", 400)
+
+    try:
+        rows = list_issue_resolutions(farm_id=farm_id, limit=limit)
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/resolutions", methods=["POST"])
+def monitoring_create_resolution():
+    """POST /api/monitoring/resolutions — create an issue resolution record."""
+    body = request.get_json(force=True, silent=True)
+    if not body:
+        return _error("Request body must be JSON.", 400)
+    try:
+        row = create_issue_resolution(body)
+        return jsonify({"status": "ok", "data": row}), 201
+    except ValueError as exc:
+        return _error(str(exc), 400)
     except Exception as exc:
         return _error(str(exc), 500)
 

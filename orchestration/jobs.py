@@ -11,6 +11,7 @@ from typing import Callable, Any
 from alerts.rules import deliver_alerts, generate_early_warning_report, save_early_warning_report
 from analysis.butchery_analytics import build_butchery_summary, save_butchery_artifacts
 from anomaly.advanced import run_advanced_anomaly_detection, save_advanced_anomaly_report
+from controllers.farm_monitoring_controller import run_live_monitoring
 from models.train_disease_risk import run_disease_risk_scoring, save_disease_risk_report
 from models.train_mortality_risk import run_mortality_risk_scoring, save_mortality_risk_report
 from orchestration.retention import cleanup_output_artifacts, save_retention_manifest
@@ -268,6 +269,62 @@ def run_batch4_cycle(
             failed = True
 
     return _finalize_manifest(started, days, channels, steps, artifacts, failed, run_ts, manifest_prefix)
+
+
+def run_monitoring_snapshot(
+    farm_ids: list[int] | None = None,
+    trigger_source: str = "midnight_job",
+    persist_manifest: bool = True,
+) -> dict[str, Any]:
+    """Execute a scheduled monitoring run for all (or selected) active farms.
+
+    Wraps :func:`run_live_monitoring` using the same ``_run_step`` pattern
+    used by the Batch-5 pipeline so the result can be included in a combined
+    nightly manifest.
+
+    Args:
+        farm_ids: Optional list of farm IDs to restrict the run.  When *None*
+            all active monitoring profiles are evaluated.
+        trigger_source: Passed through to the monitoring run record.
+        persist_manifest: When True the step result is saved to
+            ``outputs/orchestration/`` as a JSON manifest file.
+
+    Returns:
+        A dict with ``status``, ``summary``, timing fields, and optionally
+        ``manifest_path``.
+    """
+    started = datetime.now(timezone.utc)
+    run_ts = started.strftime("%Y%m%dT%H%M%SZ")
+
+    step = _run_step(
+        "monitoring_snapshot",
+        lambda: run_live_monitoring(
+            farm_ids=farm_ids,
+            run_mode="scheduled",
+            trigger_source=trigger_source,
+        ),
+        retries=1,
+    )
+
+    result: dict[str, Any] = {
+        "started_at": step["started_at"],
+        "finished_at": step["finished_at"],
+        "duration_seconds": step["duration_seconds"],
+        "status": step["status"],
+    }
+
+    if step["status"] == "ok":
+        result["summary"] = step["result"].get("summary", {})
+    else:
+        result["error"] = step.get("error", "unknown error")
+
+    if persist_manifest:
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        manifest_path = OUTPUT_DIR / f"monitoring_snapshot_{run_ts}.json"
+        manifest_path.write_text(json.dumps(result, indent=2, default=str))
+        result["manifest_path"] = str(manifest_path)
+
+    return result
 
 
 def _finalize_manifest(

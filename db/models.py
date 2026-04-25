@@ -413,6 +413,86 @@ class FarmMonitoringProfile(Base):
         return f"<FarmMonitoringProfile farm_id={self.farm_id} active={self.is_active}>"
 
 
+class FarmMonitoringKpiSetting(Base):
+    """Per-farm KPI configuration row for the monitoring engine.
+
+    This normalized table replaces the old single-row-many-columns approach.
+    Each farm can enable or disable each KPI independently and set its own
+    period, threshold, and polarity semantics.
+    """
+
+    __tablename__ = "farm_monitoring_kpi_settings"
+    __table_args__ = (
+        UniqueConstraint("farm_id", "kpi_code", name="uq_fmks_farm_kpi"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    farm_id = Column(Integer, nullable=False, index=True)
+    kpi_code = Column(String(120), nullable=False, index=True)
+    kpi_group = Column(String(80), nullable=False, default="General")
+    kpi_label = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+
+    is_enabled = Column(Boolean, nullable=False, default=False)
+    indicator_name = Column(String(120), nullable=False, default="count")
+    period_days = Column(Integer, nullable=True)
+    minimum_count = Column(Integer, nullable=True)
+    is_good = Column(
+        String(16),
+        nullable=False,
+        default="Neutral",
+        comment="Yes = more is good, No = more is bad, Neutral = informational only.",
+    )
+
+    event_types_csv = Column(
+        Text,
+        nullable=True,
+        comment="Comma-separated canonical event types used by this KPI extractor.",
+    )
+    extraction_rule = Column(
+        Text,
+        nullable=True,
+        comment="Human-readable extraction rule or implementation note for this KPI.",
+    )
+    notes = Column(Text, nullable=True)
+
+    created_at = Column(DateTime, nullable=False, default=_utcnow)
+    updated_at = Column(DateTime, nullable=False, default=_utcnow, onupdate=_utcnow)
+
+    def to_dict(self) -> dict:
+        return {c.key: getattr(self, c.key) for c in self.__mapper__.columns}
+
+
+class FarmMonitoringIssueResolution(Base):
+    """Resolution register for a specific KPI issue on a farm.
+
+    A resolution can suppress new issue escalation for the same KPI until
+    ``next_tracking_start_at``.
+    """
+
+    __tablename__ = "farm_monitoring_issue_resolutions"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    farm_id = Column(Integer, nullable=False, index=True)
+    kpi_code = Column(String(120), nullable=False, index=True)
+    snapshot_id = Column(Integer, nullable=True, index=True)
+    alert_id = Column(Integer, nullable=True, index=True)
+
+    issue_title = Column(String(255), nullable=True)
+    issue_details = Column(Text, nullable=True)
+    resolution_note = Column(Text, nullable=False)
+    resolution_status = Column(String(32), nullable=False, default="resolved")
+    resolved_by = Column(Integer, nullable=True)
+    resolved_at = Column(DateTime, nullable=False, default=_utcnow)
+    next_tracking_start_at = Column(DateTime, nullable=True, index=True)
+
+    created_at = Column(DateTime, nullable=False, default=_utcnow)
+    updated_at = Column(DateTime, nullable=False, default=_utcnow, onupdate=_utcnow)
+
+    def to_dict(self) -> dict:
+        return {c.key: getattr(self, c.key) for c in self.__mapper__.columns}
+
+
 class FarmMonitoringRun(Base):
     """A single live-monitoring execution over one or more farms."""
 

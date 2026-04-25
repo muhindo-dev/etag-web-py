@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { AuthProvider } from './contexts/AuthContext';
+import { useAuth } from './contexts/useAuth';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 
@@ -22,6 +23,7 @@ const DashboardVaccination = lazy(() => import('./components/DashboardVaccinatio
 const DashboardOfflineOps      = lazy(() => import('./components/DashboardOfflineOps'));
 const DashboardInterventions   = lazy(() => import('./components/DashboardInterventions'));
 const DashboardMonitoring      = lazy(() => import('./components/DashboardMonitoring'));
+const DashboardMonitoringResolutions = lazy(() => import('./components/DashboardMonitoringResolutions'));
 const DashboardMonitoringLive  = lazy(() => import('./components/DashboardMonitoringLive'));
 
 const Loader = () => <div className="page-loader">Loading…</div>;
@@ -61,6 +63,7 @@ function AppRoutes() {
         <Route path="offline-ops" element={<Suspense fallback={<Loader />}><DashboardOfflineOps /></Suspense>} />
         <Route path="interventions" element={<Suspense fallback={<Loader />}><DashboardInterventions /></Suspense>} />
         <Route path="monitoring" element={<Suspense fallback={<Loader />}><DashboardMonitoring /></Suspense>} />
+        <Route path="monitoring/resolutions" element={<Suspense fallback={<Loader />}><DashboardMonitoringResolutions /></Suspense>} />
         <Route path="monitoring/live" element={<Suspense fallback={<Loader />}><DashboardMonitoringLive /></Suspense>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
