@@ -1,9 +1,43 @@
-import React, { useEffect, useState } from 'react';
-import { analyticsAPI } from '../services/api';
-import { FiActivity, FiAlertTriangle, FiBarChart2, FiDatabase, FiDroplet, FiPackage, FiShield, FiTrendingUp } from 'react-icons/fi';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  FiActivity,
+  FiAlertTriangle,
+  FiBarChart2,
+  FiClock,
+  FiDatabase,
+  FiDroplet,
+  FiPackage,
+  FiRefreshCcw,
+  FiShield,
+  FiTarget,
+  FiTrendingUp,
+} from 'react-icons/fi';
+import { analyticsAPI, monitoringAPI } from '../services/api';
 
 const formatCount = (value) => Number(value || 0).toLocaleString();
 const formatNumber = (value, digits = 1) => Number(value || 0).toFixed(digits);
+
+function formatDateTime(value) {
+  if (!value) return '—';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value);
+  return d.toLocaleString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+function statusClass(status) {
+  const s = String(status || '').toLowerCase();
+  if (s === 'critical' || s === 'failed' || s === 'high') return 'home-chip--critical';
+  if (s === 'warning' || s === 'medium' || s === 'running') return 'home-chip--warning';
+  if (s === 'healthy' || s === 'completed' || s === 'pass' || s === 'low') return 'home-chip--ok';
+  return 'home-chip--neutral';
+}
 
 export default function DashboardHome() {
   const [bundle, setBundle] = useState(null);
@@ -13,51 +47,54 @@ export default function DashboardHome() {
   const load = async () => {
     setLoading(true);
     setError(null);
-    try {
-      const [
-        healthRes,
-        farmsRes,
-        districtsRes,
-        dailyMilkRes,
-        anomaliesRes,
-        advancedAnomaliesRes,
-        qualityRes,
-        weeklyRes,
-        forecastRes,
-        mortalityRes,
-        warningsRes,
-        butcheryRes,
-      ] = await Promise.all([
-        analyticsAPI.health(),
-        analyticsAPI.farmsSummary(),
-        analyticsAPI.districtsSummary(),
-        analyticsAPI.dailyMilk({ days: 90 }),
-        analyticsAPI.anomalies({ days: 90 }),
-        analyticsAPI.advancedAnomalies(),
-        analyticsAPI.quality(),
-        analyticsAPI.weeklyReport(),
-        analyticsAPI.milkForecast(),
-        analyticsAPI.mortalityRisk(),
-        analyticsAPI.earlyWarnings(),
-        analyticsAPI.butcherySummary(),
-      ]);
 
-      setBundle({
-        health: healthRes.data,
-        farms: farmsRes.data,
-        districts: districtsRes.data,
-        dailyMilk: dailyMilkRes.data,
-        anomalies: anomaliesRes.data,
-        advancedAnomalies: advancedAnomaliesRes.data,
-        quality: qualityRes.data,
-        weekly: weeklyRes.data,
-        forecast: forecastRes.data,
-        mortality: mortalityRes.data,
-        warnings: warningsRes.data,
-        butchery: butcheryRes.data,
+    const jobs = {
+      health: analyticsAPI.health(),
+      farms: analyticsAPI.farmsSummary(),
+      districts: analyticsAPI.districtsSummary(),
+      dailyMilk: analyticsAPI.dailyMilk({ days: 90 }),
+      anomalies: analyticsAPI.anomalies({ days: 90 }),
+      advancedAnomalies: analyticsAPI.advancedAnomalies(),
+      quality: analyticsAPI.quality(),
+      weekly: analyticsAPI.weeklyReport(),
+      forecast: analyticsAPI.milkForecast(),
+      mortality: analyticsAPI.mortalityRisk(),
+      warnings: analyticsAPI.earlyWarnings(),
+      butchery: analyticsAPI.butcherySummary(),
+      monitoringOverview: monitoringAPI.liveOverview(12),
+      monitoringRuns: monitoringAPI.listRuns(20),
+    };
+
+    try {
+      const entries = Object.entries(jobs);
+      const settled = await Promise.allSettled(entries.map(([, promise]) => promise));
+
+      const data = {};
+      entries.forEach(([key], idx) => {
+        const result = settled[idx];
+        data[key] = result.status === 'fulfilled' ? result.value?.data : null;
       });
+
+      const runs = Array.isArray(data.monitoringRuns?.data) ? data.monitoringRuns.data : [];
+      const latestRun = runs[0] || null;
+
+      let latestRunDetail = null;
+      if (latestRun?.id) {
+        try {
+          const detailRes = await monitoringAPI.getRunSnapshots(latestRun.id);
+          latestRunDetail = detailRes?.data?.data || null;
+        } catch {
+          latestRunDetail = null;
+        }
+      }
+
+      if (!Object.values(data).some(Boolean)) {
+        throw new Error('All dashboard data endpoints returned empty responses.');
+      }
+
+      setBundle({ ...data, latestRunDetail });
     } catch (err) {
-      setError(err?.response?.data?.error || err?.message || 'Unable to load analytics dashboard data');
+      setError(err?.response?.data?.error || err?.message || 'Unable to load command dashboard data');
     } finally {
       setLoading(false);
     }
@@ -65,302 +102,265 @@ export default function DashboardHome() {
 
   useEffect(() => { load(); }, []);
 
-  if (loading) return <div className="page-loader">Loading U-LITS analytics…</div>;
-  if (error) return <div className="page-loader"><span>{error}</span> <button className="btn btn-sm" onClick={load} style={{marginLeft:8}}>Retry</button></div>;
+  const model = useMemo(() => {
+    if (!bundle) return null;
 
-  const qualityRows = Array.isArray(bundle?.quality?.table_scores) ? bundle.quality.table_scores : [];
-  const anomalySignals = Array.isArray(bundle?.anomalies?.signals) ? bundle.anomalies.signals : [];
-  const weeklyKpis = Array.isArray(bundle?.weekly?.kpis) ? bundle.weekly.kpis : [];
-  const forecastRows = Array.isArray(bundle?.forecast?.forecasts) ? bundle.forecast.forecasts : [];
-  const warningRows = Array.isArray(bundle?.warnings?.warnings) ? bundle.warnings.warnings : [];
-  const mortalityRows = Array.isArray(bundle?.mortality?.top_risks) ? bundle.mortality.top_risks : [];
-  const advancedSignals = Array.isArray(bundle?.advancedAnomalies?.signals) ? bundle.advancedAnomalies.signals : [];
+    const warnings = Array.isArray(bundle?.warnings?.warnings) ? bundle.warnings.warnings : [];
+    const mortality = Array.isArray(bundle?.mortality?.top_risks) ? bundle.mortality.top_risks : [];
+    const anomalies = Array.isArray(bundle?.anomalies?.signals) ? bundle.anomalies.signals : [];
+    const qualityRows = Array.isArray(bundle?.quality?.table_scores) ? bundle.quality.table_scores : [];
+    const forecastRows = Array.isArray(bundle?.forecast?.forecasts) ? bundle.forecast.forecasts : [];
+    const milkRows = Array.isArray(bundle?.dailyMilk?.data) ? bundle.dailyMilk.data : [];
 
-  const dailyRows = Array.isArray(bundle?.dailyMilk?.data) ? bundle.dailyMilk.data : [];
-  const recentDaily = [...dailyRows].slice(-8).reverse();
-  const priorityWarnings = warningRows.slice(0, 5);
-  const topMortality = mortalityRows.slice(0, 4);
-  const butcherySignals = advancedSignals.filter((signal) => signal?.anomaly_type === 'butchery');
-  const reproductionSignals = advancedSignals.filter((signal) => signal?.anomaly_type === 'reproduction');
-  const butcheryRows = bundle?.butchery?.row_counts || {};
+    const monitoringRuns = Array.isArray(bundle?.monitoringRuns?.data) ? bundle.monitoringRuns.data : [];
+    const latestRun = monitoringRuns[0] || null;
+
+    const snapshots = Array.isArray(bundle?.latestRunDetail?.snapshots)
+      ? bundle.latestRunDetail.snapshots
+      : [];
+
+    const worstSnapshots = [...snapshots]
+      .sort((a, b) => Number(a.points_percent ?? 0) - Number(b.points_percent ?? 0))
+      .slice(0, 5);
+
+    const farm186 = snapshots.find((s) => Number(s.farm_id) === 186) || null;
+
+    return {
+      warnings,
+      mortality,
+      anomalies,
+      qualityRows,
+      forecastRows,
+      milkRows,
+      monitoringRuns,
+      latestRun,
+      snapshots,
+      worstSnapshots,
+      farm186,
+    };
+  }, [bundle]);
+
+  if (loading) return <div className="page-loader">Loading operations command dashboard…</div>;
+  if (error || !model) {
+    return (
+      <div className="page-loader">
+        <span>{error || 'Dashboard data unavailable'}</span>
+        <button className="btn btn-sm" onClick={load} style={{ marginLeft: 8 }}>Retry</button>
+      </div>
+    );
+  }
 
   const cards = [
     {
       label: 'Farms Tracked',
       value: formatCount(bundle?.farms?.farm_count),
       icon: FiDatabase,
-      iconClass: 'stat-icon--accent',
+      tone: 'accent',
     },
     {
-      label: 'Districts Covered',
-      value: formatCount(bundle?.districts?.district_count),
-      icon: FiBarChart2,
-      iconClass: 'stat-icon--info',
+      label: 'Snapshot Runs (20)',
+      value: formatCount(model.monitoringRuns.length),
+      icon: FiClock,
+      tone: 'info',
     },
     {
-      label: 'Active Warnings',
-      value: formatCount(bundle?.warnings?.total_warnings),
+      label: 'Critical Farms (Latest Run)',
+      value: formatCount(model.latestRun?.farms_critical),
       icon: FiAlertTriangle,
-      iconClass: 'stat-icon--warning',
+      tone: 'error',
+    },
+    {
+      label: 'Average Snapshot Score',
+      value: `${formatNumber(model.latestRun?.average_score, 1)}%`,
+      icon: FiTarget,
+      tone: 'warning',
+    },
+    {
+      label: 'Early Warnings',
+      value: formatCount(bundle?.warnings?.total_warnings),
+      icon: FiShield,
+      tone: 'warning',
     },
     {
       label: 'High Mortality Risk',
       value: formatCount(bundle?.mortality?.high_risk_farms),
       icon: FiActivity,
-      iconClass: 'stat-icon--error',
-    },
-    {
-      label: 'Advanced Signals',
-      value: formatCount(bundle?.advancedAnomalies?.total_signals ?? advancedSignals.length),
-      icon: FiShield,
-      iconClass: 'stat-icon--info',
-    },
-    {
-      label: 'Forecasted Farms',
-      value: formatCount(bundle?.forecast?.farms_modeled ?? forecastRows.length),
-      icon: FiTrendingUp,
-      iconClass: 'stat-icon--success',
+      tone: 'error',
     },
   ];
 
+  const recentMilkRows = [...model.milkRows].slice(-6).reverse();
 
   return (
-    <div className="dashboard-home">
-      <div className="analytics-hero">
+    <div className="home-command">
+      <section className="home-hero">
         <div>
-          <h2>U-LITS Intelligence Pulse</h2>
-          <p>Live signal layer blending data quality, anomaly detection, forecasting, and regional farm coverage.</p>
+          <p className="home-kicker">Unified Operations Command</p>
+          <h2>Farm Intelligence Dashboard</h2>
+          <p>
+            Built on live U-LITS telemetry and monitoring snapshots. This board blends data quality,
+            KPI outcomes, risk pressure, and historical snapshot scoring into one execution view.
+          </p>
         </div>
-        <div className="analytics-hero-meta">
-          <span className="badge badge-active">API: {bundle?.health?.status || 'unknown'}</span>
-          <span className="badge">Generated: {(bundle?.weekly?.generated_at || '').slice(0, 19).replace('T', ' ') || 'n/a'}</span>
+        <div className="home-hero-actions">
+          <button type="button" className="btn btn-secondary btn-sm" onClick={load}>
+            <FiRefreshCcw /> Refresh Data
+          </button>
+          <Link to="/monitoring/snapshots" className="btn btn-primary btn-sm">Open Snapshot Console</Link>
+          <Link to="/monitoring/live" className="btn btn-ghost btn-sm">Live Monitoring</Link>
         </div>
-      </div>
+      </section>
 
-      <div className="stat-cards">
-        {cards.map((c) => (
-          <div key={c.label} className="stat-card">
-            <div className={`stat-icon ${c.iconClass}`}><c.icon /></div>
-            <div className="stat-info">
-              <span className="stat-value">{c.value}</span>
-              <span className="stat-label">{c.label}</span>
+      <section className="home-card-grid">
+        {cards.map((card) => (
+          <article key={card.label} className={`home-card home-card--${card.tone}`}>
+            <span className="home-card-icon"><card.icon /></span>
+            <div>
+              <p>{card.label}</p>
+              <strong>{card.value}</strong>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="home-main-grid">
+        <article className="home-panel home-panel--wide">
+          <header className="home-panel-head">
+            <h3><FiBarChart2 /> Latest Snapshot Reality</h3>
+            <span className={`home-chip ${statusClass(model.latestRun?.status)}`}>{model.latestRun?.status || 'n/a'}</span>
+          </header>
+
+          <div className="home-run-meta">
+            <div>
+              <span>Last run</span>
+              <strong>{formatDateTime(model.latestRun?.completed_at || model.latestRun?.started_at)}</strong>
+            </div>
+            <div>
+              <span>Mode</span>
+              <strong>{model.latestRun?.run_mode || '—'}</strong>
+            </div>
+            <div>
+              <span>Farms evaluated</span>
+              <strong>{formatCount(model.latestRun?.farms_evaluated ?? model.latestRun?.total_farms)}</strong>
+            </div>
+            <div>
+              <span>Farm 186 snapshot</span>
+              <strong>
+                {model.farm186
+                  ? `${formatNumber(model.farm186.points_percent, 1)}% · ${String(model.farm186.overall_status || '').toUpperCase()}`
+                  : 'Not in latest run'}
+              </strong>
             </div>
           </div>
-        ))}
-      </div>
 
-      <div className="ops-strip">
-        <div className="ops-card ops-card--warning">
-          <div className="ops-card-head">
-            <span>Early warning posture</span>
-            <strong>{formatCount(bundle?.warnings?.high_count)} high</strong>
-          </div>
-          <p>{formatCount(bundle?.warnings?.total_warnings)} farms are in the latest watchlist. Farm 186 remains the top priority based on anomaly pressure and disease baseline risk.</p>
-        </div>
-        <div className="ops-card ops-card--danger">
-          <div className="ops-card-head">
-            <span>Mortality pressure</span>
-            <strong>{formatCount(bundle?.mortality?.medium_risk_farms)} medium</strong>
-          </div>
-          <p>The current proxy baseline scored {formatCount(bundle?.mortality?.farms_scored)} farms using slaughter, abortion, treatment, age, inactivity, and disease pressure signals.</p>
-        </div>
-        <div className="ops-card ops-card--dark">
-          <div className="ops-card-head">
-            <span>Butchery controls</span>
-            <strong>{formatCount(butcherySignals.length)} flagged ops</strong>
-          </div>
-          <p>{formatCount(butcheryRows.distribution_cut_mix)} cut-mix rows and {formatCount(butcheryRows.packaging_throughput)} packaging slices are available for downstream drilldown.</p>
-        </div>
-      </div>
-
-      <div className="dashboard-sections">
-        <div className="section-card">
-          <h3><FiDroplet style={{ marginRight: 8 }} />Daily Milk Trend (Recent)</h3>
-          {recentDaily.length ? (
-            <table className="data-table">
-              <thead><tr><th>Date</th><th>Farm</th><th>Milk (L)</th></tr></thead>
+          {model.worstSnapshots.length ? (
+            <table className="data-table home-table">
+              <thead>
+                <tr>
+                  <th>Farm</th>
+                  <th>Status</th>
+                  <th>Score</th>
+                  <th>DQ Pts</th>
+                  <th>KPI Pts</th>
+                </tr>
+              </thead>
               <tbody>
-                {recentDaily.map((row, idx) => (
-                  <tr key={`${row.date || row.event_date || 'd'}-${row.farm_id || idx}`}>
-                    <td>{String(row.date || row.event_date || '—').slice(0, 10)}</td>
-                    <td>{row.farm_id ?? '—'}</td>
-                    <td>{Number(row.daily_milk ?? row.total_milk ?? 0).toFixed(2)}</td>
+                {model.worstSnapshots.map((row) => (
+                  <tr key={`worst-${row.id}`}>
+                    <td>{row.farm_name || `Farm #${row.farm_id}`}</td>
+                    <td><span className={`home-chip ${statusClass(row.overall_status)}`}>{row.overall_status || 'n/a'}</span></td>
+                    <td>{formatNumber(row.points_percent, 1)}%</td>
+                    <td>{Number(row.total_data_quality_points ?? 0) > 0 ? '+' : ''}{row.total_data_quality_points ?? 0}</td>
+                    <td>{Number(row.total_kpi_points ?? 0) > 0 ? '+' : ''}{row.total_kpi_points ?? 0}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           ) : (
-            <p className="empty-state">No daily milk dataset loaded</p>
+            <p className="empty-state">No snapshot detail available yet for latest run.</p>
           )}
-        </div>
+        </article>
 
-        <div className="section-card">
-          <h3><FiShield style={{ marginRight: 8 }} />Weekly Insight</h3>
-          <div className="quick-stats">
-            <div className="qs-row"><span>Status</span><span>{bundle?.weekly?.status_level || 'n/a'}</span></div>
-            {weeklyKpis.slice(0, 4).map((kpi, idx) => (
-              <div className="qs-row" key={`${kpi?.name || 'kpi'}-${idx}`}>
-                <span>{kpi?.name || `KPI ${idx + 1}`}</span>
-                <span>{kpi?.value ?? '—'}</span>
+        <article className="home-panel">
+          <header className="home-panel-head">
+            <h3><FiAlertTriangle /> Priority Watchlist</h3>
+          </header>
+          <div className="home-list">
+            {model.warnings.slice(0, 5).map((w, idx) => (
+              <div className="home-list-item" key={`warn-${w.farm_id || idx}`}>
+                <div>
+                  <strong>Farm {w.farm_id || '—'}</strong>
+                  <p>{(w.trigger_reasons || []).slice(0, 2).join(' • ') || w.recommended_action || 'Review risk drivers'}</p>
+                </div>
+                <span className={`home-chip ${statusClass(w.warning_level)}`}>{w.warning_level || 'n/a'}</span>
               </div>
             ))}
+            {!model.warnings.length && <p className="empty-state">No warning rows currently.</p>}
           </div>
-        </div>
-      </div>
+        </article>
+      </section>
 
-      <div className="dashboard-sections" style={{ marginTop: 16 }}>
-        <div className="section-card">
-          <h3><FiAlertTriangle style={{ marginRight: 8 }} />Early Warning Watchlist</h3>
-          {priorityWarnings.length ? (
-            <div className="watchlist">
-              {priorityWarnings.map((warning) => (
-                <div className="watchlist-item" key={`warning-${warning.farm_id}`}>
-                  <div className="watchlist-meta">
-                    <div>
-                      <strong>Farm {warning.farm_id}</strong>
-                      <p>{(warning.trigger_reasons || []).slice(0, 2).join(' • ') || warning.recommended_action}</p>
-                    </div>
-                    <div className="watchlist-score">
-                      <span className={`badge badge-${warning.warning_level || 'pending'}`}>{warning.warning_level || 'n/a'}</span>
-                      <strong>{formatNumber(warning.warning_score, 2)}</strong>
-                    </div>
-                  </div>
-                  <div className="watchlist-detail-row">
-                    <span>Disease risk {formatNumber((warning.disease_risk_probability || 0) * 100, 1)}%</span>
-                    <span>{warning.anomaly_signal_count || 0} anomaly signal(s)</span>
-                    <span>{warning.inactivity_days || 0} inactivity days</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="empty-state">No early warning artifact found</p>
-          )}
-        </div>
-
-        <div className="section-card">
-          <h3>Quality Scorecard</h3>
-          {qualityRows.length ? (
-            <table className="data-table">
-              <thead><tr><th>Table</th><th>Overall</th><th>Level</th></tr></thead>
+      <section className="home-main-grid home-main-grid--bottom">
+        <article className="home-panel">
+          <header className="home-panel-head">
+            <h3><FiDroplet /> Milk Pulse (Recent)</h3>
+          </header>
+          {recentMilkRows.length ? (
+            <table className="data-table home-table">
+              <thead><tr><th>Date</th><th>Farm</th><th>Milk</th></tr></thead>
               <tbody>
-                {qualityRows.map((row, idx) => (
-                  <tr key={`${row.table_name || 'table'}-${idx}`}>
-                    <td>{row.table_name}</td>
-                    <td>{Number(row.overall_score || 0).toFixed(2)}</td>
-                    <td><span className={`badge badge-${(row.quality_level || '').toLowerCase()}`}>{row.quality_level || 'n/a'}</span></td>
+                {recentMilkRows.map((row, idx) => (
+                  <tr key={`milk-${row.farm_id || 'f'}-${row.date || idx}`}>
+                    <td>{String(row.date || row.event_date || '—').slice(0, 10)}</td>
+                    <td>{row.farm_id ?? '—'}</td>
+                    <td>{formatNumber(row.daily_milk ?? row.total_milk ?? 0, 2)} L</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           ) : (
-            <p className="empty-state">Quality scorecard not found</p>
+            <p className="empty-state">No milk activity records loaded.</p>
           )}
-        </div>
+        </article>
 
-        <div className="section-card">
-          <h3>Top Anomaly Alerts</h3>
-          {anomalySignals.length ? (
-            <div className="quick-stats">
-              {anomalySignals.slice(0, 5).map((signal, idx) => (
-                <div className="qs-row" key={`${signal.entity_id || 'signal'}-${idx}`}>
-                  <span>{signal.reason || signal.anomaly_type || 'Anomaly'}</span>
-                  <span className={`badge badge-${signal.severity || 'pending'}`}>{signal.severity || 'medium'}</span>
+        <article className="home-panel">
+          <header className="home-panel-head">
+            <h3><FiTrendingUp /> Forecast Snapshot</h3>
+          </header>
+          <div className="home-list">
+            {model.forecastRows.slice(0, 5).map((row, idx) => (
+              <div className="home-list-item" key={`fc-${row.farm_id || idx}`}>
+                <div>
+                  <strong>Farm {row.farm_id || '—'}</strong>
+                  <p>
+                    Next 3 days: {(row.forecast_values || []).slice(0, 3).map((v) => `${formatNumber(v, 1)}L`).join(', ') || 'n/a'}
+                  </p>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <p className="empty-state">No active anomaly signals</p>
-          )}
-        </div>
-      </div>
-
-      <div className="dashboard-sections dashboard-sections--balanced" style={{ marginTop: 16 }}>
-        <div className="section-card">
-          <h3><FiActivity style={{ marginRight: 8 }} />Mortality Risk Watch</h3>
-          {topMortality.length ? (
-            <table className="data-table">
-              <thead><tr><th>Farm</th><th>Risk</th><th>Probability</th><th>Primary Pressure</th></tr></thead>
-              <tbody>
-                {topMortality.map((row) => (
-                  <tr key={`mortality-${row.farm_id}`}>
-                    <td>{row.farm_id}</td>
-                    <td><span className={`badge badge-${row.risk_level || 'pending'}`}>{row.risk_level || 'n/a'}</span></td>
-                    <td>{formatNumber((row.risk_probability || 0) * 100, 1)}%</td>
-                    <td>{row.notes || 'Proxy baseline signal mix'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <p className="empty-state">No mortality risk artifact found</p>
-          )}
-        </div>
-
-        <div className="section-card section-card--contrast">
-          <h3><FiPackage style={{ marginRight: 8 }} />Butchery Operations Pulse</h3>
-          <div className="pulse-grid">
-            <div className="pulse-metric">
-              <span>Slaughter overview rows</span>
-              <strong>{formatCount(butcheryRows.slaughter_overview)}</strong>
-            </div>
-            <div className="pulse-metric">
-              <span>Packaging throughput rows</span>
-              <strong>{formatCount(butcheryRows.packaging_throughput)}</strong>
-            </div>
-            <div className="pulse-metric">
-              <span>Butchery anomaly signals</span>
-              <strong>{formatCount(butcherySignals.length)}</strong>
-            </div>
-            <div className="pulse-metric">
-              <span>Reproduction anomaly signals</span>
-              <strong>{formatCount(reproductionSignals.length)}</strong>
-            </div>
+                <span className={`home-chip ${statusClass(row.confidence)}`}>{row.confidence || 'n/a'}</span>
+              </div>
+            ))}
+            {!model.forecastRows.length && <p className="empty-state">No forecast artifact found.</p>}
           </div>
+        </article>
 
-          {butcherySignals.length ? (
-            <div className="signal-list">
-              {butcherySignals.slice(0, 4).map((signal, idx) => (
-                <div className="signal-item" key={`butchery-signal-${signal.entity_id || idx}`}>
-                  <span className={`badge badge-${signal.severity || 'pending'}`}>{signal.severity || 'medium'}</span>
-                  <div>
-                    <strong>{signal.reason || 'Butchery control exception'}</strong>
-                    <p>Operation {signal.entity_id} · {signal.recommended_action || 'Review downstream reconciliation.'}</p>
-                  </div>
+        <article className="home-panel">
+          <header className="home-panel-head">
+            <h3><FiPackage /> Data Quality Tables</h3>
+          </header>
+          <div className="home-list">
+            {model.qualityRows.slice(0, 6).map((row, idx) => (
+              <div className="home-list-item" key={`quality-${row.table_name || idx}`}>
+                <div>
+                  <strong>{row.table_name || 'Unknown table'}</strong>
+                  <p>Overall score: {formatNumber(row.overall_score, 2)}</p>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <p className="empty-state">No butchery control exceptions in the latest advanced anomaly run</p>
-          )}
-        </div>
-      </div>
-
-      <div className="section-card" style={{ marginTop: 16 }}>
-        <h3>7-Day Milk Forecast Snapshot</h3>
-        {forecastRows.length ? (
-          <table className="data-table">
-            <thead><tr><th>Farm</th><th>Confidence</th><th>Last Known</th><th>Forecast (next 3 days)</th></tr></thead>
-            <tbody>
-              {forecastRows.slice(0, 5).map((row) => (
-                <tr key={`forecast-${row.farm_id}`}>
-                  <td>{row.farm_id}</td>
-                  <td><span className={`badge badge-${row.confidence || 'pending'}`}>{row.confidence || 'n/a'}</span></td>
-                  <td>{Number(row.last_known_value || 0).toFixed(2)} L</td>
-                  <td>
-                    {(row.forecast_values || [])
-                      .slice(0, 3)
-                      .map((v) => `${Number(v || 0).toFixed(1)}L`)
-                      .join(', ')}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <p className="empty-state">No forecast artifact found</p>
-        )}
-      </div>
+                <span className={`home-chip ${statusClass(row.quality_level)}`}>{row.quality_level || 'n/a'}</span>
+              </div>
+            ))}
+            {!model.qualityRows.length && <p className="empty-state">No quality scorecard found.</p>}
+          </div>
+        </article>
+      </section>
     </div>
   );
 }

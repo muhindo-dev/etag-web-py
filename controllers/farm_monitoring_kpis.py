@@ -50,13 +50,13 @@ KPI_CATALOG = [
         "code": "track_mortality_events",
         "group": "Sanitary Events",
         "label": "Mortality Events",
-        "description": "Tracks terminal-loss events. Current extractor uses explicit mortality-like event names and slaughter as the closest existing proxy in current data.",
+        "description": "Tracks terminal-loss events. Counts Slaughter, Mortality, and Death events — the three accepted event types that represent animal loss.",
         "indicator_name": "event_count",
         "default_period_days": 30,
         "default_minimum_count": 1,
         "default_is_good": "No",
-        "event_types": ["Slaughter", "Home slaughter", "Mortality", "Death"],
-        "extraction_rule": "Count events whose type is one of the configured mortality proxy types in the selected period.",
+        "event_types": ["Slaughter", "Mortality", "Death"],
+        "extraction_rule": "Count events where type is 'Slaughter', 'Mortality', or 'Death' in the selected period. 'Home slaughter' is not a tracked event type.",
     },
     {
         "code": "track_vaccination_events",
@@ -154,32 +154,32 @@ KPI_CATALOG = [
         "default_period_days": 30,
         "default_minimum_count": 1,
         "default_is_good": "Yes",
-        "event_types": ["Pregnancy", "Pregnancy check"],
-        "extraction_rule": "Count events where type is 'Pregnancy' or 'Pregnancy check' in the period.",
+        "event_types": ["Pregnancy check"],
+        "extraction_rule": "Count events where type = 'Pregnancy check' in the period. 'Pregnancy' is not a separate accepted event type.",
     },
     {
         "code": "track_insemination_events",
         "group": "Reproduction Detail",
         "label": "Insemination / Breeding Events",
-        "description": "Tracks insemination and breeding event activity as a core reproduction input metric.",
+        "description": "Tracks all breeding and insemination activity. All AI, natural service, and breeding events are stored as 'Service' events in the system, with the service_type column distinguishing AI from natural service.",
         "indicator_name": "event_count",
         "default_period_days": 30,
         "default_minimum_count": 1,
         "default_is_good": "Yes",
-        "event_types": ["Insemination", "AI", "Breeding", "Natural service"],
-        "extraction_rule": "Count events where type is one of the configured breeding event types in the period.",
+        "event_types": ["Service"],
+        "extraction_rule": "Count events where type = 'Service' in the period. All breeding activity (AI, natural service, insemination) is stored as the 'Service' event type.",
     },
     {
         "code": "track_drying_off_events",
         "group": "Reproduction Detail",
         "label": "Drying-Off Events",
-        "description": "Tracks drying-off activity to validate transition cow management and lactation cycle planning.",
+        "description": "Tracks drying-off activity. NOTE: no dedicated 'Drying off' event type exists in the system — this KPI currently has no extractable data source and always returns 0.",
         "indicator_name": "event_count",
         "default_period_days": 30,
-        "default_minimum_count": 1,
+        "default_minimum_count": 0,
         "default_is_good": "Neutral",
-        "event_types": ["Drying off", "Dry off"],
-        "extraction_rule": "Count events where type is 'Drying off' or 'Dry off' in the period.",
+        "event_types": [],
+        "extraction_rule": "No 'Drying off' event type exists in the system. Always returns 0 until a dedicated event type is introduced.",
     },
     # ------------------------------------------------------------------
     # Financial group
@@ -188,25 +188,25 @@ KPI_CATALOG = [
         "code": "track_offtake_events",
         "group": "Financial",
         "label": "Offtake Events",
-        "description": "Tracks the count of sale and slaughter offtake events as a proxy for revenue-generating activity.",
+        "description": "Tracks slaughter offtake events as a proxy for revenue-generating activity. 'Slaughter' is the only offtake-type accepted event; sale/offtake is managed via the ButcherRecord system, not the events table.",
         "indicator_name": "event_count",
         "default_period_days": 30,
         "default_minimum_count": 1,
         "default_is_good": "Neutral",
-        "event_types": ["Slaughter", "Home slaughter", "Sale", "Offtake"],
-        "extraction_rule": "Count events where type is one of the configured offtake/sale types in the period.",
+        "event_types": ["Slaughter"],
+        "extraction_rule": "Count events where type = 'Slaughter' in the period. 'Home slaughter', 'Sale', and 'Offtake' are not accepted event types.",
     },
     {
         "code": "track_purchase_intake_events",
         "group": "Financial",
         "label": "Purchase / Intake Events",
-        "description": "Tracks animal intake and purchase events to monitor herd restocking and acquisition activity.",
-        "indicator_name": "event_count",
+        "description": "Tracks animal purchase/intake activity. Purchase data is stored on the animals table (was_purchases='Yes', purchase_date), not as events — the extractor counts purchased animals whose purchase_date falls within the configured period.",
+        "indicator_name": "animal_count",
         "default_period_days": 30,
         "default_minimum_count": 1,
         "default_is_good": "Neutral",
-        "event_types": ["Purchase", "Intake", "Transfer in"],
-        "extraction_rule": "Count events where type is one of the configured purchase/intake types in the period.",
+        "event_types": [],
+        "extraction_rule": "Count animals where was_purchases = 'Yes' and purchase_date >= period cutoff. 'Purchase', 'Intake', and 'Transfer in' are not accepted event types.",
     },
     # ------------------------------------------------------------------
     # Data Quality group
@@ -242,13 +242,13 @@ KPI_CATALOG = [
         "code": "track_offline_sync_events",
         "group": "Sync & Offline Ops",
         "label": "Offline Sync Events",
-        "description": "Tracks offline sync activity to detect prolonged connectivity or data-submission gaps.",
+        "description": "Tracks offline sync activity. NOTE: 'Offline sync' and 'Sync' are not accepted event types in the system — this KPI currently has no extractable data source and always returns 0.",
         "indicator_name": "event_count",
         "default_period_days": 7,
-        "default_minimum_count": 1,
-        "default_is_good": "Yes",
-        "event_types": ["Offline sync", "Sync"],
-        "extraction_rule": "Count events where type is one of the configured sync event types in the period.",
+        "default_minimum_count": 0,
+        "default_is_good": "Neutral",
+        "event_types": [],
+        "extraction_rule": "No 'Offline sync' or 'Sync' event type exists in the system. Always returns 0 until offline sync is recorded in the events table.",
     },
     {
         "code": "track_batch_operations",
@@ -265,6 +265,35 @@ KPI_CATALOG = [
 ]
 
 
+DEFAULT_POINT_WEIGHTS = {
+    "track_abortion_events": 10,
+    "track_disease_events": 10,
+    "track_mortality_events": 10,
+    "track_treatment_events": 8,
+    "track_vaccination_events": 8,
+    "track_rollcall_events": 6,
+    "track_milk_production_events": 9,
+    "track_calving_events": 8,
+    "track_weighing_events": 5,
+    "track_new_animal_events": 5,
+    "track_minimum_event_of_animal_in_period": 7,
+    "track_pregnancy_check_events": 7,
+    "track_insemination_events": 7,
+    "track_drying_off_events": 3,
+    "track_offtake_events": 5,
+    "track_purchase_intake_events": 4,
+    "track_untagged_animals_count": 9,
+    "track_animals_without_recent_events": 8,
+    "track_offline_sync_events": 3,
+    "track_batch_operations": 4,
+}
+
+
 def get_kpi_catalog() -> list[dict]:
     """Return a copy-safe KPI catalog for API/UI consumers."""
-    return [dict(item) for item in KPI_CATALOG]
+    catalog: list[dict] = []
+    for item in KPI_CATALOG:
+        row = dict(item)
+        row.setdefault("default_point_weight", DEFAULT_POINT_WEIGHTS.get(row.get("code"), 5))
+        catalog.append(row)
+    return catalog

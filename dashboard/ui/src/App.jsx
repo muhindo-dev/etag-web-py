@@ -23,8 +23,10 @@ const DashboardVaccination = lazy(() => import('./components/DashboardVaccinatio
 const DashboardOfflineOps      = lazy(() => import('./components/DashboardOfflineOps'));
 const DashboardInterventions   = lazy(() => import('./components/DashboardInterventions'));
 const DashboardMonitoring      = lazy(() => import('./components/DashboardMonitoring'));
+const DashboardMonitoringForm  = lazy(() => import('./components/DashboardMonitoringForm'));
 const DashboardMonitoringResolutions = lazy(() => import('./components/DashboardMonitoringResolutions'));
 const DashboardMonitoringLive  = lazy(() => import('./components/DashboardMonitoringLive'));
+const DashboardMonitoringSnapshots = lazy(() => import('./components/DashboardMonitoringSnapshots'));
 
 const Loader = () => <div className="page-loader">Loading…</div>;
 
@@ -63,8 +65,11 @@ function AppRoutes() {
         <Route path="offline-ops" element={<Suspense fallback={<Loader />}><DashboardOfflineOps /></Suspense>} />
         <Route path="interventions" element={<Suspense fallback={<Loader />}><DashboardInterventions /></Suspense>} />
         <Route path="monitoring" element={<Suspense fallback={<Loader />}><DashboardMonitoring /></Suspense>} />
+        <Route path="monitoring/setup" element={<Suspense fallback={<Loader />}><DashboardMonitoringForm /></Suspense>} />
+        <Route path="monitoring/setup/:farmId" element={<Suspense fallback={<Loader />}><DashboardMonitoringForm /></Suspense>} />
         <Route path="monitoring/resolutions" element={<Suspense fallback={<Loader />}><DashboardMonitoringResolutions /></Suspense>} />
         <Route path="monitoring/live" element={<Suspense fallback={<Loader />}><DashboardMonitoringLive /></Suspense>} />
+        <Route path="monitoring/snapshots" element={<Suspense fallback={<Loader />}><DashboardMonitoringSnapshots /></Suspense>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

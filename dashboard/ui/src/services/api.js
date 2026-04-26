@@ -109,6 +109,13 @@ export const analyticsAPI = {
   exportReport: (reportType) => api.get(`/export/${reportType}`, { responseType: 'blob' }),
 };
 
+/* ── Farms ── */
+export const farmsAPI = {
+  /** AJAX search: GET /api/farms/search?q=<term>&limit=15 */
+  search: (q, limit = 15) =>
+    api.get('/farms/search', { params: { q: q.trim(), limit } }),
+};
+
 /* ── Farm Monitoring ── */
 export const monitoringAPI = {
   listKpis: () => api.get('/monitoring/kpis'),
@@ -132,6 +139,18 @@ export const monitoringAPI = {
     api.post(`/monitoring/live/alerts/${alertId}/acknowledge`, {
       acknowledged_by: acknowledgedBy,
     }),
+  listRuns: (limit = 50) =>
+    api.get('/monitoring/snapshots/runs', { params: { limit } }),
+  getRunSnapshots: (runId) =>
+    api.get(`/monitoring/snapshots/runs/${runId}`),
+  farmTrend: (farmId, limit = 60) =>
+    api.get(`/monitoring/farms/${farmId}/trend`, { params: { limit } }),
+  resolveKpi: (snapshotId, kpiName, payload) =>
+    api.post(`/monitoring/snapshots/${snapshotId}/kpis/${encodeURIComponent(kpiName)}/resolve`, payload),
+  deleteResolution: (resolutionId) =>
+    api.delete(`/monitoring/resolutions/${resolutionId}`),
+  getSnapshotResolutions: (snapshotId) =>
+    api.get(`/monitoring/snapshots/${snapshotId}/resolutions`),
 };
 
 /* ── Admin ── */

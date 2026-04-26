@@ -12,7 +12,8 @@ const TITLES = {
   '/vaccination': 'Preventive Health & Vaccination',
   '/offline-ops': 'Offline Operations & Sync',
   '/interventions': 'Intervention Intelligence',
-  '/monitoring': 'Farm Monitoring Setup',
+  '/monitoring': 'Farm Monitoring',
+  '/monitoring/setup': 'New KPI Profile',
   '/monitoring/resolutions': 'Monitoring Issue Resolutions',
   '/monitoring/live': 'Live Monitoring',
 };

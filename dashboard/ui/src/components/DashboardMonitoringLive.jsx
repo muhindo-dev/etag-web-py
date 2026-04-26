@@ -1,4 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  FiActivity,
+  FiAlertTriangle,
+  FiClock,
+  FiLayers,
+  FiPlay,
+  FiRefreshCcw,
+  FiShield,
+  FiTarget,
+} from 'react-icons/fi';
 import { monitoringAPI } from '../services/api';
 import '../styles/DashboardMonitoringLive.css';
 
@@ -77,7 +88,6 @@ export default function DashboardMonitoringLive() {
     loadFarmData(selectedFarmId);
   }, [selectedFarmId]);
 
-  // Auto-refresh: poll every 60s when enabled
   useEffect(() => {
     if (autoRefresh) {
       autoRefreshRef.current = setInterval(() => {
@@ -114,7 +124,6 @@ export default function DashboardMonitoringLive() {
       if (preferred) {
         const prefStr = String(preferred);
         setSelectedFarmId((prev) => {
-          // If same, re-trigger load manually
           if (prev === prefStr) {
             loadFarmData(prefStr);
           }
@@ -142,7 +151,6 @@ export default function DashboardMonitoringLive() {
       setTimeline(timelineRes?.data?.data || []);
       setAlerts(alertsRes?.data?.data || []);
     } catch (err) {
-      // 404 = farm has no snapshot yet, not a real error
       if (err?.response?.status === 404) {
         setLatest(null);
         setTimeline([]);
@@ -160,11 +168,9 @@ export default function DashboardMonitoringLive() {
       setRunning(true);
       setError('');
       await monitoringAPI.runLive();
-      // Refresh overview
       const overviewRes = await monitoringAPI.liveOverview(10);
       const payload = overviewRes?.data?.data || {};
       setOverview(payload);
-      // Reload current farm data so KPIs update immediately
       if (selectedFarmId) {
         await loadFarmData(selectedFarmId);
       }
@@ -179,9 +185,7 @@ export default function DashboardMonitoringLive() {
   async function ackAlert(alertId) {
     try {
       await monitoringAPI.acknowledgeAlert(alertId);
-      // Optimistically remove from list
       setAlerts((prev) => prev.filter((a) => a.id !== alertId));
-      // Refresh overview badge count
       monitoringAPI.liveOverview(10).then((res) => {
         setOverview(res?.data?.data || {});
       }).catch(() => {});
@@ -191,7 +195,7 @@ export default function DashboardMonitoringLive() {
   }
 
   return (
-    <div className="monitoring-live">
+    <div className="monitoring-live ml-shell">
       {loading && (
         <div className="ml-loading-overlay">
           <div className="ml-spinner" />
@@ -199,8 +203,30 @@ export default function DashboardMonitoringLive() {
         </div>
       )}
 
-      <div className="ml-toolbar">
-        <div className="ml-controls">
+      <section className="ml-hero">
+        <div>
+          <p className="ml-kicker">Monitoring Command Center</p>
+          <h2>Live Farm Monitoring</h2>
+          <p>
+            Real-time status for active farms, current KPI breaches, open alerts, and recent run timeline.
+            Run monitoring instantly or track farm health with auto-refresh.
+          </p>
+        </div>
+
+        <div className="ml-hero-actions">
+          <Link to="/monitoring/snapshots" className="btn btn-ghost btn-sm">Snapshot Console</Link>
+          <Link to="/monitoring/resolutions" className="btn btn-ghost btn-sm">Issue Resolutions</Link>
+          <button className="btn btn-secondary btn-sm" onClick={refreshAll} disabled={loading || running}>
+            <FiRefreshCcw /> Refresh
+          </button>
+          <button className="btn btn-primary btn-sm" onClick={runNow} disabled={running || loading}>
+            <FiPlay /> {running ? 'Running...' : 'Run Monitoring'}
+          </button>
+        </div>
+      </section>
+
+      <div className="ml-toolbar ml-toolbar--panel">
+        <div className="ml-controls ml-controls--farm">
           <label>
             Active Farm
             <select
@@ -227,46 +253,46 @@ export default function DashboardMonitoringLive() {
             />
             Auto-refresh (60s)
           </label>
-          <button className="btn btn-secondary btn-sm" onClick={refreshAll} disabled={loading || running}>
-            Refresh
-          </button>
-          <button className="btn btn-primary btn-sm" onClick={runNow} disabled={running || loading}>
-            {running ? 'Running...' : 'Run Monitoring Now'}
-          </button>
         </div>
       </div>
 
       {error && <div className="monitoring-alert monitoring-alert-error">{error}</div>}
       {success && <div className="monitoring-alert monitoring-alert-success">{success}</div>}
 
-      <div className="ml-kpis">
+      <div className="ml-kpis ml-kpis--cards">
         <div className="ml-kpi">
+          <span className="ml-kpi-icon"><FiClock /></span>
           <span>Last Run</span>
           <strong className={`status-pill ${statusClass(overview?.latest_run?.status)}`}>
             {overview?.latest_run?.status || 'never'}
           </strong>
         </div>
         <div className="ml-kpi">
+          <span className="ml-kpi-icon"><FiShield /></span>
           <span>Farm Status</span>
           <strong className={`status-pill ${statusClass(latest?.overall_status)}`}>
             {latest?.overall_status || 'no data'}
           </strong>
         </div>
         <div className="ml-kpi">
+          <span className="ml-kpi-icon"><FiTarget /></span>
           <span>Score</span>
           <strong className={`score-value score-${scoreClass(latest?.score)}`}>
             {latest?.score != null ? `${latest.score}%` : '-'}
           </strong>
         </div>
         <div className="ml-kpi">
+          <span className="ml-kpi-icon"><FiAlertTriangle /></span>
           <span>Breaches</span>
           <strong className={breachCount > 0 ? 'text-crit' : ''}>{breachCount}</strong>
         </div>
         <div className="ml-kpi">
+          <span className="ml-kpi-icon"><FiActivity /></span>
           <span>Warnings</span>
           <strong className={warningCount > 0 ? 'text-warn' : ''}>{warningCount}</strong>
         </div>
         <div className="ml-kpi">
+          <span className="ml-kpi-icon"><FiLayers /></span>
           <span>Open Alerts</span>
           <strong className={overview?.open_alerts > 0 ? 'text-crit' : ''}>{overview?.open_alerts ?? '-'}</strong>
         </div>
@@ -280,7 +306,10 @@ export default function DashboardMonitoringLive() {
 
       <div className="ml-grid">
         <section className="ml-card">
-          <h3>KPI Results</h3>
+          <div className="ml-card-head">
+            <h3>KPI Results</h3>
+            <span className="ml-card-sub">Current snapshot for selected farm</span>
+          </div>
           {!latest?.kpis?.length ? (
             <div className="ml-empty">No KPI snapshot yet for selected farm.</div>
           ) : (
@@ -292,6 +321,7 @@ export default function DashboardMonitoringLive() {
                     <th>Status</th>
                     <th>Actual</th>
                     <th>Threshold</th>
+                    <th>Points</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -305,6 +335,11 @@ export default function DashboardMonitoringLive() {
                       </td>
                       <td>{k.actual_text ?? k.actual ?? '-'}</td>
                       <td>{k.threshold_text ?? k.threshold ?? '-'}</td>
+                      <td>
+                        {Number.isFinite(Number(k.combined_points))
+                          ? `${Number(k.combined_points) > 0 ? '+' : ''}${Number(k.combined_points)}`
+                          : '0'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -314,7 +349,10 @@ export default function DashboardMonitoringLive() {
         </section>
 
         <section className="ml-card">
-          <h3>Open Alerts</h3>
+          <div className="ml-card-head">
+            <h3>Open Alerts</h3>
+            <span className="ml-card-sub">Acknowledge to clear active alert queue</span>
+          </div>
           {!alerts.length ? (
             <div className="ml-empty">No open alerts for this farm.</div>
           ) : (
@@ -339,7 +377,10 @@ export default function DashboardMonitoringLive() {
       </div>
 
       <section className="ml-card">
-        <h3>Farm Timeline (Recent Runs)</h3>
+        <div className="ml-card-head">
+          <h3>Farm Timeline (Recent Runs)</h3>
+          <span className="ml-card-sub">Execution history and trend baseline</span>
+        </div>
         {!timeline.length ? (
           <div className="ml-empty">No run history for this farm yet.</div>
         ) : (

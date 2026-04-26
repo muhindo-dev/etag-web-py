@@ -36,6 +36,7 @@ import uuid
 from sqlalchemy import (
     Boolean,
     Column,
+    Date,
     DateTime,
     Float,
     Integer,
@@ -81,6 +82,12 @@ class FarmMonitoringProfile(Base):
         nullable=False,
         default=True,
         comment="When False the farm is suspended from active monitoring without losing config.",
+    )
+
+    tracking_start_date = Column(
+        Date,
+        nullable=True,
+        comment="Date from which KPI tracking begins. Defaults to the profile creation date.",
     )
 
     enrolled_by = Column(
@@ -443,6 +450,12 @@ class FarmMonitoringKpiSetting(Base):
         default="Neutral",
         comment="Yes = more is good, No = more is bad, Neutral = informational only.",
     )
+    point_weight = Column(
+        Integer,
+        nullable=False,
+        default=5,
+        comment="Relative KPI importance weight from 1..10 used in points scoring.",
+    )
 
     event_types_csv = Column(
         Text,
@@ -486,6 +499,13 @@ class FarmMonitoringIssueResolution(Base):
     resolved_at = Column(DateTime, nullable=False, default=_utcnow)
     next_tracking_start_at = Column(DateTime, nullable=True, index=True)
 
+    # Score override — when set, the snapshot engine uses these values instead of re-computing
+    is_score_override = Column(Boolean, nullable=False, default=False, index=True)
+    override_dq_points = Column(Integer, nullable=True)   # custom data-quality points
+    override_kpi_points = Column(Integer, nullable=True)  # custom KPI points
+    override_dq_status = Column(String(20), nullable=True)  # 'pass' | 'warning' | 'breach'
+    override_kpi_status = Column(String(20), nullable=True)
+
     created_at = Column(DateTime, nullable=False, default=_utcnow)
     updated_at = Column(DateTime, nullable=False, default=_utcnow, onupdate=_utcnow)
 
@@ -510,6 +530,7 @@ class FarmMonitoringRun(Base):
     farms_warning = Column(Integer, nullable=False, default=0)
     farms_critical = Column(Integer, nullable=False, default=0)
     average_score = Column(Float, nullable=True)
+    average_points = Column(Float, nullable=True)
 
     status = Column(String(20), nullable=False, default="running")
     error_text = Column(Text, nullable=True)
@@ -537,6 +558,11 @@ class FarmMonitoringSnapshot(Base):
     breaches_count = Column(Integer, nullable=False, default=0)
     warnings_count = Column(Integer, nullable=False, default=0)
     kpis_checked = Column(Integer, nullable=False, default=0)
+    total_data_quality_points = Column(Integer, nullable=False, default=0)
+    total_kpi_points = Column(Integer, nullable=False, default=0)
+    total_combined_points = Column(Integer, nullable=False, default=0)
+    max_points_possible = Column(Integer, nullable=False, default=0)
+    points_percent = Column(Float, nullable=False, default=0.0)
 
     raw_json = Column(Text, nullable=True)
     evaluated_at = Column(DateTime, nullable=False, default=_utcnow)
@@ -559,11 +585,27 @@ class FarmMonitoringKpiResult(Base):
     kpi_name = Column(String(120), nullable=False, index=True)
     kpi_label = Column(String(255), nullable=False)
     status = Column(String(20), nullable=False, index=True)
+    combined_status = Column(String(20), nullable=True, index=True)
+
+    data_quality_status = Column(String(20), nullable=True, index=True)
+    data_quality_message = Column(Text, nullable=True)
+    data_quality_points = Column(Integer, nullable=True)
+
+    kpi_status = Column(String(20), nullable=True, index=True)
+    kpi_message = Column(Text, nullable=True)
+    kpi_points = Column(Integer, nullable=True)
+
+    point_weight = Column(Integer, nullable=False, default=5)
+    combined_points = Column(Integer, nullable=True)
 
     threshold_text = Column(String(128), nullable=True)
     actual_text = Column(String(128), nullable=True)
     message = Column(Text, nullable=True)
     created_at = Column(DateTime, nullable=False, default=_utcnow)
+
+    # Resolution link — set when a resolution override is applied
+    is_resolved = Column(Boolean, nullable=False, default=False, index=True)
+    resolution_id = Column(Integer, nullable=True, index=True)
 
     def to_dict(self) -> dict:
         return {c.key: getattr(self, c.key) for c in self.__mapper__.columns}

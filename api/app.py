@@ -8,7 +8,7 @@ import csv
 import sys
 from io import StringIO
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from flask import Flask, jsonify, request, Response
 
@@ -20,6 +20,37 @@ if str(PROJECT_ROOT) not in sys.path:
 app = Flask(__name__)
 
 OUTPUTS = Path("outputs")
+
+ALLOWED_DEV_ORIGINS = {
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+}
+
+
+@app.after_request
+def add_default_headers(response: Response):
+    """Apply consistent security and CORS headers for browser AJAX clients."""
+    origin = request.headers.get("Origin")
+    if origin and origin in ALLOWED_DEV_ORIGINS:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+    else:
+        response.headers["Access-Control-Allow-Origin"] = "*"
+
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, user"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+
+@app.route("/api/<path:_path>", methods=["OPTIONS"])
+def api_options(_path: str):
+    """CORS preflight handler for API routes."""
+    return ("", 204)
 
 
 # ============================================================================
@@ -1015,13 +1046,16 @@ def export_report(report_type: str):
 from controllers.farm_monitoring_controller import (  # noqa: E402
     acknowledge_alert,
     create_issue_resolution,
+    get_farm_points_trend,
     get_farm_timeline,
     get_latest_farm_snapshot,
     get_live_overview,
+    get_run_snapshots,
     list_issue_resolutions,
     list_kpi_catalog,
     list_profiles,
     list_alerts,
+    list_runs,
     get_profile,
     run_live_monitoring,
     upsert_profile,
@@ -1029,7 +1063,108 @@ from controllers.farm_monitoring_controller import (  # noqa: E402
     delete_profile,
     evaluate_farm,
     evaluate_all,
+    resolve_kpi_result,
+    unresolve_kpi_result,
+    get_snapshot_resolutions,
 )
+
+
+@app.route("/api/farms/search", methods=["GET"])
+def farms_search():
+    """GET /api/farms/search?q=<term>&limit=15
+
+    Full-text AJAX search across farms.  Matches against:
+      - farm id (exact / prefix)
+      - name (LIKE)
+      - holding_code (LIKE)
+      - local_id (LIKE)
+      - farm_owner_name (LIKE)
+      - farm_owner_phone_number (LIKE)
+
+    Returns up to `limit` results (max 50) with enough detail for an autocomplete dropdown.
+    """
+    from controllers.farm_monitoring_controller import _query as _mc_query  # noqa: PLC0415
+    q = str(request.args.get("q", "")).strip()
+    try:
+        limit = min(int(request.args.get("limit", 15)), 50)
+    except (TypeError, ValueError):
+        limit = 15
+
+    if not q:
+        return jsonify({"status": "ok", "data": [], "count": 0})
+
+    # Build reusable match patterns for relevance ranking.
+    id_clause = ""
+    params: dict = {
+        "pattern": f"%{q}%",
+        "prefix": f"{q}%",
+        "exact_text": q,
+        "limit": limit,
+    }
+    if q.isdigit():
+        id_clause = "OR f.id = :exact_id OR CAST(f.id AS CHAR) LIKE :prefix OR CAST(f.id AS CHAR) LIKE :pattern"
+        params["exact_id"] = int(q)
+
+    sql = f"""
+        SELECT
+            f.id,
+            f.name,
+            f.holding_code,
+            f.local_id,
+            f.farm_type,
+            f.village,
+            f.farm_owner_name,
+            f.farm_owner_phone_number,
+            CASE
+                WHEN COALESCE(f.animals_count, 0) > 0 THEN f.animals_count
+                ELSE COALESCE(f.cattle_count, 0)
+                    + COALESCE(f.sheep_count, 0)
+                    + COALESCE(f.goats_count, 0)
+                    + COALESCE(f.pigs_count, 0)
+            END AS animals_count,
+            f.cattle_count,
+            f.sheep_count,
+            f.goats_count,
+            f.pigs_count,
+            d.name AS district_name,
+            sc.name AS sub_county_name
+        FROM farms f
+        LEFT JOIN districts d ON d.id = f.district_id
+        LEFT JOIN sub_counties sc ON sc.id = f.sub_county_id
+        WHERE (
+            f.name LIKE :pattern
+            OR f.holding_code LIKE :pattern
+            OR f.local_id LIKE :pattern
+            OR f.farm_owner_name LIKE :pattern
+            OR f.farm_owner_phone_number LIKE :pattern
+            {id_clause}
+        )
+        ORDER BY
+            CASE
+                WHEN CAST(f.id AS CHAR) = :exact_text THEN 0
+                WHEN CAST(f.id AS CHAR) LIKE :prefix THEN 1
+                WHEN f.holding_code = :exact_text THEN 2
+                WHEN f.name LIKE :prefix THEN 3
+                WHEN f.farm_owner_name LIKE :prefix THEN 4
+                WHEN f.farm_owner_phone_number LIKE :prefix THEN 5
+                WHEN f.holding_code LIKE :prefix THEN 6
+                WHEN f.local_id LIKE :prefix THEN 7
+                WHEN f.name LIKE :pattern THEN 8
+                WHEN f.farm_owner_name LIKE :pattern THEN 9
+                WHEN f.farm_owner_phone_number LIKE :pattern THEN 10
+                WHEN f.holding_code LIKE :pattern THEN 11
+                WHEN f.local_id LIKE :pattern THEN 12
+                ELSE 99
+            END,
+            f.name ASC
+        LIMIT :limit
+    """
+    try:
+        df = _mc_query(sql, params)
+        records = df.where(df.notna(), other=None).to_dict(orient="records")
+        return jsonify({"status": "ok", "data": records, "count": len(records)})
+    except Exception as exc:
+        return _error(str(exc), 500)
 
 
 @app.route("/api/monitoring/farms", methods=["GET"])
@@ -1126,13 +1261,85 @@ def monitoring_live_run():
         return _error("'farm_ids' must be an array of IDs or comma-separated string.", 400)
     run_mode = body.get("run_mode", "manual")
     trigger_source = body.get("trigger_source", "api")
+    existing_snapshot_behavior = str(body.get("existing_snapshot_behavior", "skip")).strip().lower()
+    if existing_snapshot_behavior not in {"skip", "update"}:
+        return _error("'existing_snapshot_behavior' must be either 'skip' or 'update'.", 400)
+    force_override_reset = bool(body.get("force_override_reset", False))
+
+    start_date_raw = body.get("start_date")
+    end_date_raw = body.get("end_date")
+
+    def _parse_iso_day(value, field_name):
+        if value in (None, ""):
+            return None
+        try:
+            return date.fromisoformat(str(value))
+        except Exception:
+            raise ValueError(f"Invalid '{field_name}'. Expected YYYY-MM-DD.")
 
     try:
-        payload = run_live_monitoring(
-            farm_ids=farm_ids,
-            run_mode=run_mode,
-            trigger_source=trigger_source,
-        )
+        start_day = _parse_iso_day(start_date_raw, "start_date")
+        end_day = _parse_iso_day(end_date_raw, "end_date")
+    except ValueError as exc:
+        return _error(str(exc), 400)
+
+    if start_day and not end_day:
+        end_day = start_day
+    if end_day and not start_day:
+        start_day = end_day
+
+    if start_day and end_day and end_day < start_day:
+        return _error("'end_date' cannot be earlier than 'start_date'.", 400)
+
+    run_days: list[date] = []
+    if start_day and end_day:
+        current = start_day
+        while current <= end_day:
+            run_days.append(current)
+            current = current + timedelta(days=1)
+        if len(run_days) > 366:
+            return _error("Date range is too large. Maximum supported span is 366 days.", 400)
+    else:
+        run_days.append(datetime.utcnow().date())
+
+    try:
+        run_payloads = []
+        for run_day in run_days:
+            payload = run_live_monitoring(
+                farm_ids=farm_ids,
+                run_mode=run_mode,
+                trigger_source=trigger_source,
+                snapshot_date=run_day,
+                existing_snapshot_behavior=existing_snapshot_behavior,
+                force_override_reset=force_override_reset,
+            )
+            # Ignore no-op days where nothing was created/updated (skip-existing behavior).
+            if payload.get("run") is not None:
+                run_payloads.append(payload)
+
+        if len(run_payloads) == 0:
+            payload = {
+                "range": {
+                    "start_date": run_days[0].isoformat(),
+                    "end_date": run_days[-1].isoformat(),
+                    "total_days": len(run_days),
+                    "existing_snapshot_behavior": existing_snapshot_behavior,
+                },
+                "runs": [],
+                "message": "No new snapshots were persisted for the selected range.",
+            }
+        elif len(run_payloads) == 1:
+            payload = run_payloads[0]
+        else:
+            payload = {
+                "range": {
+                    "start_date": run_days[0].isoformat(),
+                    "end_date": run_days[-1].isoformat(),
+                    "total_days": len(run_days),
+                    "existing_snapshot_behavior": existing_snapshot_behavior,
+                },
+                "runs": run_payloads,
+            }
         return jsonify({"status": "ok", "data": payload}), 201
     except Exception as exc:
         return _error(str(exc), 500)
@@ -1250,11 +1457,118 @@ def monitoring_create_resolution():
         return _error(str(exc), 500)
 
 
+@app.route("/api/monitoring/resolutions/<int:resolution_id>", methods=["DELETE"])
+def monitoring_delete_resolution(resolution_id: int):
+    """DELETE /api/monitoring/resolutions/<id> — remove a resolution (unresolve)."""
+    try:
+        result = unresolve_kpi_result(resolution_id)
+        return jsonify({"status": "ok", "data": result})
+    except ValueError as exc:
+        return _error(str(exc), 404)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/snapshots/<int:snapshot_id>/resolutions", methods=["GET"])
+def monitoring_snapshot_resolutions(snapshot_id: int):
+    """GET /api/monitoring/snapshots/<snapshot_id>/resolutions — list overrides for a snapshot."""
+    try:
+        rows = get_snapshot_resolutions(snapshot_id)
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/snapshots/<int:snapshot_id>/kpis/<kpi_name>/resolve", methods=["POST"])
+def monitoring_resolve_kpi(snapshot_id: int, kpi_name: str):
+    """POST /api/monitoring/snapshots/<snap_id>/kpis/<kpi_name>/resolve
+
+    Mark a KPI result as resolved with optional score override.
+
+    Body:
+      resolution_note (str, required)
+      override_dq_points (int|null)
+      override_kpi_points (int|null)
+      override_dq_status ('pass'|'warning'|'breach'|null)
+      override_kpi_status ('pass'|'warning'|'breach'|null)
+      next_tracking_start_at (ISO datetime|null)
+      resolved_by (int|null)
+    """
+    body = request.get_json(force=True, silent=True)
+    if not body:
+        return _error("Request body must be JSON.", 400)
+    try:
+        result = resolve_kpi_result(snapshot_id, kpi_name, body)
+        return jsonify({"status": "ok", "data": result}), 201
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/farms/<int:farm_id>/trend", methods=["GET"])
+def monitoring_farm_trend(farm_id: int):
+    """GET /api/monitoring/farms/<farm_id>/trend — time-series points trend for a farm."""
+    try:
+        limit = int(request.args.get("limit", 60))
+    except (TypeError, ValueError):
+        return _error("Invalid 'limit' value. Must be an integer.", 400)
+    try:
+        rows = get_farm_points_trend(farm_id=farm_id, limit=limit)
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/snapshots/runs", methods=["GET"])
+def monitoring_snapshots_list_runs():
+    """GET /api/monitoring/snapshots/runs?limit=50 — list all monitoring runs, newest first."""
+    try:
+        limit = int(request.args.get("limit", 50))
+    except (TypeError, ValueError):
+        return _error("Invalid 'limit' value. Must be an integer.", 400)
+    try:
+        rows = list_runs(limit=limit)
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/snapshots/runs/<int:run_id>", methods=["GET"])
+def monitoring_snapshots_run_detail(run_id: int):
+    """GET /api/monitoring/snapshots/runs/<run_id> — all farm snapshots for a specific run."""
+    try:
+        payload = get_run_snapshots(run_id)
+        if payload is None:
+            return _error(f"Monitoring run not found: id={run_id}", 404)
+        return jsonify({"status": "ok", "data": payload})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
 # ============================================================================
 # Entrypoint
 # ============================================================================
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
+    debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
     print(f"Starting Analytics API on http://localhost:{port}")
-    app.run(debug=True, host="0.0.0.0", port=port)
+    app.run(
+        debug=debug_mode,
+        use_reloader=debug_mode,
+        host="0.0.0.0",
+        port=port,
+    )
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5001))
+    debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
+    print(f"Starting Analytics API on http://localhost:{port}")
+    app.run(
+        debug=debug_mode,
+        use_reloader=debug_mode,
+        host="0.0.0.0",
+        port=port,
+    )

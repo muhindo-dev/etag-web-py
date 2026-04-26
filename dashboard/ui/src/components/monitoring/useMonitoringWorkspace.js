@@ -5,6 +5,7 @@ export const DEFAULT_FORM = {
   farm_id: '',
   is_active: true,
   notes: '',
+  tracking_start_date: new Date().toISOString().split('T')[0],
   kpi_settings: [],
 };
 
@@ -14,13 +15,45 @@ export const DEFAULT_RESOLUTION_FORM = {
   next_tracking_start_at: '',
 };
 
+function normalizeDateInputValue(value, fallback = '') {
+  if (!value) return fallback;
+  const text = String(value).trim();
+  if (!text) return fallback;
+
+  // ISO timestamps: "2026-04-24T00:00:00" or "2026-04-24 00:00:00"
+  if (text.length >= 10 && text[4] === '-') {
+    // Fast path: already YYYY-MM-DD (with optional time suffix)
+    const day = text.slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
+  }
+
+  // Fallback: parse any format JavaScript's Date understands
+  // (handles RFC-2822 "Fri, 24 Apr 2026 00:00:00 GMT" etc.)
+  const d = new Date(text);
+  if (!Number.isNaN(d.getTime())) {
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  return fallback;
+}
+
 export function normalizeKpiRow(row) {
+  const rawPointWeight = row?.point_weight ?? row?.default_point_weight ?? 5;
+  const pointWeight = Math.min(10, Math.max(1, Number(rawPointWeight) || 5));
   return {
     ...row,
+    // Catalog uses code/group/label; DB rows use kpi_code/kpi_group/kpi_label — normalise both.
+    kpi_code: row?.kpi_code || row?.code || '',
+    kpi_group: row?.kpi_group || row?.group || '',
+    kpi_label: row?.kpi_label || row?.label || '',
     is_enabled: Boolean(row?.is_enabled),
     period_days: row?.period_days ?? '',
     minimum_count: row?.minimum_count ?? '',
     is_good: row?.is_good || 'Neutral',
+    point_weight: pointWeight,
     notes: row?.notes || '',
     event_types_csv: row?.event_types_csv || '',
     extraction_rule: row?.extraction_rule || '',
@@ -35,6 +68,7 @@ export function buildDefaultKpis(catalogRows) {
     minimum_count: row.default_minimum_count,
     event_types_csv: (row.event_types || []).join(', '),
     is_good: row.default_is_good,
+    point_weight: row.default_point_weight ?? 5,
   }));
 }
 
@@ -43,6 +77,7 @@ export function toPayload(form) {
     farm_id: form.farm_id === '' ? null : Number(form.farm_id),
     is_active: Boolean(form.is_active),
     notes: form.notes || '',
+    tracking_start_date: normalizeDateInputValue(form.tracking_start_date) || null,
     kpi_settings: (form.kpi_settings || []).map((row) => ({
       ...row,
       farm_id: form.farm_id === '' ? null : Number(form.farm_id),
@@ -50,11 +85,12 @@ export function toPayload(form) {
       period_days: row.period_days === '' || row.period_days === null ? null : Number(row.period_days),
       minimum_count: row.minimum_count === '' || row.minimum_count === null ? null : Number(row.minimum_count),
       is_good: row.is_good || 'Neutral',
+      point_weight: Math.min(10, Math.max(1, Number(row.point_weight) || 5)),
     })),
   };
 }
 
-export function useMonitoringWorkspace() {
+export function useMonitoringWorkspace({ initialFarmId = null } = {}) {
   const [catalog, setCatalog] = useState([]);
   const [form, setForm] = useState(DEFAULT_FORM);
   const [profiles, setProfiles] = useState([]);
@@ -119,16 +155,42 @@ export function useMonitoringWorkspace() {
       setCatalog(catalogRows);
       setProfiles(profilesRes?.data?.data || []);
       setResolutions(resolutionsRes?.data?.data || []);
-      setForm((prev) => ({
-        ...prev,
-        kpi_settings: buildDefaultKpis(catalogRows),
-      }));
+
+      if (initialFarmId) {
+        // Load specific farm profile for the form page
+        try {
+          const profileRes = await monitoringAPI.getProfile(initialFarmId);
+          const profile = profileRes?.data?.data;
+          if (profile) {
+            setSelectedFarmId(String(initialFarmId));
+            setForm({
+              farm_id: profile.farm_id ?? '',
+              is_active: Boolean(profile.is_active),
+              notes: profile.notes || '',
+              tracking_start_date: normalizeDateInputValue(
+                profile.tracking_start_date,
+                new Date().toISOString().split('T')[0],
+              ),
+              kpi_settings: (profile.kpi_settings || []).map(normalizeKpiRow),
+            });
+          } else {
+            setForm((prev) => ({ ...prev, kpi_settings: buildDefaultKpis(catalogRows) }));
+          }
+        } catch {
+          setForm((prev) => ({ ...prev, kpi_settings: buildDefaultKpis(catalogRows) }));
+        }
+      } else {
+        setForm((prev) => ({
+          ...prev,
+          kpi_settings: buildDefaultKpis(catalogRows),
+        }));
+      }
     } catch (err) {
       setError(err?.response?.data?.error || err.message || 'Failed to load monitoring workspace.');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [initialFarmId]);
 
   useEffect(() => {
     bootstrap();
@@ -173,18 +235,21 @@ export function useMonitoringWorkspace() {
       setSaving(true);
       const payload = toPayload(form);
       await monitoringAPI.upsertProfile(payload);
-      flashSuccess(`Monitoring KPI settings saved for farm ${payload.farm_id}.`);
-      await fetchProfiles();
-      await fetchResolutions(payload.farm_id);
+      // Critical save succeeded — run secondary refreshes but don't fail the save if they error.
+      try { await fetchProfiles(); } catch (_) { /* non-critical */ }
+      try { await fetchResolutions(payload.farm_id); } catch (_) { /* non-critical */ }
       setSelectedFarmId(String(payload.farm_id));
-      return true;
+      flashSuccess(`Monitoring KPI settings saved for farm ${payload.farm_id}.`);
+      return payload.farm_id;  // return the farm_id so callers can navigate to the right place
     } catch (err) {
-      flashError(err?.response?.data?.error || err.message || 'Failed to save monitoring profile.');
+      const msg = err?.response?.data?.error || err.message || 'Failed to save monitoring profile.';
+      setError(msg); // persistent error — user must dismiss it
+      clearTimeout(errorTimer.current);
       return false;
     } finally {
       setSaving(false);
     }
-  }, [fetchProfiles, fetchResolutions, flashError, flashSuccess, form]);
+  }, [fetchProfiles, fetchResolutions, flashSuccess, form]);
 
   const onPickProfile = useCallback(async (farmId) => {
     try {
@@ -198,6 +263,10 @@ export function useMonitoringWorkspace() {
         farm_id: profile.farm_id ?? '',
         is_active: Boolean(profile.is_active),
         notes: profile.notes || '',
+        tracking_start_date: normalizeDateInputValue(
+          profile.tracking_start_date,
+          new Date().toISOString().split('T')[0],
+        ),
         kpi_settings: (profile.kpi_settings || []).map(normalizeKpiRow),
       });
       setResolutionForm((prev) => ({ ...prev, kpi_code: '' }));
@@ -276,6 +345,7 @@ export function useMonitoringWorkspace() {
 
   return {
     catalog,
+    clearError: () => setError(''),
     enabledCount,
     error,
     fetchProfiles,

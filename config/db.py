@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+from functools import lru_cache
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
@@ -29,6 +30,7 @@ def _build_connect_args(use_fallback: bool = False) -> dict:
     return {}
 
 
+@lru_cache(maxsize=1)
 def create_db_engine() -> Engine:
     settings = get_settings()
     engine_errors: list[str] = []
@@ -39,6 +41,9 @@ def create_db_engine() -> Engine:
                 _build_url(use_fallback=use_fallback),
                 pool_pre_ping=settings.db_pool_pre_ping,
                 pool_recycle=settings.db_pool_recycle,
+                pool_size=10,
+                max_overflow=20,
+                pool_timeout=30,
                 connect_args=_build_connect_args(use_fallback=use_fallback),
             )
             with engine.connect() as connection:
@@ -51,6 +56,7 @@ def create_db_engine() -> Engine:
     raise RuntimeError(f"Unable to connect to database using socket or TCP fallback: {joined}")
 
 
+@lru_cache(maxsize=1)
 def get_session_factory() -> sessionmaker:
     engine = create_db_engine()
     return sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
@@ -62,5 +68,8 @@ def get_session() -> Session:
     session = session_factory()
     try:
         yield session
+    except Exception:
+        session.rollback()
+        raise
     finally:
         session.close()

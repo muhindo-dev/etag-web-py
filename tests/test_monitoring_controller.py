@@ -148,10 +148,19 @@ class MonitoringControllerUnitTests(unittest.TestCase):
                 "minimum_count": 2,
                 "is_good": "No",
                 "is_enabled": True,
+                "point_weight": 8,
             },
             actual=1,
         )
-        self.assertEqual(max_polarity.status, "pass")
+        self.assertEqual(max_polarity.kpi_status, "breach")
+        self.assertEqual(max_polarity.data_quality_status, "breach")
+        self.assertEqual(max_polarity.status, "breach")
+        self.assertEqual(max_polarity.combined_status, "breach")
+        self.assertEqual(max_polarity.point_weight, 8)
+        self.assertEqual(max_polarity.data_quality_points, -8)
+        self.assertEqual(max_polarity.kpi_points, -8)
+        self.assertEqual(max_polarity.combined_points, -8)
+        self.assertIn("exceeds maximum threshold", max_polarity.kpi_message)
 
         neutral = controller._evaluate_kpi_setting(
             {
@@ -164,8 +173,13 @@ class MonitoringControllerUnitTests(unittest.TestCase):
             },
             actual=1,
         )
-        self.assertEqual(neutral.status, "pass")
-        self.assertIn("Tracked for observation only", neutral.message)
+        self.assertEqual(neutral.kpi_status, "breach")
+        self.assertEqual(neutral.data_quality_status, "breach")
+        self.assertEqual(neutral.status, "breach")
+        self.assertEqual(neutral.data_quality_points, -5)
+        self.assertEqual(neutral.kpi_points, 0)
+        self.assertEqual(neutral.combined_points, -5)
+        self.assertIn("Combined result is breach", neutral.message)
 
     def test_resolution_suppression_returns_only_future_resolution(self) -> None:
         session = self._build_in_memory_session()
@@ -249,17 +263,22 @@ class ExpandedKpiCatalogTests(unittest.TestCase):
 
     def setUp(self) -> None:
         self.now_utc = datetime(2026, 4, 25, 12, 0, tzinfo=timezone.utc)
-        # 3 active animals, 1 inactive; animals 1 and 2 have e_id/v_id, animal 3 has none
+        # 3 active animals, 1 inactive; animals 2 and 3 are untagged.
+        # Animal 2 is marked as purchased within the period.
         self.animals_df = pd.DataFrame(
             [
                 {"id": 1, "status": "active", "e_id": "E001", "v_id": "V001",
-                 "created_at": pd.Timestamp("2026-04-20 08:00:00")},
+                 "created_at": pd.Timestamp("2026-04-20 08:00:00"),
+                 "was_purchases": "No", "purchase_date": None},
                 {"id": 2, "status": "active", "e_id": None, "v_id": None,
-                 "created_at": pd.Timestamp("2026-04-10 08:00:00")},
+                 "created_at": pd.Timestamp("2026-04-10 08:00:00"),
+                 "was_purchases": "Yes", "purchase_date": pd.Timestamp("2026-04-10 08:00:00")},
                 {"id": 3, "status": "active", "e_id": None, "v_id": None,
-                 "created_at": pd.Timestamp("2026-04-01 08:00:00")},
+                 "created_at": pd.Timestamp("2026-04-01 08:00:00"),
+                 "was_purchases": "No", "purchase_date": None},
                 {"id": 4, "status": "inactive", "e_id": None, "v_id": None,
-                 "created_at": pd.Timestamp("2026-03-01 08:00:00")},
+                 "created_at": pd.Timestamp("2026-03-01 08:00:00"),
+                 "was_purchases": "No", "purchase_date": None},
             ]
         )
         # Events in the last 30 days only (animal 4 never appears)
@@ -308,7 +327,7 @@ class ExpandedKpiCatalogTests(unittest.TestCase):
 
     def test_drying_off_events_counted(self) -> None:
         result = self._compute("track_drying_off_events", event_types="Drying off, Dry off")
-        self.assertEqual(result, 1)
+        self.assertEqual(result, 0)
 
     # ---- Financial ----
 
@@ -367,6 +386,15 @@ class ExpandedKpiCatalogTests(unittest.TestCase):
     def test_catalog_total_count_is_twenty(self) -> None:
         from controllers.farm_monitoring_kpis import get_kpi_catalog
         self.assertEqual(len(get_kpi_catalog()), 20)
+
+    def test_catalog_exposes_point_weight_defaults(self) -> None:
+        from controllers.farm_monitoring_kpis import get_kpi_catalog
+
+        catalog = get_kpi_catalog()
+        for item in catalog:
+            self.assertIn("default_point_weight", item)
+            self.assertGreaterEqual(int(item["default_point_weight"]), 1)
+            self.assertLessEqual(int(item["default_point_weight"]), 10)
 
 
 if __name__ == "__main__":
