@@ -1,0 +1,8 @@
+artifact_location: file:///Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/model/experiments/mlruns/466117337567975499
+creation_time: 1777725099970
+experiment_id: '466117337567975499'
+last_update_time: 1777725099970
+lifecycle_stage: active
+name: animal_face_recognition
+trace_location: null
+workspace: default

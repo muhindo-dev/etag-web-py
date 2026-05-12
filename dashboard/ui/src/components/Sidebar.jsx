@@ -8,6 +8,9 @@ import {
   FiActivity,
   FiClipboard,
   FiCamera,
+  FiCpu,
+  FiUserPlus,
+  FiClock,
   FiX,
   FiChevronDown,
 } from 'react-icons/fi';
@@ -22,6 +25,12 @@ const NAV_SECTIONS = [
       { to: '/monitoring/snapshots', icon: FiCamera, label: 'Snapshot History' },
       { to: '/monitoring/resolutions', icon: FiClipboard, label: 'Monitoring Resolutions' },
       { to: '/monitoring/live', icon: FiActivity, label: 'Live Monitoring' },
+      { to: '/animal-face/training/select', icon: FiCpu, label: 'Training Animal Editor' },
+      { to: '/animal-face/training/media', icon: FiCamera, label: 'Training Image Controls' },
+      { to: '/animal-face/identify', icon: FiCamera, label: 'Animal Face Detect & Feedback' },
+      { to: '/animal-face/enroll', icon: FiUserPlus, label: 'Enroll Animal' },
+      { to: '/animal-face/predictions', icon: FiClock, label: 'Prediction History' },
+      { to: '/animal-face/model', icon: FiList, label: 'Animal Face Model Status' },
     ],
   },
   {

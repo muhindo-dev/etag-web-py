@@ -1,0 +1,23 @@
+{
+  "run_id": "fc9bea3e",
+  "name": "full_training",
+  "started_at": "2026-05-03T16:08:56.135798",
+  "ended_at": "2026-05-03T16:08:59.888846",
+  "status": "FINISHED",
+  "params": {
+    "n_animals": 1,
+    "n_images_before_gate": 4,
+    "n_augments": 8,
+    "backend": "numpy-hog+hsv+spatial",
+    "version": "1f1b2610"
+  },
+  "metrics": {
+    "top1_accuracy": 1.0,
+    "top5_accuracy": 1.0,
+    "mrr": 1.0,
+    "auroc": 0.5,
+    "unknown_threshold": 0.3,
+    "n_images_passed": 3.0
+  },
+  "artefact_dir": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/model/1f1b2610"
+}

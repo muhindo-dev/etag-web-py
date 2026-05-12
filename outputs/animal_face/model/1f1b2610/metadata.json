@@ -1,0 +1,25 @@
+{
+  "version": "1f1b2610",
+  "trained_at": "2026-05-03T16:08:59.882945",
+  "n_animals": 1,
+  "n_images": 3,
+  "animal_ids": [
+    11755
+  ],
+  "top1_accuracy": 1.0,
+  "top5_accuracy": 1.0,
+  "mrr": 1.0,
+  "auroc": 0.5,
+  "unknown_threshold": 0.3,
+  "extractor_backend": "torch+timm-resnet50",
+  "extractor_n_components": 26,
+  "quality_report_summary": {
+    "total": 4,
+    "passed": 3,
+    "failed": 1,
+    "fallback_images_used": 0
+  },
+  "per_animal_top1": {
+    "11755": 1.0
+  }
+}

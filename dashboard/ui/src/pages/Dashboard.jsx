@@ -16,6 +16,11 @@ const TITLES = {
   '/monitoring/setup': 'New KPI Profile',
   '/monitoring/resolutions': 'Monitoring Issue Resolutions',
   '/monitoring/live': 'Live Monitoring',
+  '/animal-face/training': 'Animal Face Training',
+  '/animal-face/training/select': 'Training Animal Editor',
+  '/animal-face/training/media': 'Training Image Controls',
+  '/animal-face/identify': 'Animal Face Detect & Feedback',
+  '/animal-face/model': 'Animal Face Model Status',
 };
 
 export default function Dashboard() {

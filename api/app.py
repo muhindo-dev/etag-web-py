@@ -10,7 +10,10 @@ from io import StringIO
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 
-from flask import Flask, jsonify, request, Response
+# Fix OpenMP duplicate-library crash on macOS (faiss-cpu + torch both use libomp)
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
+from flask import Flask, jsonify, request, Response, send_file
 
 # Allow running as `python api/app.py` by adding project root to import path.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +93,22 @@ def _csv_response(filename: str, headers: list[str], rows: list[list]):
         mimetype="text/csv",
         headers={"Content-Disposition": f"attachment; filename={filename}"},
     )
+
+
+def _parse_bool_value(value, field_name: str):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        if value in (0, 1):
+            return bool(value)
+        raise ValueError(f"Invalid '{field_name}' value. Must be a boolean.")
+    if isinstance(value, str):
+        lowered = value.strip().lower()
+        if lowered in {"1", "true", "t", "yes", "y", "on"}:
+            return True
+        if lowered in {"0", "false", "f", "no", "n", "off"}:
+            return False
+    raise ValueError(f"Invalid '{field_name}' value. Must be a boolean.")
 
 
 # ============================================================================
@@ -1046,6 +1065,7 @@ def export_report(report_type: str):
 from controllers.farm_monitoring_controller import (  # noqa: E402
     acknowledge_alert,
     create_issue_resolution,
+    delete_snapshot,
     get_farm_points_trend,
     get_farm_timeline,
     get_latest_farm_snapshot,
@@ -1066,6 +1086,39 @@ from controllers.farm_monitoring_controller import (  # noqa: E402
     resolve_kpi_result,
     unresolve_kpi_result,
     get_snapshot_resolutions,
+)
+from controllers.animal_face_controller import (  # noqa: E402
+    complete_training_session,
+    create_training_session,
+    delete_training_image,
+    detect_animal_face,
+    detect_animal_face_from_upload,
+    enroll_animal,
+    enroll_animal_from_upload,
+    get_model_status,
+    import_training_images_from_laravel,
+    list_experiment_runs,
+    list_predictions,
+    list_selected_training_animals,
+    list_training_candidates,
+    list_training_sessions,
+    lookup_animals_by_ids,
+    get_animal_editor_payload,
+    get_animal_form_options,
+    update_animal_basic_info,
+    remote_gallery_list,
+    remote_gallery_upload,
+    remote_gallery_set_main,
+    remote_gallery_delete,
+    replace_training_image_with_crop,
+    start_retrain_job,
+    start_retrain_from_feedback_job,
+    get_retrain_job_status,
+    save_selected_training_animals,
+    submit_feedback,
+    attach_training_images,
+    training_image_absolute_path,
+    update_training_image_flags,
 )
 
 
@@ -1542,6 +1595,516 @@ def monitoring_snapshots_run_detail(run_id: int):
         if payload is None:
             return _error(f"Monitoring run not found: id={run_id}", 404)
         return jsonify({"status": "ok", "data": payload})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/monitoring/snapshots/<int:snapshot_id>", methods=["DELETE"])
+def monitoring_snapshots_delete(snapshot_id: int):
+    """DELETE /api/monitoring/snapshots/<snapshot_id> — remove one farm snapshot."""
+    try:
+        result = delete_snapshot(snapshot_id)
+        return jsonify({"status": "ok", "data": result})
+    except ValueError as exc:
+        return _error(str(exc), 404)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+# ============================================================================
+# Animal Face Portal (template-first integration)
+# ============================================================================
+
+@app.route("/api/animal-face/training/candidates", methods=["GET"])
+def animal_face_training_candidates():
+    """List selectable animals for training enrollment in the web portal."""
+    search = request.args.get("search", "")
+    farm_id_param = request.args.get("farm_id")
+    min_events_param = request.args.get("min_events", "0")
+    limit_param = request.args.get("limit", "100")
+
+    try:
+        farm_id = int(farm_id_param) if farm_id_param not in (None, "") else None
+        min_events = max(0, int(min_events_param))
+        limit = int(limit_param)
+    except (TypeError, ValueError):
+        return _error("Invalid numeric query parameter (farm_id, min_events, or limit).", 400)
+
+    try:
+        rows = list_training_candidates(
+            search=search,
+            farm_id=farm_id,
+            min_events=min_events,
+            limit=limit,
+        )
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/sessions", methods=["GET"])
+def animal_face_training_sessions_list():
+    """List training sessions created from the web interface."""
+    try:
+        limit = int(request.args.get("limit", 50))
+    except (TypeError, ValueError):
+        return _error("Invalid 'limit' value. Must be an integer.", 400)
+
+    try:
+        rows = list_training_sessions(limit=limit)
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/sessions", methods=["POST"])
+def animal_face_training_session_create():
+    """Create a new training session from selected existing animals."""
+    body = request.get_json(force=True, silent=True) or {}
+    try:
+        row = create_training_session(body)
+        return jsonify({"status": "ok", "data": row}), 201
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/selected-animals", methods=["GET"])
+def animal_face_selected_animals_list():
+    """Return animals currently selected in training sidebar."""
+    try:
+        rows = list_selected_training_animals()
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/selected-animals", methods=["POST"])
+def animal_face_selected_animals_save():
+    """Save selected training animals from click-to-select table interactions."""
+    body = request.get_json(force=True, silent=True) or {}
+    animal_ids = body.get("animal_ids") or []
+    if not isinstance(animal_ids, list):
+        return _error("animal_ids must be an array", 400)
+    try:
+        rows = save_selected_training_animals(animal_ids)
+        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/images", methods=["POST"])
+def animal_face_attach_training_images(animal_id: int):
+    """Upload and attach training images (main + additional) for a selected animal."""
+    main_image = request.files.get("main_image")
+    extra_images = request.files.getlist("images")
+    if (main_image is None or not main_image.filename) and len(extra_images) == 0:
+        return _error("At least one file is required: main_image or images[]", 400)
+    try:
+        row = attach_training_images(animal_id=animal_id, main_image=main_image, extra_images=extra_images)
+        return jsonify({"status": "ok", "data": row})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/images", methods=["DELETE"])
+def animal_face_delete_training_image(animal_id: int):
+    """Delete one training image for a selected animal."""
+    body = request.get_json(force=True, silent=True) or {}
+    image_path = str(body.get("image_path") or body.get("imagePath") or "").strip()
+    if not image_path:
+        return _error("image_path is required", 400)
+    try:
+        row = delete_training_image(animal_id=animal_id, image_path=image_path)
+        return jsonify({"status": "ok", "data": row})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/images/flags", methods=["POST", "PATCH"])
+def animal_face_training_image_flags(animal_id: int):
+    """Update clean/ready flags for one training image."""
+    body = request.get_json(force=True, silent=True) or {}
+    image_path = str(body.get("image_path") or body.get("imagePath") or "").strip()
+    if not image_path:
+        return _error("image_path is required", 400)
+    is_clean = body.get("is_clean") if "is_clean" in body else body.get("isClean")
+    ready_for_training = (
+        body.get("ready_for_training")
+        if "ready_for_training" in body
+        else body.get("readyForTraining")
+    )
+    try:
+        row = update_training_image_flags(
+            animal_id=animal_id,
+            image_path=image_path,
+            is_clean=is_clean,
+            ready_for_training=ready_for_training,
+        )
+        return jsonify({"status": "ok", "data": row})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/images/crop", methods=["POST"])
+def animal_face_training_image_crop(animal_id: int):
+    """Replace one training image with a cropped version."""
+    image_path = str(request.form.get("image_path") or "").strip()
+    cropped = request.files.get("cropped_image")
+    if not image_path:
+        return _error("image_path is required", 400)
+    if cropped is None or not cropped.filename:
+        return _error("cropped_image file is required", 400)
+    try:
+        row = replace_training_image_with_crop(
+            animal_id=animal_id,
+            image_path=image_path,
+            cropped_image=cropped,
+        )
+        return jsonify({"status": "ok", "data": row})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/import-laravel-gallery", methods=["POST"])
+def animal_face_import_laravel_gallery(animal_id: int):
+    """Fetch remote gallery URLs from Laravel and attach downloaded images to training media."""
+    body = request.get_json(force=True, silent=True) or {}
+    try:
+        limit = int(body.get("limit", 12))
+    except (TypeError, ValueError):
+        return _error("Invalid 'limit' value. Must be an integer.", 400)
+
+    set_main_if_missing = body.get("set_main_if_missing")
+    if set_main_if_missing is None:
+        set_main_if_missing = body.get("setMainIfMissing")
+    if set_main_if_missing is None:
+        set_main_if_missing = True
+    else:
+        try:
+            set_main_if_missing = _parse_bool_value(set_main_if_missing, "set_main_if_missing")
+        except ValueError as exc:
+            return _error(str(exc), 400)
+    try:
+        row = import_training_images_from_laravel(
+            animal_id=animal_id,
+            limit=limit,
+            set_main_if_missing=set_main_if_missing,
+        )
+        return jsonify({"status": "ok", "data": row})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/files/<path:relative_path>", methods=["GET"])
+def animal_face_training_file(relative_path: str):
+    """Serve uploaded training images for UI previews."""
+    try:
+        file_path = training_image_absolute_path(relative_path)
+        if not file_path.exists():
+            return _error("File not found", 404)
+        return send_file(file_path)
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/sessions/<session_id>/complete", methods=["POST"])
+def animal_face_training_session_complete(session_id: str):
+    """Mark a queued training session as completed (template integration hook)."""
+    try:
+        row = complete_training_session(session_id)
+        return jsonify({"status": "ok", "data": row})
+    except ValueError as exc:
+        return _error(str(exc), 404)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/detect", methods=["POST"])
+def animal_face_detect():
+    """Inference endpoint. Accepts multipart/form-data with 'image' file OR JSON with image_path."""
+    content_type = request.content_type or ""
+    try:
+        if "multipart/form-data" in content_type:
+            file = request.files.get("image")
+            if not file:
+                return _error("No 'image' file in multipart upload.", 400)
+            result = detect_animal_face_from_upload(file)
+        else:
+            body = request.get_json(force=True, silent=True) or {}
+            result = detect_animal_face(body)
+        return jsonify({"status": "ok", "data": result})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/feedback", methods=["POST"])
+def animal_face_feedback():
+    """Capture user feedback for prediction correctness."""
+    body = request.get_json(force=True, silent=True) or {}
+    try:
+        row = submit_feedback(body)
+        return jsonify({"status": "ok", "data": row}), 201
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/enroll", methods=["POST"])
+def animal_face_enroll():
+    """Enroll a new animal by adding its face images to the embedding store.
+
+    Accepts multipart/form-data (animal_id + image files) OR JSON { animal_id, images: [paths] }.
+    """
+    content_type = request.content_type or ""
+    try:
+        if "multipart/form-data" in content_type:
+            animal_id = request.form.get("animal_id")
+            if not animal_id:
+                return _error("animal_id is required in form data.", 400)
+            files = request.files.getlist("images")
+            if not files:
+                return _error("At least one 'images' file is required.", 400)
+            result = enroll_animal_from_upload(int(animal_id), files)
+        else:
+            body = request.get_json(force=True, silent=True) or {}
+            result = enroll_animal(body)
+        return jsonify({"status": "ok", "data": result}), 201
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/predictions", methods=["GET"])
+def animal_face_predictions():
+    """Return recent prediction events with full schema (top5, scores, feedback status)."""
+    try:
+        limit = max(1, min(200, int(request.args.get("limit", 50))))
+        return jsonify({"status": "ok", "data": list_predictions(limit)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/experiments", methods=["GET"])
+def animal_face_experiments():
+    """Return MLflow / JSONL experiment run history."""
+    try:
+        limit = max(1, min(100, int(request.args.get("limit", 20))))
+        return jsonify({"status": "ok", "data": list_experiment_runs(limit)})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/retrain", methods=["POST"])
+def animal_face_retrain():
+    """Start a full retrain job asynchronously."""
+    try:
+        result = start_retrain_job(source="manual")
+        status_code = 202 if result.get("started") else 200
+        return jsonify({"status": "ok", "data": result}), status_code
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/retrain/from-feedback", methods=["POST"])
+def animal_face_retrain_from_feedback():
+    """Start a retrain job seeded by user feedback corrections."""
+    try:
+        result = start_retrain_from_feedback_job()
+        status_code = 202 if result.get("started") else 409
+        http_status = "ok" if result.get("started") else "conflict"
+        return jsonify({"status": http_status, "data": result}), status_code
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/retrain/status", methods=["GET"])
+def animal_face_retrain_status():
+    """Get currently active/last retrain job status and progress."""
+    try:
+        return jsonify({"status": "ok", "data": get_retrain_job_status()})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/animals/lookup", methods=["GET"])
+def animal_face_animal_lookup():
+    """Look up animal names/photos from DB by IDs. Query: ?ids=1,2,3"""
+    ids_param = request.args.get("ids", "")
+    try:
+        ids = [int(x.strip()) for x in ids_param.split(",") if x.strip()]
+    except ValueError:
+        return _error("ids must be comma-separated integers.", 400)
+    if not ids:
+        return jsonify({"status": "ok", "data": {}})
+    try:
+        result = lookup_animals_by_ids(ids)
+        return jsonify({"status": "ok", "data": result})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/editor", methods=["GET"])
+def animal_face_training_animal_editor(animal_id: int):
+    """Return editor payload: basic animal fields + remote Laravel gallery."""
+    try:
+        limit = int(request.args.get("gallery_limit", 24))
+    except (TypeError, ValueError):
+        return _error("Invalid 'gallery_limit' value. Must be an integer.", 400)
+    try:
+        data = get_animal_editor_payload(animal_id=animal_id, gallery_limit=limit)
+        return jsonify({"status": "ok", "data": data})
+    except ValueError as exc:
+        return _error(str(exc), 404)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/form-options", methods=["GET"])
+def animal_face_training_form_options():
+    """Return selectable form options for animal editor controls."""
+    try:
+        data = get_animal_form_options()
+        return jsonify({"status": "ok", "data": data})
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/basic-info", methods=["POST", "PATCH"])
+def animal_face_training_update_basic_info(animal_id: int):
+    """Update editable animal fields used in training workflow."""
+    body = request.get_json(force=True, silent=True) or {}
+    try:
+        data = update_animal_basic_info(animal_id=animal_id, payload=body)
+        return jsonify({"status": "ok", "data": data})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/remote-gallery", methods=["GET"])
+def animal_face_training_remote_gallery_list(animal_id: int):
+    """Read remote Laravel gallery for one animal."""
+    try:
+        limit = int(request.args.get("limit", 24))
+    except (TypeError, ValueError):
+        return _error("Invalid 'limit' value. Must be an integer.", 400)
+    try:
+        data = remote_gallery_list(animal_id=animal_id, limit=limit)
+        return jsonify({"status": "ok", "data": data})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/remote-gallery/upload", methods=["POST"])
+def animal_face_training_remote_gallery_upload(animal_id: int):
+    """Upload one/many files into Laravel animal gallery (proxied through Flask)."""
+    upload_files = []
+    upload_files.extend(request.files.getlist("images"))
+    upload_files.extend(request.files.getlist("images[]"))
+    if len(upload_files) == 0:
+        single = request.files.get("image")
+        if single is not None:
+            upload_files.append(single)
+
+    if len(upload_files) == 0 and request.files:
+        # Accept uniquely named multipart file fields (e.g. image_0, image_1)
+        for key in request.files.keys():
+            upload_files.extend(request.files.getlist(key))
+
+    if len(upload_files) == 0:
+        return _error("At least one image file is required.", 400)
+
+    raw_set_main = request.form.get("set_main")
+    if raw_set_main is None:
+        raw_set_main = request.form.get("setMain")
+    if raw_set_main is None:
+        set_main = False
+    else:
+        try:
+            set_main = _parse_bool_value(raw_set_main, "set_main")
+        except ValueError as exc:
+            return _error(str(exc), 400)
+
+    note = request.form.get("note")
+    try:
+        data = remote_gallery_upload(
+            animal_id=animal_id,
+            uploads=upload_files,
+            set_main=set_main,
+            note=note,
+        )
+        return jsonify({"status": "ok", "data": data})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/remote-gallery/main", methods=["POST", "PATCH"])
+def animal_face_training_remote_gallery_set_main(animal_id: int):
+    """Set one remote gallery image as main animal photo."""
+    body = request.get_json(force=True, silent=True) or {}
+    image_id_raw = body.get("image_id") if "image_id" in body else body.get("imageId")
+    src = str(body.get("src") or "").strip() or None
+    image_id = None
+    if image_id_raw not in (None, ""):
+        try:
+            image_id = int(image_id_raw)
+        except (TypeError, ValueError):
+            return _error("image_id must be an integer", 400)
+    try:
+        data = remote_gallery_set_main(animal_id=animal_id, image_id=image_id, src=src)
+        return jsonify({"status": "ok", "data": data})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/training/animals/<int:animal_id>/remote-gallery/<int:image_id>", methods=["DELETE"])
+def animal_face_training_remote_gallery_delete(animal_id: int, image_id: int):
+    """Delete one image from remote Laravel gallery."""
+    try:
+        data = remote_gallery_delete(animal_id=animal_id, image_id=image_id)
+        return jsonify({"status": "ok", "data": data})
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/model/status", methods=["GET"])
+def animal_face_model_status():
+    """Return model readiness, training sessions, and training-data stats for dashboard UI."""
+    try:
+        return jsonify({"status": "ok", "data": get_model_status()})
     except Exception as exc:
         return _error(str(exc), 500)
 

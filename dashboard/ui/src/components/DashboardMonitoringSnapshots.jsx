@@ -8,6 +8,7 @@ import {
   FiPlay,
   FiRefreshCcw,
   FiShield,
+  FiTrash2,
   FiX,
 } from 'react-icons/fi';
 import { monitoringAPI } from '../services/api';
@@ -658,6 +659,51 @@ export default function DashboardMonitoringSnapshots() {
     }
   }
 
+  async function handleDeleteSnapshot(snapshot) {
+    if (!snapshot?.id) return;
+
+    const farmLabel = snapshot.farm_name || `Farm #${snapshot.farm_id}`;
+    const confirmed = window.confirm(
+      `Delete snapshot for ${farmLabel} on ${fmtDay(snapshot.evaluated_at || snapshot.snapshot_date)}? This will remove KPI rows and alerts for this snapshot.`,
+    );
+    if (!confirmed) return;
+
+    try {
+      setError('');
+      setSuccess('');
+      const response = await monitoringAPI.deleteSnapshot(snapshot.id);
+      const payload = response?.data?.data || {};
+
+      if (activeRunId) {
+        try {
+          const fresh = await monitoringAPI.getRunSnapshots(activeRunId);
+          const detail = fresh?.data?.data || null;
+          setRunDetail(detail);
+          if (detail?.snapshots?.length) {
+            setActiveSnapshotId(detail.snapshots[0].id);
+          } else {
+            setActiveSnapshotId(null);
+            setActiveRunId(null);
+          }
+        } catch {
+          setActiveSnapshotId(null);
+          setActiveRunId(null);
+          setRunDetail(null);
+        }
+      }
+
+      await loadRuns();
+
+      setSuccess(
+        payload.deleted_run
+          ? 'Snapshot deleted. Parent run had no remaining snapshots and was removed.'
+          : 'Snapshot deleted successfully.',
+      );
+    } catch (err) {
+      setError(err?.response?.data?.message || 'Failed to delete snapshot.');
+    }
+  }
+
   return (
     <div className="dashboard-monitoring dashboard-monitoring--list">
       {error && <div className="monitoring-alert monitoring-alert-error">{error}</div>}
@@ -1042,7 +1088,17 @@ export default function DashboardMonitoringSnapshots() {
                             </div>
                           )}
                         </div>
-                        {statusBadge(activeSnapshot.overall_status)}
+                        <div className="snap-detail-farm-actions">
+                          {statusBadge(activeSnapshot.overall_status)}
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-xs"
+                            onClick={() => handleDeleteSnapshot(activeSnapshot)}
+                            title="Delete this snapshot"
+                          >
+                            <FiTrash2 /> Delete Snapshot
+                          </button>
+                        </div>
                       </div>
                     );
                   })()}

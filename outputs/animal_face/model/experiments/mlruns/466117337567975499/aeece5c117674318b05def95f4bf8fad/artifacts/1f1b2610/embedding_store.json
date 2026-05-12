@@ -1,0 +1,17 @@
+[
+  {
+    "idx": 0,
+    "animal_id": 11755,
+    "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/remote_20260503160839020926_956000011636831-4.JPG"
+  },
+  {
+    "idx": 1,
+    "animal_id": 11755,
+    "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/remote_20260503160839023680_956000011636831-3.JPG"
+  },
+  {
+    "idx": 2,
+    "animal_id": 11755,
+    "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/remote_20260503160839025463_956000011636831-1.JPG"
+  }
+]

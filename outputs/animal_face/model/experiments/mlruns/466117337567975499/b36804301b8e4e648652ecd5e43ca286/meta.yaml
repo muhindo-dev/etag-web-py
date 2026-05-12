@@ -1,0 +1,14 @@
+artifact_uri: file:///Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/model/experiments/mlruns/466117337567975499/b36804301b8e4e648652ecd5e43ca286/artifacts
+end_time: 1777818781793
+entry_point_name: ''
+experiment_id: '466117337567975499'
+lifecycle_stage: active
+run_id: b36804301b8e4e648652ecd5e43ca286
+run_name: full_training
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1777818746015
+status: 3
+tags: []
+user_id: mac

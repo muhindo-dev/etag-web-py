@@ -1,0 +1,798 @@
+{
+  "max_per_animal": 25,
+  "buffer": {
+    "15783": [
+      {
+        "animal_id": 15783,
+        "image_path": "outputs/animal_face/uploads/15783/crop_20260502100518630416_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609218"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "outputs/animal_face/uploads/15783/crop_20260502100416450507_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609233"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "outputs/animal_face/uploads/15783/crop_20260502102801550452_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609238"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "outputs/animal_face/uploads/15783/crop_20260502095820567613_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105706"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "outputs/animal_face/uploads/15783/crop_20260502100051629472_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105726"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502095820567613_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528050"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502100518630416_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528068"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502100051629472_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528075"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502100416450507_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528080"
+      },
+      {
+        "animal_id": 15783,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502102801550452_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528084"
+      }
+    ],
+    "15793": [
+      {
+        "animal_id": 15793,
+        "image_path": "outputs/animal_face/uploads/15793/crop_20260502104534190437_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609242"
+      },
+      {
+        "animal_id": 15793,
+        "image_path": "outputs/animal_face/uploads/15793/crop_20260502104826524277_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609246"
+      },
+      {
+        "animal_id": 15793,
+        "image_path": "outputs/animal_face/uploads/15793/crop_20260502104953816046_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105737"
+      },
+      {
+        "animal_id": 15793,
+        "image_path": "outputs/animal_face/uploads/15793/crop_20260502105022413373_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105746"
+      },
+      {
+        "animal_id": 15793,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15793/crop_20260502104953816046_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528089"
+      },
+      {
+        "animal_id": 15793,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15793/crop_20260502104534190437_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528093"
+      },
+      {
+        "animal_id": 15793,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15793/crop_20260502104826524277_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528097"
+      },
+      {
+        "animal_id": 15793,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15793/crop_20260502105022413373_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528102"
+      }
+    ],
+    "15800": [
+      {
+        "animal_id": 15800,
+        "image_path": "outputs/animal_face/uploads/15800/crop_20260502105507252725_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609249"
+      },
+      {
+        "animal_id": 15800,
+        "image_path": "outputs/animal_face/uploads/15800/crop_20260502105335333226_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105748"
+      },
+      {
+        "animal_id": 15800,
+        "image_path": "outputs/animal_face/uploads/15800/crop_20260502100621273517_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105752"
+      },
+      {
+        "animal_id": 15800,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15800/crop_20260502105335333226_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528106"
+      },
+      {
+        "animal_id": 15800,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15800/crop_20260502100621273517_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528110"
+      },
+      {
+        "animal_id": 15800,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15800/crop_20260502105507252725_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528114"
+      }
+    ],
+    "15804": [
+      {
+        "animal_id": 15804,
+        "image_path": "outputs/animal_face/uploads/15804/crop_20260502111653653253_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609252"
+      },
+      {
+        "animal_id": 15804,
+        "image_path": "outputs/animal_face/uploads/15804/crop_20260502111726476922_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609255"
+      },
+      {
+        "animal_id": 15804,
+        "image_path": "outputs/animal_face/uploads/15804/crop_20260502111801974147_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609258"
+      },
+      {
+        "animal_id": 15804,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15804/crop_20260502111653653253_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528119"
+      },
+      {
+        "animal_id": 15804,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15804/crop_20260502111726476922_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528123"
+      },
+      {
+        "animal_id": 15804,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15804/crop_20260502111801974147_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528127"
+      }
+    ],
+    "15810": [
+      {
+        "animal_id": 15810,
+        "image_path": "outputs/animal_face/uploads/15810/crop_20260502110456853221_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609261"
+      },
+      {
+        "animal_id": 15810,
+        "image_path": "outputs/animal_face/uploads/15810/crop_20260502111914963639_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105769"
+      },
+      {
+        "animal_id": 15810,
+        "image_path": "outputs/animal_face/uploads/15810/remote_20260502093720409314_956000011635392-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105772"
+      },
+      {
+        "animal_id": 15810,
+        "image_path": "outputs/animal_face/uploads/15810/remote_20260502093720413466_956000011635392-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105775"
+      },
+      {
+        "animal_id": 15810,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15810/crop_20260502110456853221_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528131"
+      },
+      {
+        "animal_id": 15810,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15810/crop_20260502111914963639_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528136"
+      },
+      {
+        "animal_id": 15810,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15810/remote_20260502093720409314_956000011635392-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528140"
+      },
+      {
+        "animal_id": 15810,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15810/remote_20260502093720413466_956000011635392-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528144"
+      }
+    ],
+    "15819": [
+      {
+        "animal_id": 15819,
+        "image_path": "outputs/animal_face/uploads/15819/crop_20260502103614400186_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:38:55.609264"
+      },
+      {
+        "animal_id": 15819,
+        "image_path": "outputs/animal_face/uploads/15819/remote_20260502093720780432_956000011636234-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105804"
+      },
+      {
+        "animal_id": 15819,
+        "image_path": "outputs/animal_face/uploads/15819/remote_20260502093720795001_956000011636234-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105807"
+      },
+      {
+        "animal_id": 15819,
+        "image_path": "outputs/animal_face/uploads/15819/remote_20260502093720807102_956000011636234-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105812"
+      },
+      {
+        "animal_id": 15819,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15819/remote_20260502093720780432_956000011636234-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528187"
+      },
+      {
+        "animal_id": 15819,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15819/remote_20260502093720795001_956000011636234-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528191"
+      },
+      {
+        "animal_id": 15819,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15819/crop_20260502103614400186_crop.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528196"
+      },
+      {
+        "animal_id": 15819,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15819/remote_20260502093720807102_956000011636234-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528200"
+      }
+    ],
+    "15811": [
+      {
+        "animal_id": 15811,
+        "image_path": "outputs/animal_face/uploads/15811/remote_20260502093720500553_956000011636573-6.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105778"
+      },
+      {
+        "animal_id": 15811,
+        "image_path": "outputs/animal_face/uploads/15811/remote_20260502093720506359_956000011636573-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105781"
+      },
+      {
+        "animal_id": 15811,
+        "image_path": "outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105784"
+      },
+      {
+        "animal_id": 15811,
+        "image_path": "outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105787"
+      },
+      {
+        "animal_id": 15811,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720500553_956000011636573-6.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528148"
+      },
+      {
+        "animal_id": 15811,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720506359_956000011636573-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528153"
+      },
+      {
+        "animal_id": 15811,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528157"
+      },
+      {
+        "animal_id": 15811,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528161"
+      }
+    ],
+    "15812": [
+      {
+        "animal_id": 15812,
+        "image_path": "outputs/animal_face/uploads/15812/remote_20260502093720592480_956000011636985-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105790"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105793"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "outputs/animal_face/uploads/15812/remote_20260502093720601339_956000011636985-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105795"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "outputs/animal_face/uploads/15812/remote_20260502093720604049_956000011636985-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105798"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "outputs/animal_face/uploads/15812/remote_20260502093720609396_956000011636985-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105801"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720592480_956000011636985-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528166"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528170"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720601339_956000011636985-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528174"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720604049_956000011636985-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528178"
+      },
+      {
+        "animal_id": 15812,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720609396_956000011636985-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528183"
+      }
+    ],
+    "15822": [
+      {
+        "animal_id": 15822,
+        "image_path": "outputs/animal_face/uploads/15822/remote_20260502093720890966_956000011636769-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105815"
+      },
+      {
+        "animal_id": 15822,
+        "image_path": "outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105818"
+      },
+      {
+        "animal_id": 15822,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720890966_956000011636769-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528204"
+      },
+      {
+        "animal_id": 15822,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528208"
+      }
+    ],
+    "15836": [
+      {
+        "animal_id": 15836,
+        "image_path": "outputs/animal_face/uploads/15836/remote_20260502093721153434_956000011636893-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105821"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "outputs/animal_face/uploads/15836/remote_20260502093721156180_956000011636893-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105824"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "outputs/animal_face/uploads/15836/remote_20260502093721160428_956000011636893-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105826"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "outputs/animal_face/uploads/15836/remote_20260502093721162667_956000011636893-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105829"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105832"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721153434_956000011636893-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528213"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721156180_956000011636893-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528217"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721160428_956000011636893-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528221"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721162667_956000011636893-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528225"
+      },
+      {
+        "animal_id": 15836,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528230"
+      }
+    ],
+    "15838": [
+      {
+        "animal_id": 15838,
+        "image_path": "outputs/animal_face/uploads/15838/remote_20260502093721248462_956000011637191-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105835"
+      },
+      {
+        "animal_id": 15838,
+        "image_path": "outputs/animal_face/uploads/15838/remote_20260502093721251954_956000011637191-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105838"
+      },
+      {
+        "animal_id": 15838,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15838/remote_20260502093721248462_956000011637191-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528234"
+      },
+      {
+        "animal_id": 15838,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15838/remote_20260502093721251954_956000011637191-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528238"
+      }
+    ],
+    "15839": [
+      {
+        "animal_id": 15839,
+        "image_path": "outputs/animal_face/uploads/15839/remote_20260502093721332776_956000011636302-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105840"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "outputs/animal_face/uploads/15839/remote_20260502093721336568_956000011636302-6.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105843"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105846"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105849"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-02T11:40:07.105851"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721332776_956000011636302-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528242"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721336568_956000011636302-6.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528247"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528251"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528255"
+      },
+      {
+        "animal_id": 15839,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T13:57:13.528259"
+      }
+    ],
+    "15765": [
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T14:01:43.393588"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T14:01:43.393600"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T14:01:43.393606"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T14:01:43.393612"
+      }
+    ],
+    "23743": [
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054569403_1777823239-317898.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429376"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054572919_1777823239-704825.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429398"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054578554_1777823239-396727.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429408"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054583634_1777823239-331064.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429413"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054591170_1777822892-887139.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429418"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054595679_1777822851-621751.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429423"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054600034_1777822851-427082.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429427"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054604309_1777822851-341444.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429431"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054611479_1777822851-552248.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429435"
+      },
+      {
+        "animal_id": 23743,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054615626_1777822851-615908.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T15:51:19.429439"
+      }
+    ],
+    "11755": [
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/remote_20260503160839020926_956000011636831-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T16:08:59.879478"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/remote_20260503160839023680_956000011636831-3.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T16:08:59.879496"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/remote_20260503160839025463_956000011636831-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-03T16:08:59.879501"
+      }
+    ]
+  }
+}

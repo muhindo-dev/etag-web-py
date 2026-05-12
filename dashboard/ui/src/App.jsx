@@ -27,6 +27,12 @@ const DashboardMonitoringForm  = lazy(() => import('./components/DashboardMonito
 const DashboardMonitoringResolutions = lazy(() => import('./components/DashboardMonitoringResolutions'));
 const DashboardMonitoringLive  = lazy(() => import('./components/DashboardMonitoringLive'));
 const DashboardMonitoringSnapshots = lazy(() => import('./components/DashboardMonitoringSnapshots'));
+const AnimalFaceTrainingPage = lazy(() => import('./components/AnimalFaceTrainingPage'));
+const AnimalFaceTrainingMediaPage = lazy(() => import('./components/AnimalFaceTrainingMediaPage'));
+const AnimalFaceIdentifyPage = lazy(() => import('./components/AnimalFaceIdentifyPage'));
+const AnimalFaceEnrollPage = lazy(() => import('./components/AnimalFaceEnrollPage'));
+const AnimalFacePredictionHistoryPage = lazy(() => import('./components/AnimalFacePredictionHistoryPage'));
+const AnimalFaceModelStatusPage = lazy(() => import('./components/AnimalFaceModelStatusPage'));
 
 const Loader = () => <div className="page-loader">Loading…</div>;
 
@@ -70,6 +76,13 @@ function AppRoutes() {
         <Route path="monitoring/resolutions" element={<Suspense fallback={<Loader />}><DashboardMonitoringResolutions /></Suspense>} />
         <Route path="monitoring/live" element={<Suspense fallback={<Loader />}><DashboardMonitoringLive /></Suspense>} />
         <Route path="monitoring/snapshots" element={<Suspense fallback={<Loader />}><DashboardMonitoringSnapshots /></Suspense>} />
+        <Route path="animal-face/training" element={<Navigate to="/animal-face/training/select" replace />} />
+        <Route path="animal-face/training/select" element={<Suspense fallback={<Loader />}><AnimalFaceTrainingPage /></Suspense>} />
+        <Route path="animal-face/training/media" element={<Suspense fallback={<Loader />}><AnimalFaceTrainingMediaPage /></Suspense>} />
+        <Route path="animal-face/identify" element={<Suspense fallback={<Loader />}><AnimalFaceIdentifyPage /></Suspense>} />
+        <Route path="animal-face/enroll" element={<Suspense fallback={<Loader />}><AnimalFaceEnrollPage /></Suspense>} />
+        <Route path="animal-face/predictions" element={<Suspense fallback={<Loader />}><AnimalFacePredictionHistoryPage /></Suspense>} />
+        <Route path="animal-face/model" element={<Suspense fallback={<Loader />}><AnimalFaceModelStatusPage /></Suspense>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

@@ -1776,6 +1776,68 @@ def get_run_snapshots(run_id: int) -> Optional[dict]:
         }
 
 
+def delete_snapshot(snapshot_id: int) -> dict:
+    """Delete one monitoring snapshot and its dependent records.
+
+    Removes KPI results, alerts, and issue resolutions linked to the snapshot,
+    then deletes the snapshot itself. If the parent run no longer has snapshots,
+    the run record is also deleted to keep history clean.
+    """
+    with get_session() as session:
+        snapshot = (
+            session.query(FarmMonitoringSnapshot)
+            .filter(FarmMonitoringSnapshot.id == snapshot_id)
+            .first()
+        )
+        if snapshot is None:
+            raise ValueError(f"Snapshot not found: id={snapshot_id}")
+
+        run_id = snapshot.run_id
+        farm_id = snapshot.farm_id
+
+        session.query(FarmMonitoringIssueResolution).filter(
+            FarmMonitoringIssueResolution.snapshot_id == snapshot_id
+        ).delete(synchronize_session=False)
+
+        session.query(FarmMonitoringKpiResult).filter(
+            FarmMonitoringKpiResult.snapshot_id == snapshot_id
+        ).delete(synchronize_session=False)
+
+        session.query(FarmMonitoringAlert).filter(
+            FarmMonitoringAlert.snapshot_id == snapshot_id
+        ).delete(synchronize_session=False)
+
+        session.delete(snapshot)
+        session.flush()
+
+        remaining_snapshots = (
+            session.query(FarmMonitoringSnapshot)
+            .filter(FarmMonitoringSnapshot.run_id == run_id)
+            .count()
+        )
+
+        deleted_run = False
+        if remaining_snapshots == 0:
+            run_row = (
+                session.query(FarmMonitoringRun)
+                .filter(FarmMonitoringRun.id == run_id)
+                .first()
+            )
+            if run_row is not None:
+                session.delete(run_row)
+                deleted_run = True
+
+        session.commit()
+
+        return {
+            "snapshot_id": snapshot_id,
+            "farm_id": farm_id,
+            "run_id": run_id,
+            "deleted_run": deleted_run,
+            "remaining_snapshots_in_run": 0 if deleted_run else remaining_snapshots,
+        }
+
+
 def list_alerts(
     farm_id: Optional[int] = None,
     active_only: bool = True,

@@ -143,6 +143,8 @@ export const monitoringAPI = {
     api.get('/monitoring/snapshots/runs', { params: { limit } }),
   getRunSnapshots: (runId) =>
     api.get(`/monitoring/snapshots/runs/${runId}`),
+  deleteSnapshot: (snapshotId) =>
+    api.delete(`/monitoring/snapshots/${snapshotId}`),
   farmTrend: (farmId, limit = 60) =>
     api.get(`/monitoring/farms/${farmId}/trend`, { params: { limit } }),
   resolveKpi: (snapshotId, kpiName, payload) =>
@@ -151,6 +153,104 @@ export const monitoringAPI = {
     api.delete(`/monitoring/resolutions/${resolutionId}`),
   getSnapshotResolutions: (snapshotId) =>
     api.get(`/monitoring/snapshots/${snapshotId}/resolutions`),
+};
+
+/* ── Animal Face Portal ── */
+export const animalFaceAPI = {
+  // ── Training management ──────────────────────────────────────────────
+  trainingCandidates: (params = {}) => api.get('/animal-face/training/candidates', { params }),
+  trainingSessions: (limit = 50) => api.get('/animal-face/training/sessions', { params: { limit } }),
+  createTrainingSession: (payload) => api.post('/animal-face/training/sessions', payload),
+  completeTrainingSession: (sessionId) => api.post(`/animal-face/training/sessions/${sessionId}/complete`),
+  selectedAnimals: () => api.get('/animal-face/training/selected-animals'),
+  saveSelectedAnimals: (animalIds) => api.post('/animal-face/training/selected-animals', { animal_ids: animalIds }),
+  uploadTrainingImages: (animalId, formData) =>
+    api.post(`/animal-face/training/animals/${animalId}/images`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }),
+  deleteTrainingImage: (animalId, payload) =>
+    api.delete(`/animal-face/training/animals/${animalId}/images`, { data: payload }),
+  updateTrainingImageFlags: (animalId, payload) =>
+    api.patch(`/animal-face/training/animals/${animalId}/images/flags`, payload),
+  cropTrainingImage: (animalId, formData) =>
+    api.post(`/animal-face/training/animals/${animalId}/images/crop`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }),
+  importLaravelGallery: (animalId, payload = {}) =>
+    api.post(`/animal-face/training/animals/${animalId}/import-laravel-gallery`, payload),
+  trainingFileUrl: (relativePath) => {
+    const raw = String(relativePath || '').trim();
+    if (!raw) return '';
+
+    // Route expects path relative to outputs/animal_face/uploads.
+    // Accept both full-style and already-relative inputs.
+    let cleaned = raw.replace(/\\/g, '/').replace(/^\/+/, '');
+    cleaned = cleaned.replace(/^outputs\/animal_face\/uploads\//, '');
+    cleaned = cleaned.replace(/^animal_face\/uploads\//, '');
+    cleaned = cleaned.replace(/^uploads\//, '');
+
+    return `/api/animal-face/training/files/${encodeURI(cleaned)}`;
+  },
+
+  // ── Inference & feedback ─────────────────────────────────────────────
+  /** POST /api/animal-face/detect — accepts FormData with image file OR JSON with image_path */
+  detect: (payload) => {
+    if (payload instanceof FormData) {
+      return api.post('/animal-face/detect', payload, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+    }
+    return api.post('/animal-face/detect', payload);
+  },
+  feedback: (payload) => api.post('/animal-face/feedback', payload),
+
+  // ── Enrollment ───────────────────────────────────────────────────────
+  /** POST /api/animal-face/enroll — { animal_id, images: [...paths] } */
+  enroll: (payload) => {
+    if (payload instanceof FormData) {
+      return api.post('/animal-face/enroll', payload, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+    }
+    return api.post('/animal-face/enroll', payload);
+  },
+
+  // ── Model status & history ───────────────────────────────────────────
+  modelStatus: () => api.get('/animal-face/model/status'),
+  /** GET /api/animal-face/predictions?limit=50 */
+  predictions: (limit = 50) => api.get('/animal-face/predictions', { params: { limit } }),
+  /** GET /api/animal-face/experiments?limit=20 */
+  experiments: (limit = 20) => api.get('/animal-face/experiments', { params: { limit } }),
+  /** POST /api/animal-face/retrain — force a full retrain immediately */
+  retrain: () => api.post('/animal-face/retrain'),
+  /** POST /api/animal-face/retrain/from-feedback — retrain seeded by feedback corrections */
+  retrainFromFeedback: () => api.post('/animal-face/retrain/from-feedback'),
+  /** GET /api/animal-face/retrain/status — current async retrain job status */
+  retrainStatus: () => api.get('/animal-face/retrain/status'),
+
+  // ── Animal DB lookup ─────────────────────────────────────────────────
+  /** GET /api/animal-face/animals/lookup?ids=1,2,3 */
+  lookupAnimals: (ids) =>
+    api.get('/animal-face/animals/lookup', { params: { ids: ids.join(',') } }),
+
+  // ── Training animal remote editor ────────────────────────────────────
+  trainingAnimalFormOptions: () =>
+    api.get('/animal-face/training/animals/form-options'),
+  trainingAnimalEditor: (animalId, params = {}) =>
+    api.get(`/animal-face/training/animals/${animalId}/editor`, { params }),
+  updateTrainingAnimalBasicInfo: (animalId, payload) =>
+    api.patch(`/animal-face/training/animals/${animalId}/basic-info`, payload),
+  remoteGalleryList: (animalId, params = {}) =>
+    api.get(`/animal-face/training/animals/${animalId}/remote-gallery`, { params }),
+  remoteGalleryUpload: (animalId, formData, config = {}) =>
+    api.post(`/animal-face/training/animals/${animalId}/remote-gallery/upload`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      ...config,
+    }),
+  remoteGallerySetMain: (animalId, payload) =>
+    api.patch(`/animal-face/training/animals/${animalId}/remote-gallery/main`, payload),
+  remoteGalleryDelete: (animalId, imageId) =>
+    api.delete(`/animal-face/training/animals/${animalId}/remote-gallery/${imageId}`),
 };
 
 /* ── Admin ── */
