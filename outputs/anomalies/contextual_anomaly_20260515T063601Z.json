@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-05-15T06:36:01.291767+00:00",
+  "days_analyzed": 180,
+  "farms_processed": 6,
+  "signals": [
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 511.0,
+      "expected_range": [
+        129.92,
+        436.64
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=2.97 \u2014 milk above wet long baseline (expected\u00d71.20); district avg=511.0L (farm alone in anomaly)",
+      "recommended_action": "Verify data entry \u2014 unusual spike above seasonal norm",
+      "detected_on": "2026-03-17"
+    },
+    {
+      "entity_id": 21486,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 4.0,
+      "expected_range": [
+        -0.89,
+        1.0
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=8.37 \u2014 milk above wet long baseline (expected\u00d71.20); district avg=4.0L (farm alone in anomaly)",
+      "recommended_action": "Verify data entry \u2014 unusual spike above seasonal norm",
+      "detected_on": "2026-03-10"
+    },
+    {
+      "entity_id": 21486,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 3.0,
+      "expected_range": [
+        -1.95,
+        2.95
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=2.04 \u2014 milk above wet short baseline (expected\u00d71.10); district avg=3.0L (farm alone in anomaly)",
+      "recommended_action": "Verify data entry \u2014 unusual spike above seasonal norm",
+      "detected_on": "2025-11-25"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 0.0,
+      "expected_range": [
+        92.99,
+        411.96
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=-3.17 \u2014 milk below dry long baseline (expected\u00d70.75); district avg=0.0L (farm alone in anomaly)",
+      "recommended_action": "Investigate feed supply, disease, or water availability",
+      "detected_on": "2026-01-21"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 0.0,
+      "expected_range": [
+        92.99,
+        411.96
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=-3.17 \u2014 milk below dry long baseline (expected\u00d70.75); district avg=0.0L (farm alone in anomaly)",
+      "recommended_action": "Investigate feed supply, disease, or water availability",
+      "detected_on": "2026-01-27"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 0.0,
+      "expected_range": [
+        129.92,
+        436.64
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=-3.69 \u2014 milk below wet long baseline (expected\u00d71.20); district avg=0.0L (farm alone in anomaly)",
+      "recommended_action": "Investigate feed supply, disease, or water availability",
+      "detected_on": "2026-03-12"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 0.0,
+      "expected_range": [
+        129.92,
+        436.64
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=-3.69 \u2014 milk below wet long baseline (expected\u00d71.20); district avg=0.0L (farm alone in anomaly)",
+      "recommended_action": "Investigate feed supply, disease, or water availability",
+      "detected_on": "2026-03-16"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "contextual_seasonal",
+      "severity": "high",
+      "metric_value": 0.0,
+      "expected_range": [
+        129.92,
+        436.64
+      ],
+      "detection_method": "seasonal_zscore",
+      "reason": "Seasonal z=-3.69 \u2014 milk below wet long baseline (expected\u00d71.20); district avg=0.0L (farm alone in anomaly)",
+      "recommended_action": "Investigate feed supply, disease, or water availability",
+      "detected_on": "2026-03-18"
+    }
+  ],
+  "suppressed_count": 6,
+  "top_anomalies": [
+    {
+      "farm_id": 21486,
+      "event_date": "2026-03-10",
+      "season": "wet_long",
+      "daily_milk": 4.0,
+      "seasonal_z": 8.367,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-12",
+      "season": "wet_long",
+      "daily_milk": 0.0,
+      "seasonal_z": -3.694,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-16",
+      "season": "wet_long",
+      "daily_milk": 0.0,
+      "seasonal_z": -3.694,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-18",
+      "season": "wet_long",
+      "daily_milk": 0.0,
+      "seasonal_z": -3.694,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-21",
+      "season": "dry_long",
+      "daily_milk": 0.0,
+      "seasonal_z": -3.166,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-27",
+      "season": "dry_long",
+      "daily_milk": 0.0,
+      "seasonal_z": -3.166,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-17",
+      "season": "wet_long",
+      "daily_milk": 511.0,
+      "seasonal_z": 2.97,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    },
+    {
+      "farm_id": 21486,
+      "event_date": "2025-11-25",
+      "season": "wet_short",
+      "daily_milk": 3.0,
+      "seasonal_z": 2.041,
+      "district_z": 0.0,
+      "severity": "high",
+      "suppressed": false
+    }
+  ],
+  "summary": {
+    "total_anomalies": 8,
+    "high": 8,
+    "medium": 0,
+    "low": 0,
+    "suppressed_by_campaign_context": 6,
+    "seasonal_distribution": {
+      "wet_long": 149,
+      "dry_long": 118,
+      "transition": 74,
+      "wet_short": 22
+    }
+  }
+}

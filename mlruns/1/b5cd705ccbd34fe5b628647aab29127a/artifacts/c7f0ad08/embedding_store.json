@@ -1,0 +1,77 @@
+[
+  {
+    "idx": 0,
+    "animal_id": 1,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png"
+  },
+  {
+    "idx": 1,
+    "animal_id": 1,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png"
+  },
+  {
+    "idx": 2,
+    "animal_id": 1,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png"
+  },
+  {
+    "idx": 3,
+    "animal_id": 2,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png"
+  },
+  {
+    "idx": 4,
+    "animal_id": 2,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png"
+  },
+  {
+    "idx": 5,
+    "animal_id": 2,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png"
+  },
+  {
+    "idx": 6,
+    "animal_id": 3,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png"
+  },
+  {
+    "idx": 7,
+    "animal_id": 3,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png"
+  },
+  {
+    "idx": 8,
+    "animal_id": 3,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png"
+  },
+  {
+    "idx": 9,
+    "animal_id": 4,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png"
+  },
+  {
+    "idx": 10,
+    "animal_id": 4,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png"
+  },
+  {
+    "idx": 11,
+    "animal_id": 4,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png"
+  },
+  {
+    "idx": 12,
+    "animal_id": 5,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png"
+  },
+  {
+    "idx": 13,
+    "animal_id": 5,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png"
+  },
+  {
+    "idx": 14,
+    "animal_id": 5,
+    "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png"
+  }
+]

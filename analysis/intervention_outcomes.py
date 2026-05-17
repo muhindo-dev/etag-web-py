@@ -14,7 +14,7 @@ from pathlib import Path
 from sqlalchemy import text
 
 from config.db import get_session
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
@@ -73,8 +73,7 @@ def _status_from_score(score: float) -> str:
 
 
 def _farm_alert_counts() -> dict[int, int]:
-    outputs = Path("outputs")
-    op_alerts_file = _latest_file(outputs / "alerts", "operational_alerts")
+    op_alerts_file = _latest_file(get_output_path("alerts"), "operational_alerts")
     payload = _load_json(op_alerts_file)
     counts: dict[int, int] = {}
 
@@ -364,9 +363,7 @@ def generate_intervention_outcomes_report(days: int = 60):
         "system_sync_outcomes": system_sync_outcomes,
     }
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "interventions"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("interventions")
 
     ts = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     output_file = output_dir / f"intervention_outcomes_{ts}.json"

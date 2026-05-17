@@ -12,9 +12,10 @@ from sqlalchemy import text
 
 from anomaly.detector import AnomalyReport, AnomalySignal
 from config.db import get_session
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/anomalies")
+OUTPUT_DIR = get_output_path("anomalies")
 
 
 def _get_anchor_date() -> date:

@@ -27,7 +27,7 @@ from typing import Any, Optional
 
 import pandas as pd
 
-from config.db import get_session
+from config.db import get_session, transaction
 from db.models import (
     FarmMonitoringAlert,
     FarmMonitoringIssueResolution,
@@ -250,6 +250,54 @@ def _build_profile_payload(session, profile: FarmMonitoringProfile) -> dict:
     return payload
 
 
+def _build_kpi_settings_bulk(session, farm_ids: list[int]) -> dict[int, list[dict]]:
+    """Batch-load KPI settings for multiple farms in one query.
+
+    Replaces N calls to _build_kpi_settings_view() with a single IN query.
+    Returns {farm_id: [merged_setting_dict, ...]}.
+    """
+    if not farm_ids:
+        return {}
+    catalog = list_kpi_catalog()
+    all_stored = (
+        session.query(FarmMonitoringKpiSetting)
+        .filter(FarmMonitoringKpiSetting.farm_id.in_(farm_ids))
+        .order_by(FarmMonitoringKpiSetting.kpi_group.asc(), FarmMonitoringKpiSetting.kpi_label.asc())
+        .all()
+    )
+    stored_by_farm: dict[int, dict[str, FarmMonitoringKpiSetting]] = defaultdict(dict)
+    for row in all_stored:
+        stored_by_farm[row.farm_id][row.kpi_code] = row
+
+    result: dict[int, list[dict]] = {}
+    for farm_id in farm_ids:
+        stored = stored_by_farm.get(farm_id, {})
+        merged: list[dict] = []
+        for item in catalog:
+            row = stored.get(item["code"])
+            if row is None:
+                merged.append({
+                    "farm_id": farm_id,
+                    "kpi_code": item["code"],
+                    "kpi_group": item["group"],
+                    "kpi_label": item["label"],
+                    "description": item["description"],
+                    "indicator_name": item["indicator_name"],
+                    "period_days": item["default_period_days"],
+                    "minimum_count": item["default_minimum_count"],
+                    "is_good": item["default_is_good"],
+                    "point_weight": item.get("default_point_weight", 5),
+                    "is_enabled": False,
+                    "event_types_csv": ", ".join(item.get("event_types") or []),
+                    "extraction_rule": item.get("extraction_rule"),
+                    "notes": None,
+                })
+            else:
+                merged.append(_kpi_setting_to_dict(row))
+        result[farm_id] = merged
+    return result
+
+
 def list_profiles(active_only: bool = True) -> list[dict]:
     """Return all monitoring profiles, optionally filtering to active ones."""
     with get_session() as session:
@@ -257,7 +305,20 @@ def list_profiles(active_only: bool = True) -> list[dict]:
         if active_only:
             q = q.filter(FarmMonitoringProfile.is_active.is_(True))
         rows = q.order_by(FarmMonitoringProfile.farm_id).all()
-        return [_build_profile_payload(session, p) for p in rows]
+        if not rows:
+            return []
+        # One query for all KPI settings instead of N separate queries (N+1 fix)
+        farm_ids = [p.farm_id for p in rows]
+        bulk_settings = _build_kpi_settings_bulk(session, farm_ids)
+        results = []
+        for p in rows:
+            payload = _profile_to_dict(p)
+            kpi_settings = bulk_settings.get(p.farm_id, [])
+            payload["kpi_settings"] = kpi_settings
+            payload["enabled_kpis_count"] = sum(1 for s in kpi_settings if s.get("is_enabled"))
+            payload["total_kpis_count"] = len(kpi_settings)
+            results.append(payload)
+        return results
 
 
 def get_profile(farm_id: int) -> Optional[dict]:
@@ -343,7 +404,7 @@ def upsert_profile(data: dict) -> dict:
         "updated_at",
     }
 
-    with get_session() as session:
+    with transaction() as session:
         profile = (
             session.query(FarmMonitoringProfile)
             .filter(FarmMonitoringProfile.farm_id == farm_id)
@@ -369,7 +430,6 @@ def upsert_profile(data: dict) -> dict:
 
         profile.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
         session.flush()
-        session.commit()
         session.refresh(profile)
         result = _build_profile_payload(session, profile)
     return result
@@ -563,7 +623,7 @@ def resolve_kpi_result(snapshot_id: int, kpi_name: str, data: dict) -> dict:
             raise ValueError("next_tracking_start_at must be a valid datetime/date value")
         parsed_next = parsed_next.to_pydatetime().replace(tzinfo=None)
 
-    with get_session() as session:
+    with transaction() as session:
         kpi_row = (
             session.query(FarmMonitoringKpiResult)
             .filter(
@@ -601,7 +661,7 @@ def resolve_kpi_result(snapshot_id: int, kpi_name: str, data: dict) -> dict:
             override_kpi_status=override_kpi_status,
         )
         session.add(resolution)
-        session.flush()  # get resolution.id
+        session.flush()  # get resolution.id before using it below
 
         # Apply overrides to the kpi_row
         if is_score_override:
@@ -629,7 +689,7 @@ def resolve_kpi_result(snapshot_id: int, kpi_name: str, data: dict) -> dict:
         if is_score_override:
             _recalculate_snapshot_totals(session, snapshot)
 
-        session.commit()
+        # transaction() auto-commits resolution + kpi_row + snapshot atomically on exit
         return {
             "resolution": _serialize_datetime_fields(resolution.to_dict()),
             "kpi_result": _serialize_datetime_fields(kpi_row.to_dict()),
@@ -646,7 +706,7 @@ def resolve_kpi_result(snapshot_id: int, kpi_name: str, data: dict) -> dict:
 
 def unresolve_kpi_result(resolution_id: int) -> dict:
     """Remove a score-override resolution and restore original computed values."""
-    with get_session() as session:
+    with transaction() as session:
         resolution = session.query(FarmMonitoringIssueResolution).get(resolution_id)
         if resolution is None:
             raise ValueError(f"Resolution {resolution_id} not found")
@@ -683,7 +743,6 @@ def unresolve_kpi_result(resolution_id: int) -> dict:
             # don't store the original values. The caller should re-generate the
             # snapshot to recompute from raw data.
 
-        session.commit()
         return {"deleted_resolution_id": resolution_id, "kpi_result_cleared": kpi_row is not None}
 
 
@@ -1045,6 +1104,86 @@ def _evaluate_kpi_setting(setting: dict, actual: float) -> KpiResult:
     )
 
 
+def _run_evaluation(
+    farm_id: int,
+    profile_dict: dict,
+    farm_name: str,
+    animals_df: pd.DataFrame,
+    events_df: pd.DataFrame,
+) -> EvaluationResult:
+    """Pure evaluation logic given pre-loaded DataFrames — no DB I/O.
+
+    Separated from evaluate_farm() so run_live_monitoring() can call it with
+    batch-loaded data instead of issuing one set of queries per farm.
+    """
+    now_utc = datetime.now(timezone.utc)
+    iso_now = now_utc.isoformat(timespec="seconds")
+
+    tracking_start_raw = profile_dict.get("tracking_start_date")
+    tracking_start_dt: Optional[datetime] = None
+    if tracking_start_raw:
+        try:
+            tracking_start_dt = pd.Timestamp(tracking_start_raw).to_pydatetime().replace(tzinfo=None)
+        except Exception:
+            pass
+
+    if not events_df.empty and "created_at" in events_df.columns:
+        events_df = events_df.copy()
+        events_df["created_at"] = pd.to_datetime(events_df["created_at"], errors="coerce")
+        if tracking_start_dt is not None:
+            events_df = events_df[events_df["created_at"] >= pd.Timestamp(tracking_start_dt)]
+        events_df = _prepare_event_frames(events_df)
+    if not animals_df.empty and "created_at" in animals_df.columns:
+        animals_df = animals_df.copy()
+        animals_df["created_at"] = pd.to_datetime(animals_df["created_at"], errors="coerce")
+
+    kpis: list[KpiResult] = []
+    for setting in profile_dict.get("kpi_settings") or []:
+        actual = _compute_kpi_actual(setting, animals_df, events_df, now_utc)
+        kpis.append(_evaluate_kpi_setting(setting, actual))
+
+    checked = [k for k in kpis if k.status != "skipped"]
+    breach_count = sum(1 for k in checked if k.status == "breach")
+    warning_count = sum(1 for k in checked if k.status == "warning")
+
+    max_points_possible = sum(_normalize_point_weight(k.point_weight) for k in checked)
+    total_data_quality_points = sum(int(k.data_quality_points or 0) for k in checked)
+    total_kpi_points = sum(int(k.kpi_points or 0) for k in checked)
+    total_combined_points = sum(int(k.combined_points or 0) for k in checked)
+
+    if max_points_possible > 0:
+        points_percent = round(((total_combined_points + max_points_possible) / (2 * max_points_possible)) * 100, 1)
+    else:
+        points_percent = 0.0
+
+    score = points_percent
+
+    if breach_count >= 3 or score < 40:
+        overall_status = "critical"
+    elif breach_count > 0 or warning_count >= 3:
+        overall_status = "warning"
+    elif not checked:
+        overall_status = "no_data"
+    else:
+        overall_status = "healthy"
+
+    return EvaluationResult(
+        farm_id=farm_id,
+        farm_name=str(farm_name),
+        evaluated_at=iso_now,
+        overall_status=overall_status,
+        score=score,
+        kpis=kpis,
+        breaches=[k.message for k in kpis if k.status == "breach"],
+        warnings=[k.message for k in kpis if k.status == "warning"],
+        total_data_quality_points=total_data_quality_points,
+        total_kpi_points=total_kpi_points,
+        total_combined_points=total_combined_points,
+        max_points_possible=max_points_possible,
+        points_percent=points_percent,
+    )
+
+
 def evaluate_farm(farm_id: int) -> EvaluationResult:
     """Run live evaluation of a farm against its stored monitoring benchmarks.
 
@@ -1084,31 +1223,16 @@ def evaluate_farm(farm_id: int) -> EvaluationResult:
         {"fid": farm_id},
     )
 
-    # 4. Load events for this farm (last 90 days for performance, but never before tracking_start_date)
-    # String versions for SQL params; Timestamp versions for pandas comparisons.
+    # 4. Load events (last 90 days, pushed back to tracking_start_date if more recent)
     cutoff_90 = (now_utc - timedelta(days=90)).strftime("%Y-%m-%d %H:%M:%S")
-
-    # Respect tracking_start_date — never count events before the farm's tracking start.
     tracking_start_raw = profile_dict.get("tracking_start_date")
-    tracking_start_dt: Optional[datetime] = None
     if tracking_start_raw:
         try:
-            tracking_start_dt = pd.Timestamp(tracking_start_raw).to_pydatetime().replace(tzinfo=None)
-            # Use the later of (now - 90d) and tracking_start_date as the SQL cutoff.
-            cutoff_90_dt = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=90)
-            effective_cutoff = max(cutoff_90_dt, tracking_start_dt)
-            cutoff_90 = effective_cutoff.strftime("%Y-%m-%d %H:%M:%S")
+            ts_dt = pd.Timestamp(tracking_start_raw).to_pydatetime().replace(tzinfo=None)
+            cutoff_90_dt = now_utc.replace(tzinfo=None) - timedelta(days=90)
+            cutoff_90 = max(cutoff_90_dt, ts_dt).strftime("%Y-%m-%d %H:%M:%S")
         except Exception:
-            pass  # fall back to 90-day window
-
-    cutoff_30 = (now_utc - timedelta(days=30)).strftime("%Y-%m-%d %H:%M:%S")
-    cutoff_7 = (now_utc - timedelta(days=7)).strftime("%Y-%m-%d %H:%M:%S")
-    cutoff_14 = (now_utc - timedelta(days=14)).strftime("%Y-%m-%d %H:%M:%S")
-
-    ts_cutoff_90 = pd.Timestamp(now_utc - timedelta(days=90)).replace(tzinfo=None)
-    ts_cutoff_30 = pd.Timestamp(now_utc - timedelta(days=30)).replace(tzinfo=None)
-    ts_cutoff_7 = pd.Timestamp(now_utc - timedelta(days=7)).replace(tzinfo=None)
-    ts_cutoff_14 = pd.Timestamp(now_utc - timedelta(days=14)).replace(tzinfo=None)
+            pass
 
     events_df = _query(
         """
@@ -1121,67 +1245,7 @@ def evaluate_farm(farm_id: int) -> EvaluationResult:
         {"fid": farm_id, "cutoff": cutoff_90},
     )
 
-    # Parse datetime columns once so all pandas comparisons are type-safe.
-    if not events_df.empty and "created_at" in events_df.columns:
-        events_df["created_at"] = pd.to_datetime(events_df["created_at"], errors="coerce")
-        # Drop any events before tracking_start_date (belt-and-suspenders for pandas filtering)
-        if tracking_start_dt is not None:
-            ts_start = pd.Timestamp(tracking_start_dt)
-            events_df = events_df[events_df["created_at"] >= ts_start]
-        events_df = _prepare_event_frames(events_df)
-    if not animals_df.empty and "created_at" in animals_df.columns:
-        animals_df["created_at"] = pd.to_datetime(animals_df["created_at"], errors="coerce")
-
-    kpis: list[KpiResult] = []
-    for setting in profile_dict.get("kpi_settings") or []:
-        actual = _compute_kpi_actual(setting, animals_df, events_df, now_utc)
-        kpis.append(_evaluate_kpi_setting(setting, actual))
-
-    # ------------------------------------------------------------------
-    # Scoring
-    # ------------------------------------------------------------------
-    checked = [k for k in kpis if k.status != "skipped"]
-    breach_count = sum(1 for k in checked if k.status == "breach")
-    warning_count = sum(1 for k in checked if k.status == "warning")
-    pass_count = sum(1 for k in checked if k.status == "pass")
-
-    max_points_possible = sum(_normalize_point_weight(k.point_weight) for k in checked)
-    total_data_quality_points = sum(int(k.data_quality_points or 0) for k in checked)
-    total_kpi_points = sum(int(k.kpi_points or 0) for k in checked)
-    total_combined_points = sum(int(k.combined_points or 0) for k in checked)
-
-    if max_points_possible > 0:
-        points_percent = round(((total_combined_points + max_points_possible) / (2 * max_points_possible)) * 100, 1)
-    else:
-        points_percent = 0.0
-
-    # Keep score aligned with points performance so trend charts track point evolution over time.
-    score = points_percent
-
-    if breach_count >= 3 or score < 40:
-        overall_status = "critical"
-    elif breach_count > 0 or warning_count >= 3:
-        overall_status = "warning"
-    elif not checked:
-        overall_status = "no_data"
-    else:
-        overall_status = "healthy"
-
-    return EvaluationResult(
-        farm_id=farm_id,
-        farm_name=str(farm_name),
-        evaluated_at=iso_now,
-        overall_status=overall_status,
-        score=score,
-        kpis=kpis,
-        breaches=[k.message for k in kpis if k.status == "breach"],
-        warnings=[k.message for k in kpis if k.status == "warning"],
-        total_data_quality_points=total_data_quality_points,
-        total_kpi_points=total_kpi_points,
-        total_combined_points=total_combined_points,
-        max_points_possible=max_points_possible,
-        points_percent=points_percent,
-    )
+    return _run_evaluation(farm_id, profile_dict, farm_name, animals_df, events_df)
 
 
 def evaluate_all() -> list[dict]:
@@ -1259,7 +1323,7 @@ def run_live_monitoring(
     if behavior not in {"skip", "update"}:
         behavior = "skip"
 
-    with get_session() as session:
+    with transaction() as session:
         profile_query = session.query(FarmMonitoringProfile).filter(
             FarmMonitoringProfile.is_active.is_(True)
         )
@@ -1289,12 +1353,78 @@ def run_live_monitoring(
         session.add(run)
         session.flush()
 
+        # ── Batch-load data for all eligible farms (N+1 fix) ─────────────────
+        now_utc_batch = datetime.now(timezone.utc)
+        fids = [p.farm_id for p in eligible_profiles]
+        _farm_name_map: dict[int, str] = {}
+        _animals_by_farm: dict[int, pd.DataFrame] = {}
+        _events_by_farm: dict[int, pd.DataFrame] = {}
+        _profile_dict_map: dict[int, dict] = {}
+
+        if fids:
+            fids_csv = ", ".join(str(int(f)) for f in fids)
+
+            # 1) KPI settings — batch-load for all farms in one IN query
+            bulk_kpi = _build_kpi_settings_bulk(session, fids)
+            for p in eligible_profiles:
+                pd_dict = _profile_to_dict(p)
+                kpi_settings = bulk_kpi.get(p.farm_id, [])
+                pd_dict["kpi_settings"] = kpi_settings
+                pd_dict["enabled_kpis_count"] = sum(1 for s in kpi_settings if s.get("is_enabled"))
+                pd_dict["total_kpis_count"] = len(kpi_settings)
+                _profile_dict_map[p.farm_id] = pd_dict
+
+            # 2) Farm names — one query for all
+            farm_names_df = _query(
+                f"SELECT id, name AS farm_name FROM farms WHERE id IN ({fids_csv})"
+            )
+            if not farm_names_df.empty:
+                for _, row in farm_names_df.iterrows():
+                    _farm_name_map[int(row["id"])] = str(row["farm_name"])
+
+            # 3) Animals — one query for all farms
+            animals_all = _query(
+                f"""
+                SELECT id, farm_id, status, sex, dob, e_id, v_id, created_at,
+                       was_purchases, purchase_date
+                FROM animals WHERE farm_id IN ({fids_csv})
+                """
+            )
+            if not animals_all.empty:
+                for fid, grp in animals_all.groupby("farm_id"):
+                    _animals_by_farm[int(fid)] = grp.reset_index(drop=True)
+
+            # 4) Events — one query for all farms (90-day global cutoff; per-farm
+            #    tracking_start filtering happens inside _run_evaluation)
+            global_cutoff = (now_utc_batch - timedelta(days=90)).strftime("%Y-%m-%d %H:%M:%S")
+            events_all = _query(
+                f"""
+                SELECT id, farm_id, animal_id, type, status, milk, weight,
+                       vaccine_id, disease_id, disease_text, created_at
+                FROM events
+                WHERE farm_id IN ({fids_csv})
+                  AND created_at >= '{global_cutoff}'
+                ORDER BY created_at DESC
+                """
+            )
+            if not events_all.empty:
+                for fid, grp in events_all.groupby("farm_id"):
+                    _events_by_farm[int(fid)] = grp.reset_index(drop=True)
+
+        # ── Evaluate all farms with pre-loaded data ───────────────────────────
         results: list[EvaluationResult] = []
         for profile in eligible_profiles:
+            farm_id = profile.farm_id
             try:
-                result = evaluate_farm(profile.farm_id)
+                result = _run_evaluation(
+                    farm_id,
+                    _profile_dict_map.get(farm_id) or {},
+                    _farm_name_map.get(farm_id, str(farm_id)),
+                    _animals_by_farm.get(farm_id, pd.DataFrame()),
+                    _events_by_farm.get(farm_id, pd.DataFrame()),
+                )
             except Exception as exc:
-                result = _run_error_result(profile.farm_id, exc)
+                result = _run_error_result(farm_id, exc)
             results.append(result)
 
         healthy = sum(1 for r in results if r.overall_status == "healthy")
@@ -1488,7 +1618,6 @@ def run_live_monitoring(
             # No new snapshots created — either all were skipped or all were refreshed in place.
             # Delete this run so it doesn't pollute history; snapshot data was updated transparently.
             session.delete(run)
-            session.commit()
             msg = (
                 f"Refreshed data for {updated_snapshots} existing snapshot(s)."
                 if updated_snapshots
@@ -1514,7 +1643,6 @@ def run_live_monitoring(
                 },
             }
 
-        session.commit()
         session.refresh(run)
 
         return {
@@ -1751,16 +1879,25 @@ def get_run_snapshots(run_id: int) -> Optional[dict]:
             .all()
         )
 
+        # Batch-load KPI results for all snapshots in one query (N+1 fix)
+        snapshot_ids = [s.id for s in snapshots]
+        all_kpi_rows = (
+            session.query(FarmMonitoringKpiResult)
+            .filter(FarmMonitoringKpiResult.snapshot_id.in_(snapshot_ids))
+            .order_by(FarmMonitoringKpiResult.status.asc(), FarmMonitoringKpiResult.kpi_label.asc())
+            .all()
+        )
+        kpis_by_snapshot: dict[int, list] = defaultdict(list)
+        for k in all_kpi_rows:
+            kpis_by_snapshot[k.snapshot_id].append(k)
+
         snapshot_dicts = []
         for s in snapshots:
             sd = _serialize_datetime_fields(s.to_dict())
-            kpis = (
-                session.query(FarmMonitoringKpiResult)
-                .filter(FarmMonitoringKpiResult.snapshot_id == s.id)
-                .order_by(FarmMonitoringKpiResult.status.asc(), FarmMonitoringKpiResult.kpi_label.asc())
-                .all()
-            )
-            sd["kpis"] = [_serialize_datetime_fields(k.to_dict()) for k in kpis]
+            sd["kpis"] = [
+                _serialize_datetime_fields(k.to_dict())
+                for k in kpis_by_snapshot.get(s.id, [])
+            ]
             snapshot_dicts.append(sd)
 
         return {
@@ -1783,7 +1920,7 @@ def delete_snapshot(snapshot_id: int) -> dict:
     then deletes the snapshot itself. If the parent run no longer has snapshots,
     the run record is also deleted to keep history clean.
     """
-    with get_session() as session:
+    with transaction() as session:
         snapshot = (
             session.query(FarmMonitoringSnapshot)
             .filter(FarmMonitoringSnapshot.id == snapshot_id)
@@ -1826,8 +1963,6 @@ def delete_snapshot(snapshot_id: int) -> dict:
             if run_row is not None:
                 session.delete(run_row)
                 deleted_run = True
-
-        session.commit()
 
         return {
             "snapshot_id": snapshot_id,

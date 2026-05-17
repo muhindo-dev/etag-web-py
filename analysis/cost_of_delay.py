@@ -32,7 +32,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
@@ -109,13 +109,13 @@ def _farm_income_baseline(session) -> dict[int, float]:
 # ---------------------------------------------------------------------------
 
 def _load_preventive_ops_signals() -> list[dict]:
-    path = _latest_file(Path("outputs") / "anomalies", "preventive_ops")
+    path = _latest_file(get_output_path("anomalies"), "preventive_ops")
     data = _load_json(path)
     return data.get("signals", []) if isinstance(data, dict) else []
 
 
 def _load_operational_alerts() -> list[dict]:
-    path = _latest_file(Path("outputs") / "alerts", "operational_alerts")
+    path = _latest_file(get_output_path("alerts"), "operational_alerts")
     data = _load_json(path)
     return data.get("alerts", []) if isinstance(data, dict) else []
 
@@ -310,9 +310,7 @@ def generate_cost_of_delay_report(days: int = 90) -> dict:
         "top_signal_costs": signal_costs[:100],
     }
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "cost_of_delay"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("cost_of_delay")
 
     ts = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     out_file = output_dir / f"cost_of_delay_{ts}.json"

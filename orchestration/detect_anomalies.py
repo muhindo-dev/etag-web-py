@@ -9,9 +9,10 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from anomaly.detector import run_anomaly_detection
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/anomalies")
+OUTPUT_DIR = get_output_path("anomalies")
 
 
 def _build_parser() -> argparse.ArgumentParser:

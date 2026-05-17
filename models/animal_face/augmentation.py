@@ -38,7 +38,7 @@ except ImportError:
     _ALBU_AVAILABLE = False
 
 # ── Configurable defaults ─────────────────────────────────────────────────
-DEFAULT_N_AUGMENTS = 8       # augmented copies per original image
+DEFAULT_N_AUGMENTS = 15      # augmented copies per original image (increased from 8 for richer dataset)
 TARGET_SIZE = (128, 128)     # resize target before feature extraction
 
 

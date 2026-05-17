@@ -24,15 +24,13 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
-_OUTPUTS = Path("outputs")
-
 
 def _latest_file(directory: str, prefix: str) -> Path | None:
-    folder = _OUTPUTS / directory
+    folder = get_output_path(directory)
     if not folder.exists():
         return None
     files = sorted(folder.glob(f"{prefix}_*.json"), reverse=True)
@@ -268,9 +266,7 @@ def generate_decision_queue(min_priority: float = 30.0, limit: int = 200) -> dic
         "actions": ranked,
     }
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "decision_queue"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("decision_queue")
 
     ts = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     out_file = output_dir / f"decision_queue_{ts}.json"

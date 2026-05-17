@@ -8,8 +8,10 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from features.feature_store import build_all_features
+from features.validation import validate_all
+from config.settings import get_output_path
 
-OUTPUT_DIR = Path("outputs/features")
+OUTPUT_DIR = get_output_path("features")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -27,15 +29,32 @@ def main() -> None:
     run_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
     features = build_all_features(days_back=args.days)
+
+    # Validate all feature sets before saving
+    validations = validate_all(features)
+    for name, vr in validations.items():
+        if not vr.ok:
+            print(f"  [VALIDATION FAIL] {name}: {'; '.join(vr.issues)}")
+        elif vr.warnings:
+            for w in vr.warnings:
+                print(f"  [WARN] {name}: {w}")
+
     saved = []
 
-    for name, df in features.items():
+    for name, result in features.items():
+        if not result.ok:
+            print(f"  {name}: SKIPPED ({result.status}) — {result.reason}")
+            continue
+        vr = validations.get(name)
+        if vr and not vr.ok:
+            print(f"  {name}: SKIPPED (validation failed) — {'; '.join(vr.issues)}")
+            continue
+        df = result.data
         out_path = OUTPUT_DIR / f"{name}_{run_ts}.json"
         df.to_json(out_path, orient="records", date_format="iso", default_handler=str)
         saved.append(str(out_path))
-        print(f"  {name}: {len(df)} rows → {out_path}")
-        if not df.empty:
-            print(f"    Columns: {list(df.columns)}")
+        print(f"  {name}: {result.n_rows} rows → {out_path}")
+        print(f"    Columns: {list(df.columns)}")
 
     manifest = OUTPUT_DIR / f"manifest_{run_ts}.json"
     manifest.write_text(json.dumps({"run_ts": run_ts, "days_back": args.days, "files": saved}, indent=2))

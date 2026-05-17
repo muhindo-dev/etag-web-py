@@ -10,9 +10,10 @@ from datetime import datetime, timezone
 from features.daily_aggregates import build_all_daily_datasets
 from features.farm_aggregates import build_farm_combined_summary
 from features.district_aggregates import build_district_combined_summary
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/datasets")
+OUTPUT_DIR = get_output_path("datasets")
 
 
 def _build_parser() -> argparse.ArgumentParser:

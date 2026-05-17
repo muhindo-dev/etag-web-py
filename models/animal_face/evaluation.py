@@ -257,6 +257,79 @@ def compute_calibration_ece(
     return float(ece)
 
 
+@dataclass
+class HardNegativePair:
+    """A pair of different-animal images with unexpectedly high cosine similarity."""
+    anchor_animal_id: int
+    negative_animal_id: int
+    anchor_image_path: str
+    negative_image_path: str
+    similarity_score: float
+
+    def to_dict(self) -> dict:
+        return {
+            "anchor_animal_id": self.anchor_animal_id,
+            "negative_animal_id": self.negative_animal_id,
+            "anchor_image_path": self.anchor_image_path,
+            "negative_image_path": self.negative_image_path,
+            "similarity_score": round(self.similarity_score, 4),
+        }
+
+
+def find_hard_negatives(
+    embeddings: np.ndarray,
+    labels: np.ndarray,
+    image_paths: list[str],
+    similarity_threshold: float = 0.60,
+    max_per_anchor: int = 5,
+) -> list["HardNegativePair"]:
+    """Find cross-animal image pairs with cosine similarity above threshold.
+
+    These are the hardest cases for the retrieval model — images of different
+    animals that look more similar than the model's discrimination target.
+
+    Parameters
+    ----------
+    embeddings           : (N, D) L2-normalised embeddings
+    labels               : (N,) animal_id per image
+    image_paths          : (N,) file path per image
+    similarity_threshold : pairs with score >= this are "hard" (default: 0.60)
+    max_per_anchor       : cap per anchor image to prevent one animal dominating output
+
+    Returns
+    -------
+    List of HardNegativePair sorted descending by similarity_score
+    """
+    N = embeddings.shape[0]
+    sim_matrix = embeddings @ embeddings.T   # (N, N) cosine similarity
+
+    pairs: list[HardNegativePair] = []
+    per_anchor_count: dict[int, int] = {}
+
+    for i in range(N):
+        anchor_aid = int(labels[i])
+        if per_anchor_count.get(i, 0) >= max_per_anchor:
+            continue
+        for j in range(i + 1, N):
+            neg_aid = int(labels[j])
+            if neg_aid == anchor_aid:
+                continue
+            score = float(sim_matrix[i, j])
+            if score >= similarity_threshold:
+                if per_anchor_count.get(i, 0) < max_per_anchor:
+                    pairs.append(HardNegativePair(
+                        anchor_animal_id=anchor_aid,
+                        negative_animal_id=neg_aid,
+                        anchor_image_path=image_paths[i],
+                        negative_image_path=image_paths[j],
+                        similarity_score=score,
+                    ))
+                    per_anchor_count[i] = per_anchor_count.get(i, 0) + 1
+
+    pairs.sort(key=lambda p: p.similarity_score, reverse=True)
+    return pairs
+
+
 def _compute_auroc(
     same_animal_scores: np.ndarray,
     diff_animal_scores: np.ndarray,

@@ -108,14 +108,12 @@ class EmbeddingRetriever:
         index.add(gallery.astype(np.float32))
         self._faiss_index = index
 
-    def _faiss_scores(self, query: np.ndarray, gallery: np.ndarray, k: int) -> np.ndarray:
+    def _faiss_scores(self, query: np.ndarray, gallery: np.ndarray, index) -> np.ndarray:
         """Return full per-gallery-vector scores using FAISS or numpy fallback."""
-        if _FAISS_AVAILABLE and self._faiss_index is not None:
+        if _FAISS_AVAILABLE and index is not None:
             q = query.reshape(1, -1).astype(np.float32)
-            # Retrieve all N (gallery size) scores
             n = gallery.shape[0]
-            scores_k, indices_k = self._faiss_index.search(q, n)
-            # Re-order back to gallery order
+            scores_k, indices_k = index.search(q, n)
             full_scores = np.zeros(n, dtype=np.float32)
             full_scores[indices_k[0]] = scores_k[0]
             return full_scores
@@ -152,13 +150,21 @@ class EmbeddingRetriever:
         labels = store.labels_array()          # (N,)
         paths = store.image_paths()
 
-        # Build/rebuild FAISS index if gallery changed (simple size check)
-        if self._faiss_index is None or (
-            _FAISS_AVAILABLE and self._faiss_index.ntotal != gallery.shape[0]
+        # Prefer the store's prebuilt FAISS index (loaded from disk, no rebuild cost).
+        # Fall back to the retriever's own index (built lazily from gallery matrix).
+        store_index = store.faiss_index   # may be None when faiss unavailable
+        if store_index is not None and (
+            not hasattr(store_index, "ntotal") or store_index.ntotal == gallery.shape[0]
         ):
-            self._build_faiss_index(gallery)
+            active_index = store_index
+        else:
+            if self._faiss_index is None or (
+                _FAISS_AVAILABLE and self._faiss_index.ntotal != gallery.shape[0]
+            ):
+                self._build_faiss_index(gallery)
+            active_index = self._faiss_index
 
-        scores = self._faiss_scores(query, gallery, k)
+        scores = self._faiss_scores(query, gallery, active_index)
 
         # Per-animal max-pooling aggregation
         unique_animals = store.animal_ids

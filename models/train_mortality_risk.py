@@ -18,9 +18,10 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/models")
+OUTPUT_DIR = get_output_path("models")
 
 
 @dataclass
@@ -79,6 +80,11 @@ def _fetch_farms(anchor: date) -> pd.DataFrame:
 
 
 def _fetch_event_proxies(since: str) -> pd.DataFrame:
+    # cause_of_slaughter added by migration 2026_05_15_100002.
+    # When the column exists: only disease_culling/injury/natural_death count as
+    # true mortality; intentional sales are excluded.
+    # When the column is missing (pre-migration): fall back to raw slaughter count
+    # with a disclaimer note.
     query = text(
         """
         SELECT
@@ -87,15 +93,51 @@ def _fetch_event_proxies(since: str) -> pd.DataFrame:
           SUM(CASE WHEN type = 'Treatment' THEN 1 ELSE 0 END) AS treatment_events,
           SUM(CASE WHEN type = 'Batch Treatment' THEN 1 ELSE 0 END) AS batch_treatment_events,
           SUM(CASE WHEN type = 'Abortion' THEN 1 ELSE 0 END) AS abortion_events,
+          -- All slaughter events (raw, potentially contaminated by sales)
           SUM(CASE WHEN type = 'Slaughter' THEN 1 ELSE 0 END) AS slaughter_events,
+          -- True mortality: excludes intentional commercial sales
+          SUM(CASE
+                WHEN type = 'Slaughter'
+                 AND COALESCE(cause_of_slaughter, 'unknown')
+                     IN ('disease_culling', 'injury', 'natural_death')
+                THEN 1 ELSE 0
+              END) AS true_mortality_events,
+          -- Commercial sales (not mortality)
+          SUM(CASE
+                WHEN type = 'Slaughter'
+                 AND cause_of_slaughter = 'sale'
+                THEN 1 ELSE 0
+              END) AS sale_events,
           MAX(DATE(created_at)) AS last_event_date
         FROM events
         WHERE created_at >= :since
         GROUP BY farm_id
         """
     )
-    with get_session() as session:
-        return pd.DataFrame(session.execute(query, {"since": since}).mappings().all())
+    try:
+        with get_session() as session:
+            return pd.DataFrame(session.execute(query, {"since": since}).mappings().all())
+    except Exception:
+        # cause_of_slaughter column may not exist yet — fall back to query without it
+        fallback = text(
+            """
+            SELECT
+              farm_id,
+              COUNT(*) AS events_total,
+              SUM(CASE WHEN type = 'Treatment' THEN 1 ELSE 0 END) AS treatment_events,
+              SUM(CASE WHEN type = 'Batch Treatment' THEN 1 ELSE 0 END) AS batch_treatment_events,
+              SUM(CASE WHEN type = 'Abortion' THEN 1 ELSE 0 END) AS abortion_events,
+              SUM(CASE WHEN type = 'Slaughter' THEN 1 ELSE 0 END) AS slaughter_events,
+              0 AS true_mortality_events,
+              0 AS sale_events,
+              MAX(DATE(created_at)) AS last_event_date
+            FROM events
+            WHERE created_at >= :since
+            GROUP BY farm_id
+            """
+        )
+        with get_session() as session:
+            return pd.DataFrame(session.execute(fallback, {"since": since}).mappings().all())
 
 
 def _latest_disease_risk() -> pd.DataFrame:
@@ -149,23 +191,39 @@ def run_mortality_risk_scoring(days_back: int = 180) -> MortalityRiskReport:
 
     for col in [
         "animals_count", "avg_animal_age_years", "events_total", "treatment_events",
-        "batch_treatment_events", "abortion_events", "slaughter_events", "disease_risk_probability",
+        "batch_treatment_events", "abortion_events", "slaughter_events",
+        "true_mortality_events", "sale_events", "disease_risk_probability",
     ]:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
+        else:
+            df[col] = 0.0
 
     df["events_total_safe"] = df["events_total"].replace(0, 1)
     herd_size = df["animals_count"].replace(0, 1)
     df["treatment_rate"] = (df["treatment_events"] + df["batch_treatment_events"]) / df["events_total_safe"]
     df["abortion_rate"] = df["abortion_events"] / df["events_total_safe"]
-    df["slaughter_rate"] = df["slaughter_events"] / herd_size
+
+    # Corrected mortality signals — exclude commercial sales
+    # unexpected_disposal_rate: only disease_culling, injury, natural_death / herd_size
+    has_cause_data = df["true_mortality_events"].sum() > 0 or df["sale_events"].sum() > 0
+    if has_cause_data:
+        # Post-migration: accurate unexpected disposal rate
+        df["unexpected_disposal_rate"] = df["true_mortality_events"] / herd_size
+        df["slaughter_rate"] = df["true_mortality_events"] / herd_size   # alias for downstream
+    else:
+        # Pre-migration fallback: raw slaughter rate (contaminated — wider CI expected)
+        df["slaughter_rate"] = df["slaughter_events"] / herd_size
+        df["unexpected_disposal_rate"] = df["slaughter_rate"]
+
     df["age_pressure"] = np.log1p(df["avg_animal_age_years"].clip(lower=0.0))
 
     df["last_event_date"] = pd.to_datetime(df["last_event_date"], errors="coerce")
     df["inactivity_days"] = (pd.Timestamp(anchor) - df["last_event_date"]).dt.days.fillna(days_back).clip(lower=0, upper=days_back)
     df["activity_flag"] = (df["events_total"] > 0).astype(float)
 
-    df["n_slaughter"] = _rank_norm(df["slaughter_rate"])
+    df["n_unexpected_disposal"] = _rank_norm(df["unexpected_disposal_rate"])
+    df["n_slaughter"] = df["n_unexpected_disposal"]   # alias for notes/output compat
     df["n_abortion"] = _rank_norm(df["abortion_rate"])
     df["n_treatment"] = _rank_norm(df["treatment_rate"])
     df["n_age"] = _rank_norm(df["age_pressure"])
@@ -173,7 +231,7 @@ def run_mortality_risk_scoring(days_back: int = 180) -> MortalityRiskReport:
     df["n_disease"] = _rank_norm(df["disease_risk_probability"])
 
     df["risk_score"] = (
-        0.28 * df["n_slaughter"]
+        0.28 * df["n_unexpected_disposal"]   # true mortality signal (not contaminated by sales)
         + 0.22 * df["n_abortion"]
         + 0.18 * df["n_treatment"]
         + 0.14 * df["n_disease"]
@@ -196,8 +254,8 @@ def run_mortality_risk_scoring(days_back: int = 180) -> MortalityRiskReport:
 
     def _notes(row: pd.Series) -> str:
         reasons = []
-        if row["n_slaughter"] >= 0.85:
-            reasons.append("elevated slaughter/culling activity")
+        if row["n_unexpected_disposal"] >= 0.85:
+            reasons.append("elevated unexpected disposal (disease culling / injury / natural death)")
         if row["n_abortion"] >= 0.85:
             reasons.append("high abortion signal")
         if row["n_treatment"] >= 0.85:
@@ -219,7 +277,7 @@ def run_mortality_risk_scoring(days_back: int = 180) -> MortalityRiskReport:
             risk_score=round(float(row["risk_score"]), 4),
             risk_probability=round(float(row["risk_probability"]), 4),
             risk_level=str(row["risk_level"]),
-            slaughter_rate=round(float(row["slaughter_rate"]), 4),
+            slaughter_rate=round(float(row["unexpected_disposal_rate"]), 4),
             abortion_rate=round(float(row["abortion_rate"]), 4),
             treatment_rate=round(float(row["treatment_rate"]), 4),
             avg_animal_age_years=round(float(row["avg_animal_age_years"]), 2),
@@ -238,11 +296,13 @@ def run_mortality_risk_scoring(days_back: int = 180) -> MortalityRiskReport:
         medium_risk_farms=int((ranked["risk_level"] == "medium").sum()),
         low_risk_farms=int((ranked["risk_level"] == "low").sum()),
         anchor_date=anchor.isoformat(),
-        model_version="mortality-risk-v0.1",
+        model_version="mortality-risk-v0.2",
         assumptions=[
-            "No dedicated mortality table exists in live schema; risk is proxy-based.",
-            "Slaughter events are treated as culling-pressure signal, not confirmed mortality.",
-            "Abortion and treatment intensity are treated as herd stress indicators.",
+            "unexpected_disposal_rate uses only disease_culling/injury/natural_death slaughter causes.",
+            "Intentional commercial sales (cause_of_slaughter='sale') are EXCLUDED from mortality signal.",
+            "Pre-migration farms (cause_of_slaughter=NULL/'unknown') use raw slaughter as fallback.",
+            "Abortion and treatment intensity are herd stress indicators, not confirmed mortality.",
+            "For supervised mortality model, see label_pipeline.get_mortality_labels() after 90 days.",
         ],
         top_risks=top,
     )

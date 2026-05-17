@@ -20,7 +20,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
@@ -304,9 +304,7 @@ def generate_financial_report(days=90, include_forecast=True, farm_id=None):
     if include_forecast:
         report["forecast_30_days"] = forecast
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "financial"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("financial")
 
     timestamp = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     output_file = output_dir / f"financial_report_{timestamp}.json"

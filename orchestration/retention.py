@@ -9,8 +9,10 @@ import re
 from typing import Any
 
 
-OUTPUT_ROOT = Path("outputs")
-ORCHESTRATION_DIR = OUTPUT_ROOT / "orchestration"
+from config.settings import get_output_path
+
+OUTPUT_ROOT = get_output_path()          # resolves to .../outputs/
+ORCHESTRATION_DIR = get_output_path("orchestration")
 TIMESTAMP_RE = re.compile(r"^(?P<prefix>.+)_(?P<timestamp>\d{8}T\d{6}Z)$")
 
 DEFAULT_KEEP_RULES: dict[str, int] = {

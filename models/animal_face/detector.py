@@ -1,6 +1,6 @@
 """YOLOv8 face detector for animal face detection.
 
-Downloads pretrained YOLOv8n model (nano variant) on first use.
+Downloads pretrained YOLOv8s model (small variant) on first use.
 For animal face detection, we use a general face detection model as a
 baseline; fine-tuning on animal-specific faces would improve accuracy further.
 
@@ -23,15 +23,21 @@ except ImportError:
     ULTRALYTICS_AVAILABLE = False
 
 
+_FALLBACK_CONF_THRESHOLD = 0.4  # if max detection confidence is below this, use full image
+
+
 class YOLOv8FaceDetector:
-    """YOLOv8-nano face detector.
-    
+    """YOLOv8-small face detector.
+
     Detects faces in images and returns cropped face images.
-    Uses pretrained YOLOv8n on COCO (general detector; works reasonably
+    Uses pretrained YOLOv8s on COCO (general detector; works reasonably
     for animal faces due to similar face geometry to humans).
+
+    When no detection passes `_FALLBACK_CONF_THRESHOLD`, the full image is
+    returned as a single crop so downstream extraction never silently fails.
     """
 
-    def __init__(self, model_size: str = "n", conf_threshold: float = 0.5):
+    def __init__(self, model_size: str = "s", conf_threshold: float = 0.5):
         """
         Parameters
         ----------
@@ -112,6 +118,19 @@ class YOLOv8FaceDetector:
             except Exception as e:  # noqa: BLE001
                 warnings.warn(f"Failed to crop face at ({x1},{y1},{x2},{y2}): {e}")
 
+        # Fallback: no usable detection → use full image as the crop
+        max_conf = max((d["confidence"] for d in detections), default=0.0)
+        if not face_crops or max_conf < _FALLBACK_CONF_THRESHOLD:
+            full_crop = image if isinstance(image, Image.Image) else Image.fromarray(image_np)
+            face_crops = [full_crop]
+            detections = [{
+                "x": 0, "y": 0,
+                "w": full_crop.width, "h": full_crop.height,
+                "confidence": max_conf,
+                "class": "full_image_fallback",
+                "class_id": -1,
+            }]
+
         return face_crops, detections
 
     def detect_and_align(
@@ -189,6 +208,6 @@ class SimpleMultiScaleFaceDetector:
 def get_detector() -> YOLOv8FaceDetector | SimpleMultiScaleFaceDetector:
     """Get the best available face detector."""
     if ULTRALYTICS_AVAILABLE:
-        return YOLOv8FaceDetector(model_size="n")
+        return YOLOv8FaceDetector(model_size="s")
     else:
         return SimpleMultiScaleFaceDetector()

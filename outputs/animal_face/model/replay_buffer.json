@@ -1,5 +1,6 @@
 {
   "max_per_animal": 25,
+  "max_hard_negatives": 200,
   "buffer": {
     "15783": [
       {
@@ -697,6 +698,41 @@
         "verified": true,
         "feedback_source": "training",
         "added_at": "2026-05-03T14:01:43.393612"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308547418_956000011636171-m.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553418"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308550610_956000011636171-5.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553421"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553424"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308555337_956000011636171-2.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553426"
+      },
+      {
+        "animal_id": 15765,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308557847_956000011636171-1.JPG",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553429"
       }
     ],
     "23743": [
@@ -792,7 +828,2410 @@
         "verified": true,
         "feedback_source": "training",
         "added_at": "2026-05-03T16:08:59.879501"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553372"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553380"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553384"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553388"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084253388576_ulits-logo.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553391"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084802883645_tin-1001847826.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553393"
+      },
+      {
+        "animal_id": 11755,
+        "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T20:36:35.553396"
+      }
+    ],
+    "1": [
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-2/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "user_correct",
+        "added_at": "2026-05-15T07:35:05.591077"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975549"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/1/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975573"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/1/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975582"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503719"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/1/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503739"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/1/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503748"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810066"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/1/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810083"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/1/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810092"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660281"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/1/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660296"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/1/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660305"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052663"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/1/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052682"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/1/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052691"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564796"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/1/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564812"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/1/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564821"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246659"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246681"
+      },
+      {
+        "animal_id": 1,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246690"
+      }
+    ],
+    "2": [
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/2/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975588"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/2/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975598"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/2/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975604"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/2/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503754"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/2/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503763"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/2/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503769"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/2/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810098"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/2/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810106"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/2/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810112"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/2/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660311"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/2/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660323"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/2/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660329"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/2/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052698"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/2/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052705"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/2/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052711"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/2/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564828"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/2/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564834"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/2/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564841"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246697"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246703"
+      },
+      {
+        "animal_id": 2,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246709"
+      }
+    ],
+    "3": [
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/3/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975609"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/3/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975615"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/3/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975621"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/3/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503775"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/3/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503781"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/3/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503787"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/3/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810118"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/3/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810124"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/3/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810130"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/3/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660335"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/3/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660341"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/3/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660347"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/3/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052717"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/3/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052723"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/3/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052729"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/3/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564847"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/3/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564853"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/3/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564859"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246716"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246722"
+      },
+      {
+        "animal_id": 3,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246728"
+      }
+    ],
+    "4": [
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/4/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975626"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/4/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975632"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/4/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975638"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/4/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503793"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/4/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503799"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/4/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503805"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/4/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810135"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/4/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810142"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/4/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810148"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/4/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660353"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/4/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660366"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/4/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660371"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/4/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052734"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/4/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052742"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/4/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052748"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/4/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564865"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/4/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564872"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/4/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564878"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246734"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246741"
+      },
+      {
+        "animal_id": 4,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246747"
+      }
+    ],
+    "5": [
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/5/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975643"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/5/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975649"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-5/animal_face_data0/5/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:36:44.975654"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/5/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503811"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/5/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503816"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-6/animal_face_data0/5/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:37:09.503822"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/5/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810154"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/5/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810160"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-7/animal_face_data0/5/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:40:20.810165"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/5/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660379"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/5/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660388"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-8/animal_face_data0/5/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:41:34.660394"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/5/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052754"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/5/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052760"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-9/animal_face_data0/5/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:43:46.052765"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/5/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564884"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/5/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564890"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-10/animal_face_data0/5/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T07:53:07.564896"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246753"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246759"
+      },
+      {
+        "animal_id": 5,
+        "image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png",
+        "verified": true,
+        "feedback_source": "training",
+        "added_at": "2026-05-15T08:10:52.246764"
       }
     ]
-  }
+  },
+  "hard_negatives": [
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png",
+      "similarity_score": 1.0,
+      "recorded_at": "2026-05-15T08:11:51.641642"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.9999999403953552,
+      "recorded_at": "2026-05-15T08:11:51.641646"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:11:51.641650"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:11:51.641653"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:11:51.641657"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:11:51.641661"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "similarity_score": 0.9952122569084167,
+      "recorded_at": "2026-05-15T08:11:51.641664"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "similarity_score": 0.9952122569084167,
+      "recorded_at": "2026-05-15T08:11:51.641668"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9952122569084167,
+      "recorded_at": "2026-05-15T08:11:51.641672"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9952122569084167,
+      "recorded_at": "2026-05-15T08:11:51.641675"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "similarity_score": 0.995212197303772,
+      "recorded_at": "2026-05-15T08:11:51.641679"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "similarity_score": 0.9944875836372375,
+      "recorded_at": "2026-05-15T08:11:51.641682"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9944875836372375,
+      "recorded_at": "2026-05-15T08:11:51.641686"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "similarity_score": 0.9944875836372375,
+      "recorded_at": "2026-05-15T08:11:51.641689"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9944875836372375,
+      "recorded_at": "2026-05-15T08:11:51.641693"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9944875836372375,
+      "recorded_at": "2026-05-15T08:11:51.641697"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9944875836372375,
+      "recorded_at": "2026-05-15T08:11:51.641700"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "similarity_score": 0.9890199899673462,
+      "recorded_at": "2026-05-15T08:11:51.641704"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "similarity_score": 0.9890199899673462,
+      "recorded_at": "2026-05-15T08:11:51.641708"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9890199899673462,
+      "recorded_at": "2026-05-15T08:11:51.641711"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9890199899673462,
+      "recorded_at": "2026-05-15T08:11:51.641715"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "similarity_score": 0.9890198707580566,
+      "recorded_at": "2026-05-15T08:11:51.641719"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png",
+      "similarity_score": 0.9649198055267334,
+      "recorded_at": "2026-05-15T08:11:51.641722"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png",
+      "similarity_score": 0.9649198055267334,
+      "recorded_at": "2026-05-15T08:11:51.641726"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png",
+      "similarity_score": 0.9357653856277466,
+      "recorded_at": "2026-05-15T08:11:51.641729"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.9357653856277466,
+      "recorded_at": "2026-05-15T08:11:51.641733"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png",
+      "similarity_score": 0.8148255348205566,
+      "recorded_at": "2026-05-15T08:11:51.641737"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.8148255348205566,
+      "recorded_at": "2026-05-15T08:11:51.641740"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7973430156707764,
+      "recorded_at": "2026-05-15T08:11:51.641745"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7973430156707764,
+      "recorded_at": "2026-05-15T08:11:51.641749"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7973430156707764,
+      "recorded_at": "2026-05-15T08:11:51.641753"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7973430156707764,
+      "recorded_at": "2026-05-15T08:11:51.641756"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7931404709815979,
+      "recorded_at": "2026-05-15T08:11:51.641760"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7931404709815979,
+      "recorded_at": "2026-05-15T08:11:51.641763"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7931404709815979,
+      "recorded_at": "2026-05-15T08:11:51.641767"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7931404709815979,
+      "recorded_at": "2026-05-15T08:11:51.641772"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7898784279823303,
+      "recorded_at": "2026-05-15T08:11:51.641776"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7898784279823303,
+      "recorded_at": "2026-05-15T08:11:51.641780"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7898784279823303,
+      "recorded_at": "2026-05-15T08:11:51.641783"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7898784279823303,
+      "recorded_at": "2026-05-15T08:11:51.641786"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "similarity_score": 1.0000001192092896,
+      "recorded_at": "2026-05-15T08:12:41.623244"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "similarity_score": 1.0000001192092896,
+      "recorded_at": "2026-05-15T08:12:41.623265"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 1.0,
+      "recorded_at": "2026-05-15T08:12:41.623270"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:12:41.623274"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:12:41.623278"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:12:41.623282"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:12:41.623286"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:12:41.623289"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:12:41.623294"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T08:12:41.623298"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png",
+      "similarity_score": 0.9999997019767761,
+      "recorded_at": "2026-05-15T08:12:41.623302"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "similarity_score": 0.9947400093078613,
+      "recorded_at": "2026-05-15T08:12:41.623307"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "similarity_score": 0.9947400093078613,
+      "recorded_at": "2026-05-15T08:12:41.623311"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9947400093078613,
+      "recorded_at": "2026-05-15T08:12:41.623314"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9947400093078613,
+      "recorded_at": "2026-05-15T08:12:41.623318"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "similarity_score": 0.9947399497032166,
+      "recorded_at": "2026-05-15T08:12:41.623322"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "similarity_score": 0.9939337968826294,
+      "recorded_at": "2026-05-15T08:12:41.623327"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9939337968826294,
+      "recorded_at": "2026-05-15T08:12:41.623331"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "similarity_score": 0.9939337968826294,
+      "recorded_at": "2026-05-15T08:12:41.623335"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9939337968826294,
+      "recorded_at": "2026-05-15T08:12:41.623338"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "similarity_score": 0.9939337968826294,
+      "recorded_at": "2026-05-15T08:12:41.623342"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9939337968826294,
+      "recorded_at": "2026-05-15T08:12:41.623346"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "similarity_score": 0.988010823726654,
+      "recorded_at": "2026-05-15T08:12:41.623351"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "similarity_score": 0.9880107641220093,
+      "recorded_at": "2026-05-15T08:12:41.623355"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 2,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "similarity_score": 0.9880107641220093,
+      "recorded_at": "2026-05-15T08:12:41.623359"
+    },
+    {
+      "anchor_animal_id": 1,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/1/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9880107641220093,
+      "recorded_at": "2026-05-15T08:12:41.623363"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 3,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "similarity_score": 0.9880107641220093,
+      "recorded_at": "2026-05-15T08:12:41.623366"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png",
+      "similarity_score": 0.9602912068367004,
+      "recorded_at": "2026-05-15T08:12:41.623372"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png",
+      "similarity_score": 0.9602912068367004,
+      "recorded_at": "2026-05-15T08:12:41.623375"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_1.png",
+      "similarity_score": 0.9267587065696716,
+      "recorded_at": "2026-05-15T08:12:41.623379"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.9267587065696716,
+      "recorded_at": "2026-05-15T08:12:41.623382"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_2.png",
+      "similarity_score": 0.7902432680130005,
+      "recorded_at": "2026-05-15T08:12:41.623386"
+    },
+    {
+      "anchor_animal_id": 4,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7902432680130005,
+      "recorded_at": "2026-05-15T08:12:41.623390"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7791333794593811,
+      "recorded_at": "2026-05-15T08:12:41.623393"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7791333794593811,
+      "recorded_at": "2026-05-15T08:12:41.623397"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7791333794593811,
+      "recorded_at": "2026-05-15T08:12:41.623401"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_1.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7791333794593811,
+      "recorded_at": "2026-05-15T08:12:41.623407"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7779017090797424,
+      "recorded_at": "2026-05-15T08:12:41.623411"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7779017090797424,
+      "recorded_at": "2026-05-15T08:12:41.623414"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7779017090797424,
+      "recorded_at": "2026-05-15T08:12:41.623418"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_2.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7779017090797424,
+      "recorded_at": "2026-05-15T08:12:41.623421"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7683591842651367,
+      "recorded_at": "2026-05-15T08:12:41.623425"
+    },
+    {
+      "anchor_animal_id": 2,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/2/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7683591842651367,
+      "recorded_at": "2026-05-15T08:12:41.623429"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 4,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/4/img_0.png",
+      "similarity_score": 0.7683591842651367,
+      "recorded_at": "2026-05-15T08:12:41.623434"
+    },
+    {
+      "anchor_animal_id": 3,
+      "negative_animal_id": 5,
+      "anchor_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/3/img_0.png",
+      "negative_image_path": "/private/var/folders/dd/fj3ldnn14g7275gwv54_7slc0000gn/T/pytest-of-mac/pytest-11/animal_face_data0/5/img_0.png",
+      "similarity_score": 0.7683591842651367,
+      "recorded_at": "2026-05-15T08:12:41.623438"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 1.0000001192092896,
+      "recorded_at": "2026-05-15T20:36:35.545437"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 1.0000001192092896,
+      "recorded_at": "2026-05-15T20:36:35.545448"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9999999403953552,
+      "recorded_at": "2026-05-15T20:36:35.545454"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T20:36:35.545459"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T20:36:35.545464"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9997197389602661,
+      "recorded_at": "2026-05-15T20:36:35.545468"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9997197389602661,
+      "recorded_at": "2026-05-15T20:36:35.545473"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9997197389602661,
+      "recorded_at": "2026-05-15T20:36:35.545477"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9995930790901184,
+      "recorded_at": "2026-05-15T20:36:35.545482"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9995930790901184,
+      "recorded_at": "2026-05-15T20:36:35.545486"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9995023608207703,
+      "recorded_at": "2026-05-15T20:36:35.545490"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9995023608207703,
+      "recorded_at": "2026-05-15T20:36:35.545495"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9994872808456421,
+      "recorded_at": "2026-05-15T20:36:35.545500"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9994872808456421,
+      "recorded_at": "2026-05-15T20:36:35.545504"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9994872808456421,
+      "recorded_at": "2026-05-15T20:36:35.545509"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.999456524848938,
+      "recorded_at": "2026-05-15T20:36:35.545513"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.999456524848938,
+      "recorded_at": "2026-05-15T20:36:35.545518"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.999456524848938,
+      "recorded_at": "2026-05-15T20:36:35.545522"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9991422295570374,
+      "recorded_at": "2026-05-15T20:36:35.545527"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9991422295570374,
+      "recorded_at": "2026-05-15T20:36:35.545531"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.9518817663192749,
+      "recorded_at": "2026-05-15T20:36:35.545536"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.9163106083869934,
+      "recorded_at": "2026-05-15T20:36:35.545540"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.8986373543739319,
+      "recorded_at": "2026-05-15T20:36:35.545545"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.8829640746116638,
+      "recorded_at": "2026-05-15T20:36:35.545549"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15812,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "similarity_score": 0.8821864128112793,
+      "recorded_at": "2026-05-15T20:36:35.545554"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.8630309104919434,
+      "recorded_at": "2026-05-15T20:36:35.545558"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.8613135814666748,
+      "recorded_at": "2026-05-15T20:36:35.545562"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.860332727432251,
+      "recorded_at": "2026-05-15T20:36:35.545567"
+    },
+    {
+      "anchor_animal_id": 15765,
+      "negative_animal_id": 15812,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "similarity_score": 0.848564624786377,
+      "recorded_at": "2026-05-15T20:36:35.545571"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.8411861062049866,
+      "recorded_at": "2026-05-15T20:36:35.545576"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.8255918025970459,
+      "recorded_at": "2026-05-15T20:36:35.545580"
+    },
+    {
+      "anchor_animal_id": 15765,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.8193001747131348,
+      "recorded_at": "2026-05-15T20:36:35.545584"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.8140628933906555,
+      "recorded_at": "2026-05-15T20:36:35.545589"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.8106386065483093,
+      "recorded_at": "2026-05-15T20:36:35.545593"
+    },
+    {
+      "anchor_animal_id": 15765,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.8023541569709778,
+      "recorded_at": "2026-05-15T20:36:35.545598"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.7824687957763672,
+      "recorded_at": "2026-05-15T20:36:35.545602"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.7599109411239624,
+      "recorded_at": "2026-05-15T20:36:35.545606"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.7587144374847412,
+      "recorded_at": "2026-05-15T20:36:35.545611"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15812,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "similarity_score": 0.7214962840080261,
+      "recorded_at": "2026-05-15T20:36:35.545615"
+    },
+    {
+      "anchor_animal_id": 15765,
+      "negative_animal_id": 15811,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+      "similarity_score": 0.7132664322853088,
+      "recorded_at": "2026-05-15T20:36:35.545619"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.7047776579856873,
+      "recorded_at": "2026-05-15T20:36:35.545624"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.6983258724212646,
+      "recorded_at": "2026-05-15T20:36:35.545628"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.6864553093910217,
+      "recorded_at": "2026-05-15T20:36:35.545632"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.6679186820983887,
+      "recorded_at": "2026-05-15T20:36:35.545637"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720510240_956000011636573-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.6582667231559753,
+      "recorded_at": "2026-05-15T20:36:35.545641"
+    },
+    {
+      "anchor_animal_id": 15765,
+      "negative_animal_id": 15811,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+      "similarity_score": 0.6301519274711609,
+      "recorded_at": "2026-05-15T20:36:35.545645"
+    },
+    {
+      "anchor_animal_id": 15811,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720515672_956000011636573-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.6247125864028931,
+      "recorded_at": "2026-05-15T20:36:35.545650"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720601339_956000011636985-3.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721156180_956000011636893-5.JPG",
+      "similarity_score": 0.620288610458374,
+      "recorded_at": "2026-05-15T20:36:35.545654"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15838,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721160428_956000011636893-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15838/remote_20260502093721248462_956000011637191-2.JPG",
+      "similarity_score": 0.6178565621376038,
+      "recorded_at": "2026-05-15T20:36:35.545658"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 1.000000238418579,
+      "recorded_at": "2026-05-15T21:10:41.306892"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 1.0,
+      "recorded_at": "2026-05-15T21:10:41.306911"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9999997615814209,
+      "recorded_at": "2026-05-15T21:10:41.306919"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9999995231628418,
+      "recorded_at": "2026-05-15T21:10:41.306926"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9999995231628418,
+      "recorded_at": "2026-05-15T21:10:41.306932"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9998290538787842,
+      "recorded_at": "2026-05-15T21:10:41.306937"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9998290538787842,
+      "recorded_at": "2026-05-15T21:10:41.306943"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9998290538787842,
+      "recorded_at": "2026-05-15T21:10:41.306949"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9997628927230835,
+      "recorded_at": "2026-05-15T21:10:41.306954"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9997628927230835,
+      "recorded_at": "2026-05-15T21:10:41.306960"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9997628927230835,
+      "recorded_at": "2026-05-15T21:10:41.306966"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9996106624603271,
+      "recorded_at": "2026-05-15T21:10:41.306972"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9996106624603271,
+      "recorded_at": "2026-05-15T21:10:41.306978"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9989927411079407,
+      "recorded_at": "2026-05-15T21:10:41.306984"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9989927411079407,
+      "recorded_at": "2026-05-15T21:10:41.306990"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.998657763004303,
+      "recorded_at": "2026-05-15T21:10:41.306995"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.998657763004303,
+      "recorded_at": "2026-05-15T21:10:41.307001"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.998657763004303,
+      "recorded_at": "2026-05-15T21:10:41.307007"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9983769655227661,
+      "recorded_at": "2026-05-15T21:10:41.307013"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9983769655227661,
+      "recorded_at": "2026-05-15T21:10:41.307019"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.7915276288986206,
+      "recorded_at": "2026-05-15T21:10:41.307026"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.7480528354644775,
+      "recorded_at": "2026-05-15T21:10:41.307032"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.7447696328163147,
+      "recorded_at": "2026-05-15T21:10:41.307038"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.7396597266197205,
+      "recorded_at": "2026-05-15T21:10:41.307043"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.7378196716308594,
+      "recorded_at": "2026-05-15T21:10:41.307049"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.728052020072937,
+      "recorded_at": "2026-05-15T21:10:41.307055"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.7260767817497253,
+      "recorded_at": "2026-05-15T21:10:41.307061"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.6939818859100342,
+      "recorded_at": "2026-05-15T21:10:41.307066"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.6788786053657532,
+      "recorded_at": "2026-05-15T21:10:41.307072"
+    },
+    {
+      "anchor_animal_id": 15810,
+      "negative_animal_id": 15811,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15810/remote_20260502093720413466_956000011635392-3.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720506359_956000011636573-5.JPG",
+      "similarity_score": 0.6542695760726929,
+      "recorded_at": "2026-05-15T21:10:41.307078"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.638934314250946,
+      "recorded_at": "2026-05-15T21:10:41.307084"
+    },
+    {
+      "anchor_animal_id": 15765,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.6269940733909607,
+      "recorded_at": "2026-05-15T21:10:41.307089"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.6259120106697083,
+      "recorded_at": "2026-05-15T21:10:41.307095"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 1.0000004768371582,
+      "recorded_at": "2026-05-15T21:15:05.028457"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T21:15:05.028480"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9999998807907104,
+      "recorded_at": "2026-05-15T21:15:05.028490"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9999998211860657,
+      "recorded_at": "2026-05-15T21:15:05.028496"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9999997019767761,
+      "recorded_at": "2026-05-15T21:15:05.028502"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9998160004615784,
+      "recorded_at": "2026-05-15T21:15:05.028508"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9998160004615784,
+      "recorded_at": "2026-05-15T21:15:05.028514"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9998160004615784,
+      "recorded_at": "2026-05-15T21:15:05.028520"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9997588396072388,
+      "recorded_at": "2026-05-15T21:15:05.028526"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9997588396072388,
+      "recorded_at": "2026-05-15T21:15:05.028531"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9997588396072388,
+      "recorded_at": "2026-05-15T21:15:05.028537"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9996214509010315,
+      "recorded_at": "2026-05-15T21:15:05.028543"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9996214509010315,
+      "recorded_at": "2026-05-15T21:15:05.028549"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458799_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9989768862724304,
+      "recorded_at": "2026-05-15T21:15:05.028554"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702806_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.png",
+      "similarity_score": 0.9989768862724304,
+      "recorded_at": "2026-05-15T21:15:05.028560"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817458509_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9986495971679688,
+      "recorded_at": "2026-05-15T21:15:05.028566"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048702491_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "similarity_score": 0.9986495971679688,
+      "recorded_at": "2026-05-15T21:15:05.028572"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084825511604_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9986495971679688,
+      "recorded_at": "2026-05-15T21:15:05.028577"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817457696_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/extra_20260503140048703345_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "similarity_score": 0.9984109401702881,
+      "recorded_at": "2026-05-15T21:15:05.028584"
+    },
+    {
+      "anchor_animal_id": 11755,
+      "negative_animal_id": 15765,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/extra_20260502084817459165_ChatGPT_Image_Apr_29_2026_01_32_22_AM.png",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/main_20260503140041835664_ChatGPT_Image_Apr_29_2026_01_32_22_AM_1_1.jpg",
+      "similarity_score": 0.9984109401702881,
+      "recorded_at": "2026-05-15T21:15:05.028590"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.789665162563324,
+      "recorded_at": "2026-05-15T21:15:05.028596"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.7460828423500061,
+      "recorded_at": "2026-05-15T21:15:05.028601"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.7434661388397217,
+      "recorded_at": "2026-05-15T21:15:05.028607"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.7411870360374451,
+      "recorded_at": "2026-05-15T21:15:05.028613"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721339212_956000011636302-5.JPG",
+      "similarity_score": 0.7392653822898865,
+      "recorded_at": "2026-05-15T21:15:05.028619"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.7309133410453796,
+      "recorded_at": "2026-05-15T21:15:05.028624"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.7245423197746277,
+      "recorded_at": "2026-05-15T21:15:05.028630"
+    },
+    {
+      "anchor_animal_id": 15822,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.6946840882301331,
+      "recorded_at": "2026-05-15T21:15:05.028636"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15836,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "similarity_score": 0.6771058440208435,
+      "recorded_at": "2026-05-15T21:15:05.028642"
+    },
+    {
+      "anchor_animal_id": 15810,
+      "negative_animal_id": 15811,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15810/remote_20260502093720413466_956000011635392-3.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15811/remote_20260502093720506359_956000011636573-5.JPG",
+      "similarity_score": 0.6479554176330566,
+      "recorded_at": "2026-05-15T21:15:05.028647"
+    },
+    {
+      "anchor_animal_id": 15812,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15812/remote_20260502093720595275_956000011636985-5.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721344423_956000011636302-3.JPG",
+      "similarity_score": 0.6394818425178528,
+      "recorded_at": "2026-05-15T21:15:05.028653"
+    },
+    {
+      "anchor_animal_id": 15765,
+      "negative_animal_id": 15822,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308553013_956000011636171-4.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15822/remote_20260502093720902227_956000011636769-1.JPG",
+      "similarity_score": 0.6321377754211426,
+      "recorded_at": "2026-05-15T21:15:05.028659"
+    },
+    {
+      "anchor_animal_id": 15836,
+      "negative_animal_id": 15839,
+      "anchor_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721166094_956000011636893-2.JPG",
+      "negative_image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721341830_956000011636302-4.JPG",
+      "similarity_score": 0.6178842782974243,
+      "recorded_at": "2026-05-15T21:15:05.028664"
+    }
+  ]
 }

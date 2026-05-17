@@ -38,10 +38,12 @@ from .augmentation import augment_image_path, load_and_resize, TARGET_SIZE
 from .calibration import ConfidenceCalibrator
 from .continual_learner import ContinualLearner
 from .detector import YOLOv8FaceDetector
+from .drift_detector import DriftDetector
 from .embedding_store import EmbeddingRecord, EmbeddingStore
-from .evaluation import EvaluationMetrics, leave_one_out_evaluate
+from .evaluation import EvaluationMetrics, HardNegativePair, find_hard_negatives, leave_one_out_evaluate
 from .experiment_tracker import ExperimentTracker
 from .feature_extractor import AnimalFaceFeatureExtractor
+from .model_registry import register_version, activate_version, list_versions
 from .quality_gate import check_image_quality, filter_images
 from .replay_buffer import BufferEntry, ReplayBuffer
 from .retrieval import EmbeddingRetriever
@@ -67,11 +69,12 @@ class AnimalFacePipeline:
         self.store: Optional[EmbeddingStore] = None
         self.calibrator: Optional[ConfidenceCalibrator] = None
         self.retriever = EmbeddingRetriever(unknown_threshold=0.30, top_k=5)
-        self.replay_buffer = ReplayBuffer(max_per_animal=25)
+        self.replay_buffer = ReplayBuffer(max_per_animal=50)
         self.continual_learner = ContinualLearner(
             max_forgetting=0.20,
             n_augments_for_pca=_N_AUGMENTS_FIT,
         )
+        self.drift_detector = DriftDetector()
         self.tracker = ExperimentTracker(self.model_dir / "experiments")
         
         # Initialize face detector (lazy-loaded)
@@ -112,7 +115,7 @@ class AnimalFacePipeline:
 
         # ── 1. Collect eligible images ────────────────────────────────────
         paths_by_animal: dict[int, list[str]] = {}
-        _uploads_dir = Path("outputs") / "animal_face" / "uploads"
+        _uploads_dir = _BASE_DIR / "outputs" / "animal_face" / "uploads"
 
         for animal in portal_animals:
             aid = int(animal["animal_id"])
@@ -220,6 +223,25 @@ class AnimalFacePipeline:
 
         print(f"[Pipeline] Built embedding store: {self.store}")
 
+        # ── 5.5 Set drift detector reference distribution ─────────────────
+        self.drift_detector.set_reference(
+            self.store.embeddings_matrix(),
+            model_version=None,   # version not yet assigned at this point
+        )
+
+        # ── 5.8 Data quality monitoring ───────────────────────────────────
+        try:
+            from models.animal_face.data_quality_monitor import compute_and_log as _dq_log
+            _dq_log(
+                tracker=self.tracker,
+                paths_by_animal=paths_by_animal,
+                embeddings=self.store.embeddings_matrix(),
+                n_passed=n_passed,
+                total_images=total_images,
+            )
+        except Exception as _dq_exc:
+            logger.debug("Data quality monitoring skipped: %s", _dq_exc)
+
         # ── 6. Leave-one-out evaluation ───────────────────────────────────
         embeddings_mat = self.store.embeddings_matrix()
         labels_arr = self.store.labels_array()
@@ -229,6 +251,28 @@ class AnimalFacePipeline:
             embeddings_mat, labels_arr, paths_list
         )
         print("[Pipeline] Evaluation:\n" + metrics.summary_str())
+
+        # ── 6.5 Optional triplet metric-learning fine-tune ────────────────
+        did_finetune, embeddings_mat = self._triplet_finetune(embeddings_mat, labels_arr)
+        if did_finetune:
+            for i, rec in enumerate(self.store._records):
+                rec.embedding = embeddings_mat[i]
+            self.store._faiss_index = None   # rebuild on next access
+            metrics, all_top1_scores, all_top1_correct = leave_one_out_evaluate(
+                embeddings_mat, labels_arr, paths_list
+            )
+            print("[Pipeline] Post-finetune evaluation:\n" + metrics.summary_str())
+
+        # ── 6.6 Find and store hard negatives ────────────────────────────
+        hard_negatives = find_hard_negatives(embeddings_mat, labels_arr, paths_list)
+        self.replay_buffer.add_hard_negatives(hard_negatives)
+        if hard_negatives:
+            print(
+                f"[Pipeline] Hard negatives found: {len(hard_negatives)} pairs "
+                f"(top similarity: {hard_negatives[0].similarity_score:.3f})"
+            )
+        else:
+            print("[Pipeline] No hard negatives found (threshold=0.60)")
 
         # ── 7. Calibration ────────────────────────────────────────────────
         # Collect all LOO (score, is_same) pairs for calibration
@@ -258,6 +302,7 @@ class AnimalFacePipeline:
         # ── 9. Save model version ─────────────────────────────────────────
         version = str(uuid.uuid4())[:8]
         self._version = version
+        self.drift_detector._model_version = version   # backfill version into detector
         version_dir = self.model_dir / version
         version_dir.mkdir(parents=True, exist_ok=True)
 
@@ -265,9 +310,10 @@ class AnimalFacePipeline:
         self.store.save(version_dir)
         self.calibrator.save(version_dir / "calibration.pkl")
 
+        trained_at_iso = datetime.datetime.utcnow().isoformat()
         self._metadata = {
             "version": version,
-            "trained_at": datetime.datetime.utcnow().isoformat(),
+            "trained_at": trained_at_iso,
             "n_animals": self.store.n_animals,
             "n_images": self.store.size,
             "animal_ids": self.store.animal_ids,
@@ -289,9 +335,28 @@ class AnimalFacePipeline:
         with open(version_dir / "metadata.json", "w") as f:
             json.dump(self._metadata, f, indent=2)
 
-        # Update current version pointer
-        with open(_CURRENT_VERSION_FILE, "w") as f:
-            f.write(version)
+        # Accuracy gate: register version in DB; only update pointer if accepted
+        registry_result = register_version(
+            version_uuid=version,
+            trained_at=trained_at_iso,
+            top1_accuracy=metrics.top1_accuracy,
+            top5_accuracy=metrics.top5_accuracy,
+            n_animals=self.store.n_animals,
+            n_images=self.store.size,
+            model_dir=self.model_dir,
+        )
+        self._metadata["registry"] = registry_result
+
+        if registry_result["accepted"]:
+            # Update current version pointer
+            with open(_CURRENT_VERSION_FILE, "w") as f:
+                f.write(version)
+        else:
+            print(
+                f"[Pipeline] Version {version} REJECTED by accuracy gate: "
+                f"{registry_result['failure_reason']}"
+            )
+            self._version = self._version  # keep previous version active
 
         self._is_loaded = True
 
@@ -305,6 +370,7 @@ class AnimalFacePipeline:
             "unknown_threshold": self.calibrator.unknown_threshold,
             "n_images_passed": float(n_passed),
         })
+        self.tracker.log_accuracy_delta("top1_accuracy")
         self.tracker.end_run("FINISHED", artefact_dir=str(version_dir))
 
         print(f"[Pipeline] Training complete. Version: {version}")
@@ -312,10 +378,16 @@ class AnimalFacePipeline:
         return {
             "success": True,
             "version": version,
+            "accepted": registry_result["accepted"],
+            "registry_status": registry_result["status"],
+            "registry_failure_reason": registry_result.get("failure_reason"),
             "metrics": metrics.to_dict(),
             "unknown_threshold": self.calibrator.unknown_threshold,
             "n_animals": self.store.n_animals,
             "n_images": self.store.size,
+            "triplet_finetune_applied": did_finetune,
+            "hard_negatives_found": len(hard_negatives),
+            "hard_negatives_top5": [h.to_dict() for h in hard_negatives[:5]],
             "quality_report": {
                 "total": total_images,
                 "passed": n_passed,
@@ -324,6 +396,90 @@ class AnimalFacePipeline:
                 "failed_details": [r for r in quality_report if not r["passed"]],
             },
         }
+
+    # ─────────────────────────────────────────────────────────────────────
+    # _triplet_finetune()  (internal)
+    # ─────────────────────────────────────────────────────────────────────
+
+    def _triplet_finetune(
+        self,
+        embeddings: "np.ndarray",
+        labels: "np.ndarray",
+        n_epochs: int = 5,
+        lr: float = 1e-3,
+        margin: float = 0.20,
+        min_animals: int = 5,
+        min_images: int = 15,
+    ) -> "tuple[bool, np.ndarray]":
+        """Learn a linear metric projection on top of existing embeddings via triplet loss.
+
+        Uses pytorch-metric-learning's BatchHardMiner to select the hardest positive
+        (least-similar same-animal pair) and hardest negative (most-similar cross-animal
+        pair) within each batch for the TripletMarginLoss.
+
+        The projection is a D→D linear layer initialised as the identity matrix so it
+        starts as a no-op and only deviates when the loss signal justifies it.
+
+        If pytorch-metric-learning or torch is unavailable, or the dataset is too small
+        to generalise, returns (False, embeddings) unchanged so training continues normally.
+
+        Parameters
+        ----------
+        embeddings   : (N, D) L2-normalised float32 — the current gallery embeddings
+        labels       : (N,) int64 animal_ids
+        n_epochs     : gradient steps (default 5 — conservative to avoid overfitting)
+        lr           : AdamW learning rate
+        margin       : triplet loss margin
+        min_animals  : skip fine-tune if fewer unique animals than this
+        min_images   : skip fine-tune if fewer total images than this
+
+        Returns
+        -------
+        (did_finetune: bool, refined_embeddings: np.ndarray)
+        """
+        import numpy as np
+
+        n_animals = len(set(labels.tolist()))
+        if n_animals < min_animals or len(embeddings) < min_images:
+            return False, embeddings
+
+        try:
+            import torch
+            import torch.nn.functional as F
+            from pytorch_metric_learning import losses as pml_losses
+            from pytorch_metric_learning import miners as pml_miners
+        except ImportError:
+            return False, embeddings
+
+        D = embeddings.shape[1]
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+        projection = torch.nn.Linear(D, D, bias=False).to(device)
+        torch.nn.init.eye_(projection.weight)
+
+        miner = pml_miners.BatchHardMiner()
+        loss_fn = pml_losses.TripletMarginLoss(margin=margin)
+        optimizer = torch.optim.AdamW(projection.parameters(), lr=lr)
+
+        emb_t = torch.from_numpy(embeddings).float().to(device)
+        lbl_t = torch.from_numpy(labels.astype("int64")).to(device)
+
+        projection.train()
+        for _ in range(n_epochs):
+            optimizer.zero_grad()
+            proj = F.normalize(projection(emb_t), dim=1)
+            hard_pairs = miner(proj, lbl_t)
+            loss = loss_fn(proj, lbl_t, hard_pairs)
+            loss.backward()
+            optimizer.step()
+
+        projection.eval()
+        with torch.no_grad():
+            refined = F.normalize(projection(emb_t), dim=1)
+            refined_np = refined.cpu().numpy().astype("float32")
+
+        print(f"[Pipeline] Triplet fine-tune: {n_epochs} epochs, D={D}, animals={n_animals}")
+        return True, refined_np
 
     # ─────────────────────────────────────────────────────────────────────
     # predict()
@@ -351,7 +507,7 @@ class AnimalFacePipeline:
         # ── Lazy-load detector ────────────────────────────────────────────
         if self.detector is None:
             try:
-                self.detector = YOLOv8FaceDetector(model_size="n")
+                self.detector = YOLOv8FaceDetector(model_size="s")
             except Exception as e:  # noqa: BLE001
                 print(f"[AnimalFace] Detector init failed: {e}. Using fallback (full image)")
                 self.detector = False  # type: ignore[assignment]
@@ -388,6 +544,9 @@ class AnimalFacePipeline:
         # Resize to target size
         work_image_resized = work_image.resize((128, 128), Image.LANCZOS)
         embedding = self.extractor.extract(work_image_resized)
+
+        # Log embedding for drift monitoring (non-blocking)
+        self.drift_detector.log_inference(embedding)
 
         # ── Retrieve top-k ────────────────────────────────────────────────
         result = self.retriever.retrieve(embedding, self.store, top_k=top_k)

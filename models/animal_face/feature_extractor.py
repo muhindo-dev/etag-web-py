@@ -24,8 +24,8 @@ Torch upgrade path
 ------------------
 Set env var ANIMAL_FACE_USE_TORCH=1 (or torch auto-detected).
 When available, the TorchBackbone class replaces the numpy pipeline:
-  timm.create_model('resnet50', pretrained=True, num_classes=0)
-  → 2048D global avg pool → PCA 128D → L2-normalize
+  timm.create_model('efficientnet_b0', pretrained=True, num_classes=0)
+  → 1280D global avg pool → PCA 512D → L2-normalize
 All downstream modules (store, retrieval, calibration) are unchanged.
 """
 from __future__ import annotations
@@ -52,7 +52,7 @@ try:
         import torchvision.transforms as T
         import timm
         TORCH_AVAILABLE = True
-        print("[AnimalFace] torch + timm detected; using ResNet50 backbone")
+        print("[AnimalFace] torch + timm detected; using EfficientNet-B0 backbone")
     else:
         TORCH_AVAILABLE = False
 except ImportError:
@@ -65,7 +65,78 @@ _HOG_CELL_PX = 8           # pixels per HOG cell
 _HOG_N_BINS = 9            # orientation histogram bins
 _SPATIAL_GRID = 4          # NxN spatial colour grid
 _PCA_COMPONENTS = 64       # final embedding dimension
-_PCA_COMPONENTS_TORCH = 128  # final embedding when torch backbone used
+_PCA_COMPONENTS_TORCH = 512  # final embedding when torch backbone used (EfficientNet-B0 → 1280D raw)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Image preprocessing (white balance + CLAHE) — applied before feature extraction
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _gray_world_white_balance(img_rgb: np.ndarray) -> np.ndarray:
+    """Apply gray-world white balance assumption to an RGB uint8 array.
+
+    Scales each channel so all channel means match the overall mean.
+    Handles outdoor/barn lighting colour casts from varying light temperature.
+    """
+    means = img_rgb.mean(axis=(0, 1), keepdims=True).astype(np.float32)  # (1,1,3)
+    gray_mean = float(means.mean())
+    if gray_mean < 1.0:
+        return img_rgb
+    scale = gray_mean / (means + 1e-8)
+    return np.clip(img_rgb.astype(np.float32) * scale, 0, 255).astype(np.uint8)
+
+
+def _clahe_numpy(gray: np.ndarray, clip_limit: float = 2.0, tile_size: int = 8) -> np.ndarray:
+    """Simplified tile-based contrast limiting (CLAHE approximation, pure numpy).
+
+    Divides the image into tiles and applies histogram equalization with clipping
+    to enhance local contrast — useful for dark barn photos.
+
+    Args:
+        gray      : 2-D float32 grayscale array in [0, 1]
+        clip_limit: histogram clip limit (fraction of tile area, 1-5 typical)
+        tile_size : grid cell size in pixels
+    Returns:
+        2-D float32 array in [0, 1]
+    """
+    h, w = gray.shape
+    out = gray.copy()
+    tile_h = max(1, h // tile_size)
+    tile_w = max(1, w // tile_size)
+
+    for i in range(tile_size):
+        for j in range(tile_size):
+            y0, y1 = i * tile_h, min(h, (i + 1) * tile_h)
+            x0, x1 = j * tile_w, min(w, (j + 1) * tile_w)
+            tile = (gray[y0:y1, x0:x1] * 255).astype(np.uint8)
+            hist, _ = np.histogram(tile.ravel(), bins=256, range=(0, 256))
+
+            # Clip and redistribute
+            clip_val = int(clip_limit * tile.size / 256.0)
+            excess = np.maximum(0, hist - clip_val).sum()
+            hist = np.minimum(hist, clip_val)
+            hist += excess // 256
+
+            # CDF → LUT
+            cdf = hist.cumsum()
+            cdf_min = int(cdf[cdf > 0].min()) if cdf.any() else 0
+            total = tile.size
+            lut = np.round((cdf - cdf_min) / max(total - cdf_min, 1) * 255).astype(np.uint8)
+            out[y0:y1, x0:x1] = lut[tile] / 255.0
+
+    return out.astype(np.float32)
+
+
+def preprocess_for_extraction(img_rgb: np.ndarray) -> np.ndarray:
+    """Apply standard preprocessing before feature extraction.
+
+    1. Gray-world white balance (corrects colour temperature from barn lighting)
+    2. Returns preprocessed RGB uint8 array — CLAHE applied per-channel during HOG step.
+
+    Both numpy and torch paths call this to ensure consistent preprocessing
+    between training (augmented) and inference (raw camera images).
+    """
+    return _gray_world_white_balance(img_rgb)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -158,6 +229,8 @@ def _compute_spatial_colour(img_rgb: np.ndarray, grid: int = _SPATIAL_GRID) -> n
 
 def _extract_raw_numpy(img_rgb: np.ndarray) -> np.ndarray:
     """Extract raw feature vector (1940D) from an RGB uint8 numpy array."""
+    img_rgb = preprocess_for_extraction(img_rgb)
+
     # Resize to HOG target
     pil = Image.fromarray(img_rgb.astype(np.uint8))
     pil_hog = pil.resize((_HOG_IMG_SIZE, _HOG_IMG_SIZE), Image.LANCZOS)
@@ -176,9 +249,9 @@ def _extract_raw_numpy(img_rgb: np.ndarray) -> np.ndarray:
 
 if TORCH_AVAILABLE:
     class _TorchBackbone:  # type: ignore[no-redef]
-        """Pretrained timm ResNet50, outputs 2048D global avg pool features."""
+        """Pretrained timm EfficientNet-B0, outputs 1280D global avg pool features."""
 
-        def __init__(self, model_name: str = "resnet50"):
+        def __init__(self, model_name: str = "efficientnet_b0"):
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
             self.model = timm.create_model(model_name, pretrained=True, num_classes=0)
             self.model = self.model.to(self.device)
@@ -192,6 +265,7 @@ if TORCH_AVAILABLE:
             print(f"[TorchBackbone] {model_name} loaded on {self.device}")
 
         def extract(self, img_rgb: np.ndarray) -> np.ndarray:
+            img_rgb = preprocess_for_extraction(img_rgb)
             pil = Image.fromarray(img_rgb.astype(np.uint8))
             tensor = self.transform(pil).unsqueeze(0).to(self.device)
             with torch.no_grad():
@@ -226,7 +300,7 @@ class AnimalFaceFeatureExtractor:
         if self.use_torch:
             self._torch_backbone = _TorchBackbone()  # type: ignore[name-defined]
 
-        self.backend = "torch+timm-resnet50" if self.use_torch else "numpy-hog+hsv+spatial"
+        self.backend = "torch+timm-efficientnet_b0" if self.use_torch else "numpy-hog+hsv+spatial"
 
     # ── Raw extraction ────────────────────────────────────────────────────
 
@@ -340,7 +414,7 @@ class AnimalFaceFeatureExtractor:
         # Use torch if available, regardless of what was saved
         instance.use_torch = TORCH_AVAILABLE
         instance.n_components = _PCA_COMPONENTS_TORCH if TORCH_AVAILABLE else _PCA_COMPONENTS
-        instance.backend = "torch+timm-resnet50" if TORCH_AVAILABLE else "numpy-hog+hsv+spatial"
+        instance.backend = "torch+timm-efficientnet_b0" if TORCH_AVAILABLE else "numpy-hog+hsv+spatial"
         # Initialize torch backbone if needed
         if TORCH_AVAILABLE:
             instance._torch_backbone = _TorchBackbone()  # type: ignore[name-defined]

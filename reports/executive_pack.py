@@ -11,9 +11,10 @@ from typing import Any
 from reports.generate_excel import write_excel_pack
 from reports.generate_pdf import write_pdf_pack
 from reports.weekly_generator import generate_weekly_report, write_weekly_report
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/reports/executive")
+OUTPUT_DIR = get_output_path("reports", "executive")
 
 
 def _latest_file(directory: Path, prefix: str) -> Path | None:
@@ -58,7 +59,7 @@ def build_executive_pack(days_back: int = 30, refresh_weekly: bool = True) -> di
         weekly_json_path, weekly_md_path = write_weekly_report(weekly_report)
         weekly_data = _to_plain(weekly_report)
     else:
-        weekly_path = _latest_file(Path("outputs/reports"), "weekly_insight")
+        weekly_path = _latest_file(get_output_path("reports"), "weekly_insight")
         weekly_data = _load_json(weekly_path)
         weekly_json_path = weekly_path
         if weekly_path is not None:
@@ -69,14 +70,14 @@ def build_executive_pack(days_back: int = 30, refresh_weekly: bool = True) -> di
             weekly_json_path, weekly_md_path = write_weekly_report(weekly_report)
             weekly_data = _to_plain(weekly_report)
 
-    disease_path = _latest_file(Path("outputs/models"), "disease_risk")
-    mortality_path = _latest_file(Path("outputs/models"), "mortality_risk")
-    forecast_path = _latest_file(Path("outputs/models"), "milk_forecast")
-    quality_path = _latest_file(Path("outputs/quality_scores"), "quality_scorecard")
-    warning_path = _latest_file(Path("outputs/warnings"), "early_warning")
-    anomaly_path = _latest_file(Path("outputs/anomalies"), "advanced_anomaly_report")
-    butchery_path = _latest_file(Path("outputs/butchery"), "butchery_summary")
-    delivery_path = _latest_file(Path("outputs/alerts"), "alert_outbox")
+    disease_path = _latest_file(get_output_path("models"), "disease_risk")
+    mortality_path = _latest_file(get_output_path("models"), "mortality_risk")
+    forecast_path = _latest_file(get_output_path("models"), "milk_forecast")
+    quality_path = _latest_file(get_output_path("quality_scores"), "quality_scorecard")
+    warning_path = _latest_file(get_output_path("warnings"), "early_warning")
+    anomaly_path = _latest_file(get_output_path("anomalies"), "advanced_anomaly_report")
+    butchery_path = _latest_file(get_output_path("butchery"), "butchery_summary")
+    delivery_path = _latest_file(get_output_path("alerts"), "alert_outbox")
 
     disease_data = _load_json(disease_path)
     mortality_data = _load_json(mortality_path)

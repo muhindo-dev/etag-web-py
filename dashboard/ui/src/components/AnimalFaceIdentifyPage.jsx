@@ -2,40 +2,60 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { animalFaceAPI } from '../services/api';
 import '../styles/AnimalFace.css';
 
-function fmtPct(value) {
-  const num = Number(value || 0);
-  return `${num.toFixed(1)}%`;
+/* ─── helpers ──────────────────────────────────────────────────────────────── */
+function fmtPct(v) { return `${Number(v || 0).toFixed(1)}%`; }
+
+function confidenceColor(pct) {
+  if (pct >= 65) return '#16a34a';
+  if (pct >= 40) return '#d97706';
+  return '#dc2626';
+}
+
+function confidenceLabel(pct) {
+  if (pct >= 65) return 'High';
+  if (pct >= 40) return 'Medium';
+  return 'Low';
 }
 
 function ConfidenceBar({ pct }) {
-  const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
-  const color = clamped >= 60 ? '#22c55e' : clamped >= 35 ? '#f59e0b' : '#ef4444';
+  const n = Math.min(100, Math.max(0, Number(pct) || 0));
+  const col = confidenceColor(n);
   return (
     <div className="af-conf-bar-wrap">
-      <div className="af-conf-bar" style={{ width: `${clamped}%`, background: color }} />
-      <span>{fmtPct(clamped)}</span>
+      <div className="af-conf-bar" style={{ width: `${n}%`, background: col }} />
+      <span style={{ color: col, fontWeight: 600 }}>{fmtPct(n)}</span>
     </div>
   );
 }
 
-function AnimalLabel({ animalId, animalMap }) {
-  const info = animalMap[String(animalId)];
-  if (!info) return <span>#{animalId}</span>;
+function QualityDot({ score }) {
+  const pct = Math.round((score || 0) * 100);
+  const col = pct >= 70 ? '#16a34a' : pct >= 45 ? '#d97706' : '#dc2626';
   return (
-    <span className="af-animal-label-inline">
-      {info.photo_url && (
-        <img src={info.photo_url} alt={info.label} className="af-result-thumb" />
-      )}
-      <span>
-        <strong>{info.label}</strong>
-        <span className="animal-face-subtle"> #{animalId}</span>
-      </span>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+      <span style={{ width: 10, height: 10, borderRadius: '50%', background: col, display: 'inline-block' }} />
+      <span style={{ color: col, fontWeight: 600 }}>{pct}%</span>
     </span>
   );
 }
 
+function AnimalChip({ animalId, animalMap }) {
+  const info = animalMap[String(animalId)];
+  return (
+    <span className="af-animal-chip">
+      {info?.photo_url && (
+        <img src={info.photo_url} alt="" className="af-chip-avatar" onError={(e) => { e.target.style.display = 'none'; }} />
+      )}
+      <span>{info?.label || `Animal #${animalId}`}</span>
+      <span className="af-chip-id">#{animalId}</span>
+    </span>
+  );
+}
+
+/* ─── Main component ────────────────────────────────────────────────────────── */
 export default function AnimalFaceIdentifyPage() {
   const fileInputRef = useRef(null);
+  const cameraInputRef = useRef(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const [result, setResult] = useState(null);
@@ -46,113 +66,85 @@ export default function AnimalFaceIdentifyPage() {
   const [feedbackLoading, setFeedbackLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [showDetailsModal, setShowDetailsModal] = useState(false);
-  const [modalAnimalId, setModalAnimalId] = useState(null);
-  const [modalDetails, setModalDetails] = useState(null);
-  const [modalLoading, setModalLoading] = useState(false);
+  const [detailsAnimal, setDetailsAnimal] = useState(null);
+  const [detailsData, setDetailsData] = useState(null);
+  const [detailsLoading, setDetailsLoading] = useState(false);
 
-  const onFileChange = useCallback((file) => {
+  const reset = useCallback(() => {
+    setImagePreview(null); setImageFile(null); setResult(null);
+    setAnimalMap({}); setSelectedRank(null); setFeedbackSent(false);
+    setError(''); setSuccess('');
+  }, []);
+
+  const onFile = useCallback((file) => {
     if (!file) return;
     setImageFile(file);
-    setResult(null);
-    setAnimalMap({});
-    setSelectedRank(null);
-    setFeedbackSent(false);
-    setError('');
-    setSuccess('');
+    setResult(null); setAnimalMap({}); setSelectedRank(null);
+    setFeedbackSent(false); setError(''); setSuccess('');
     const reader = new FileReader();
     reader.onload = (e) => setImagePreview(e.target.result);
     reader.readAsDataURL(file);
   }, []);
 
-  const onInputChange = (e) => {
-    const file = e.target.files?.[0];
-    if (file) onFileChange(file);
-  };
-
   const onDrop = (e) => {
     e.preventDefault();
-    const file = e.dataTransfer.files?.[0];
-    if (file && file.type.startsWith('image/')) onFileChange(file);
+    const f = e.dataTransfer.files?.[0];
+    if (f?.type.startsWith('image/')) onFile(f);
   };
 
   const onDetect = async () => {
-    if (!imageFile) { setError('Upload an image first.'); return; }
-    setLoading(true); setError(''); setSuccess(''); setResult(null); setAnimalMap({}); setSelectedRank(null); setFeedbackSent(false);
+    if (!imageFile) { setError('Please upload an image first.'); return; }
+    setLoading(true); setError(''); setSuccess(''); setResult(null); setAnimalMap({});
+    setSelectedRank(null); setFeedbackSent(false);
     try {
-      const formData = new FormData();
-      formData.append('image', imageFile);
-      const res = await animalFaceAPI.detect(formData);
+      const fd = new FormData();
+      fd.append('image', imageFile);
+      const res = await animalFaceAPI.detect(fd);
       const data = res.data?.data || null;
       setResult(data);
       if (data?.top5?.length) {
         const ids = data.top5.map((r) => r.animal_id).filter(Boolean);
         if (ids.length) {
           try {
-            const lookupRes = await animalFaceAPI.lookupAnimals(ids);
-            setAnimalMap(lookupRes.data?.data || {});
+            const lr = await animalFaceAPI.lookupAnimals(ids);
+            setAnimalMap(lr.data?.data || {});
           } catch (_) {}
         }
       }
     } catch (err) {
-      setError(err?.response?.data?.error || 'Detection failed. Ensure the model is trained.');
+      setError(err?.response?.data?.message || err?.response?.data?.error || 'Detection failed. Make sure the model is trained.');
     } finally {
       setLoading(false);
     }
   };
 
-  const openDetailsModal = async (animalId) => {
+  const openDetails = async (animalId) => {
     if (!animalId) return;
-    setModalAnimalId(animalId);
-    setShowDetailsModal(true);
-    setModalLoading(true);
+    setDetailsAnimal(animalId);
+    setDetailsData(null);
+    setDetailsLoading(true);
     try {
       const res = await animalFaceAPI.trainingAnimalEditor(animalId, { gallery_limit: 12 });
-      setModalDetails(res.data?.data || null);
-    } catch (err) {
-      console.error('Failed to load animal details:', err);
-      setModalDetails(null);
-    } finally {
-      setModalLoading(false);
-    }
-  };
-
-  const closeDetailsModal = () => {
-    setShowDetailsModal(false);
-    setModalAnimalId(null);
-    setModalDetails(null);
+      setDetailsData(res.data?.data || null);
+    } catch (_) { setDetailsData(null); }
+    finally { setDetailsLoading(false); }
   };
 
   useEffect(() => {
-    if (!showDetailsModal) return undefined;
-
-    const originalOverflow = document.body.style.overflow;
+    if (!detailsAnimal) return;
+    const esc = (e) => { if (e.key === 'Escape') setDetailsAnimal(null); };
     document.body.style.overflow = 'hidden';
-
-    const onEsc = (event) => {
-      if (event.key === 'Escape') {
-        closeDetailsModal();
-      }
-    };
-    window.addEventListener('keydown', onEsc);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', onEsc);
-    };
-  }, [showDetailsModal]);
+    window.addEventListener('keydown', esc);
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', esc); };
+  }, [detailsAnimal]);
 
   const sendFeedback = async (status) => {
     if (!result?.prediction_id) { setError('Run detection first.'); return; }
     if ((status === 'correct' || status === 'wrong') && selectedRank == null) {
-      setError('Select one matched image from the list before submitting feedback.');
+      setError('Select one candidate from the results list before submitting feedback.');
       return;
     }
     const selected = (result.top5 || []).find((r) => Number(r.rank) === Number(selectedRank));
-    if ((status === 'correct' || status === 'wrong') && !selected) {
-      setError('Selected candidate is invalid. Please select from the current list.');
-      return;
-    }
     setFeedbackLoading(true); setError(''); setSuccess('');
     try {
       await animalFaceAPI.feedback({
@@ -167,7 +159,7 @@ export default function AnimalFaceIdentifyPage() {
         review_required: status !== 'correct',
       });
       setFeedbackSent(true);
-      setSuccess(`Feedback submitted: "${status}". This helps the model improve.`);
+      setSuccess('Feedback submitted — thank you! This helps improve model accuracy.');
     } catch (err) {
       setError(err?.response?.data?.error || 'Failed to submit feedback.');
     } finally {
@@ -176,97 +168,199 @@ export default function AnimalFaceIdentifyPage() {
   };
 
   const topResult = result?.top5?.[0];
-  const qualityPct = result?.quality_score != null ? Math.round(Number(result.quality_score) * 100) : null;
+  const qualityScore = result?.quality_score ?? null;
 
   return (
     <div className="animal-face-page af-identify-page">
-      <div className="af-identify-header">
-        <h2>Identify Animal</h2>
+      {/* ── Header ── */}
+      <div className="af-page-header">
+        <div>
+          <h2 className="af-page-title">Identify Animal</h2>
+          <p className="af-page-subtitle">Upload a photo to match it against the trained gallery</p>
+        </div>
       </div>
 
-      {error && <div className="animal-face-alert animal-face-alert--error">{error}</div>}
-      {success && <div className="animal-face-alert animal-face-alert--success">{success}</div>}
+      {error && <div className="af-alert af-alert--error">{error}</div>}
+      {success && <div className="af-alert af-alert--success">{success}</div>}
 
       <div className="af-identify-layout">
-        {/* Upload column */}
+        {/* ── Left: Upload ── */}
         <div className="af-upload-col">
           <div
-            className={`af-drop-zone ${imagePreview ? 'has-image' : ''}`}
+            className={`af-drop-zone ${imagePreview ? 'af-drop-zone--filled' : ''}`}
             onDrop={onDrop}
             onDragOver={(e) => e.preventDefault()}
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => !imagePreview && fileInputRef.current?.click()}
           >
             {imagePreview ? (
               <img src={imagePreview} alt="preview" className="af-preview-img" />
             ) : (
               <div className="af-drop-placeholder">
-                <span className="af-drop-icon">+</span>
-                <p>Drop image or click to browse</p>
-                <p className="animal-face-subtle">JPG / PNG / WEBP</p>
+                <div className="af-drop-icon-wrap">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21,15 16,10 5,21" />
+                  </svg>
+                </div>
+                <p className="af-drop-title">Drop an image here</p>
+                <p className="af-drop-hint">or click to browse · JPG PNG WEBP</p>
               </div>
             )}
-            <input ref={fileInputRef} type="file" accept="image/*" onChange={onInputChange} style={{ display: 'none' }} />
+            <input ref={fileInputRef} type="file" accept="image/*" onChange={(e) => onFile(e.target.files?.[0])} style={{ display: 'none' }} />
+            <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" onChange={(e) => onFile(e.target.files?.[0])} style={{ display: 'none' }} />
           </div>
-          {imagePreview && (
-            <div className="af-upload-actions">
-              <button className="btn btn-primary btn-sm" onClick={onDetect} disabled={loading || feedbackLoading}>
-                {loading ? 'Detecting…' : 'Run Detection'}
-              </button>
-              <button className="btn btn-secondary btn-sm" onClick={() => { setImagePreview(null); setImageFile(null); setResult(null); setAnimalMap({}); setFeedbackSent(false); setError(''); setSuccess(''); }}>
-                Clear
-              </button>
+
+          <div className="af-upload-btn-row">
+            {!imagePreview ? (
+              <>
+                <button className="btn btn-primary" onClick={() => fileInputRef.current?.click()}>
+                  Browse File
+                </button>
+                <button className="btn btn-secondary" onClick={() => cameraInputRef.current?.click()}>
+                  Use Camera
+                </button>
+              </>
+            ) : (
+              <>
+                <button className="btn btn-primary" onClick={onDetect} disabled={loading || feedbackLoading}>
+                  {loading ? <><span className="af-btn-spinner" /> Detecting…</> : 'Run Detection'}
+                </button>
+                <button className="btn btn-secondary" onClick={() => fileInputRef.current?.click()}>
+                  Change
+                </button>
+                <button className="btn btn-ghost" onClick={reset}>Clear</button>
+              </>
+            )}
+          </div>
+
+          {/* Quick meta bar when result is ready */}
+          {result && !loading && (
+            <div className="af-meta-chips">
+              <div className="af-meta-chip">
+                <span>Model</span>
+                <strong className="af-mono">{result.model_version || '—'}</strong>
+              </div>
+              {qualityScore != null && (
+                <div className="af-meta-chip">
+                  <span>Image Quality</span>
+                  <QualityDot score={qualityScore} />
+                </div>
+              )}
+              <div className="af-meta-chip">
+                <span>Confidence</span>
+                <strong style={{ color: confidenceColor(topResult?.percentage || 0) }}>
+                  {result.confidence_level || confidenceLabel(topResult?.percentage || 0)}
+                </strong>
+              </div>
+              {result.prediction_id && (
+                <div className="af-meta-chip">
+                  <span>Prediction ID</span>
+                  <strong className="af-mono" style={{ fontSize: 11 }}>{result.prediction_id}</strong>
+                </div>
+              )}
             </div>
           )}
         </div>
 
-        {/* Results column */}
+        {/* ── Right: Results ── */}
         <div className="af-result-col">
           {!result && !loading && (
-            <div className="af-result-empty"><span>Waiting for image</span></div>
+            <div className="af-empty-state">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#c8a97a" strokeWidth="1.2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <p>Upload an animal photo to identify it</p>
+            </div>
           )}
+
           {loading && (
-            <div className="af-result-loading"><div className="af-spinner" /><span>Running detection…</span></div>
+            <div className="af-loading-state">
+              <div className="af-spinner-lg" />
+              <p>Running identification…</p>
+              <p className="af-hint">Extracting features and searching gallery</p>
+            </div>
           )}
+
           {result && !loading && (
             <>
-              <div className={`af-result-banner ${result.is_unknown ? 'is-unknown' : 'is-match'}`}>
-                {result.is_unknown
-                  ? <span>⚠ <strong>Unknown animal</strong> — no candidate reached 20% confidence</span>
-                  : <span>✓ Best match: <strong><AnimalLabel animalId={topResult?.animal_id} animalMap={animalMap} /></strong> at <strong>{fmtPct(topResult?.percentage)}</strong></span>
-                }
+              {/* Result banner */}
+              <div className={`af-result-banner ${result.is_unknown ? 'af-banner--unknown' : 'af-banner--match'}`}>
+                {result.is_unknown ? (
+                  <div className="af-banner-content">
+                    <span className="af-banner-icon">⚠</span>
+                    <div>
+                      <strong>Unknown Animal</strong>
+                      <p>No candidate reached the confidence threshold</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="af-banner-content">
+                    <span className="af-banner-icon">✓</span>
+                    <div>
+                      <strong>Best Match: <AnimalChip animalId={topResult?.animal_id} animalMap={animalMap} /></strong>
+                      <p>Confidence: <strong style={{ color: '#fff' }}>{fmtPct(topResult?.percentage)}</strong></p>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <div className="animal-face-kpi-row af-result-meta">
-                <div className="animal-face-kpi"><span>Prediction ID</span><strong className="af-mono">{result.prediction_id}</strong></div>
-                <div className="animal-face-kpi"><span>Model</span><strong className="af-mono">{result.model_version || '—'}</strong></div>
-                {qualityPct != null && (
-                  <div className="animal-face-kpi"><span>Image quality</span><strong style={{ color: qualityPct >= 60 ? '#22c55e' : '#f59e0b' }}>{qualityPct}%</strong></div>
-                )}
-                {result.detection?.faces_found != null && (
-                  <div className="animal-face-kpi"><span>Faces found</span><strong>{result.detection.faces_found}</strong></div>
-                )}
-              </div>
+              {/* Top-match image */}
+              {topResult?.matched_image && (
+                <div className="af-matched-card" onClick={() => openDetails(topResult.animal_id)}>
+                  <div className="af-matched-card-label">Best-Match Gallery Photo</div>
+                  <img
+                    src={animalFaceAPI.trainingFileUrl(topResult.matched_image)}
+                    alt="matched"
+                    className="af-matched-img-large"
+                    onError={(e) => { e.target.style.display = 'none'; }}
+                  />
+                  <p className="af-matched-card-hint">Tap to view full animal profile →</p>
+                </div>
+              )}
 
-              <div className="animal-face-card" style={{ marginTop: 0 }}>
-                <div className="animal-face-card-title">Match Results</div>
-                <div className="animal-face-table-wrap">
-                  <table className="animal-face-table">
-                    <thead><tr><th>#</th><th>Animal</th><th>Raw Score</th><th>Confidence</th><th>Select</th></tr></thead>
+              {/* Candidates table */}
+              <div className="af-card">
+                <div className="af-card-title">All Candidates</div>
+                <div className="af-table-wrap">
+                  <table className="af-table">
+                    <thead>
+                      <tr>
+                        <th style={{ width: 32 }}>#</th>
+                        <th>Animal</th>
+                        <th style={{ width: 120 }}>Score</th>
+                        <th style={{ minWidth: 160 }}>Confidence</th>
+                        <th style={{ width: 48 }}>Pick</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       {(result.top5 || []).map((item, idx) => (
                         <tr
                           key={`${item.animal_id}-${idx}`}
-                          className={`${idx === 0 ? 'af-top-row' : ''} ${Number(selectedRank) === Number(item.rank) ? 'af-selected-row' : ''}`}
+                          className={[
+                            idx === 0 ? 'af-row--top' : '',
+                            Number(selectedRank) === Number(item.rank) ? 'af-row--selected' : '',
+                          ].join(' ')}
                           onClick={() => setSelectedRank(item.rank)}
+                          style={{ cursor: 'pointer' }}
                         >
-                          <td>{idx + 1}</td>
-                          <td><AnimalLabel animalId={item.animal_id} animalMap={animalMap} /></td>
-                          <td className="af-mono">{Number(item.score).toFixed(4)}</td>
-                          <td style={{ minWidth: 140 }}><ConfidenceBar pct={item.percentage} /></td>
+                          <td>
+                            <span className={`af-rank-badge ${idx === 0 ? 'af-rank-badge--1' : ''}`}>{idx + 1}</span>
+                          </td>
+                          <td>
+                            <AnimalChip animalId={item.animal_id} animalMap={animalMap} />
+                          </td>
+                          <td className="af-mono" style={{ fontSize: 12 }}>
+                            {Number(item.score).toFixed(4)}
+                          </td>
+                          <td>
+                            <ConfidenceBar pct={item.percentage} />
+                          </td>
                           <td>
                             <input
                               type="radio"
-                              name="selected-feedback-match"
+                              name="feedback-pick"
                               checked={Number(selectedRank) === Number(item.rank)}
                               onChange={() => setSelectedRank(item.rank)}
                               onClick={(e) => e.stopPropagation()}
@@ -277,51 +371,48 @@ export default function AnimalFaceIdentifyPage() {
                     </tbody>
                   </table>
                 </div>
-                <p className="animal-face-subtle" style={{ marginTop: 8 }}>
-                  Select exactly one candidate image before submitting <strong>Correct</strong> or <strong>Wrong</strong> feedback.
-                </p>
               </div>
 
-              {topResult?.matched_image && (
-                <div className="animal-face-card af-matched-card">
-                  <div className="animal-face-card-title">Best-Match Gallery Image</div>
-                  <div
-                    className="af-matched-img-wrap"
-                    onClick={() => openDetailsModal(topResult.animal_id)}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openDetailsModal(topResult.animal_id); }}
-                    role="button"
-                    tabIndex="0"
-                  >
-                    <img
-                      src={animalFaceAPI.trainingFileUrl(topResult.matched_image)}
-                      alt="matched gallery"
-                      className="af-matched-img"
-                      onError={(e) => { e.target.style.display = 'none'; }}
-                    />
-                  </div>
-                  <p className="animal-face-subtle" style={{ marginTop: 8, cursor: 'pointer' }} onClick={() => openDetailsModal(topResult.animal_id)}>
-                    Click image or <strong>view details →</strong>
-                  </p>
-                </div>
-              )}
-
+              {/* Feedback */}
               {!feedbackSent ? (
-                <div className="animal-face-card af-feedback-card">
-                  <div className="animal-face-card-title">Feedback</div>
-                  <div className="af-feedback-actions">
-                    <button className="btn btn-success btn-sm" onClick={() => sendFeedback('correct')} disabled={feedbackLoading}>✓ Correct</button>
-                    <button className="btn btn-warning btn-sm" onClick={() => sendFeedback('wrong')} disabled={feedbackLoading}>✗ Wrong</button>
-                    <button className="btn btn-secondary btn-sm" onClick={() => sendFeedback('unknown')} disabled={feedbackLoading}>? Unknown</button>
+                <div className="af-card af-feedback-card">
+                  <div className="af-card-title">Was this identification correct?</div>
+                  <p className="af-hint" style={{ marginBottom: 12 }}>
+                    Select the correct candidate above, then tap a feedback button.
+                  </p>
+                  <div className="af-feedback-row">
+                    <button
+                      className="btn btn-success"
+                      onClick={() => sendFeedback('correct')}
+                      disabled={feedbackLoading}
+                    >
+                      ✓ Correct
+                    </button>
+                    <button
+                      className="btn btn-danger"
+                      onClick={() => sendFeedback('wrong')}
+                      disabled={feedbackLoading}
+                    >
+                      ✗ Wrong
+                    </button>
+                    <button
+                      className="btn btn-secondary"
+                      onClick={() => sendFeedback('unknown')}
+                      disabled={feedbackLoading}
+                    >
+                      ? Not Sure
+                    </button>
                   </div>
                   {selectedRank != null && (
-                    <div className="animal-face-subtle">
-                      Selected candidate rank: #{selectedRank}
-                    </div>
+                    <p className="af-hint" style={{ marginTop: 8 }}>
+                      Selected candidate: Rank #{selectedRank}
+                    </p>
                   )}
                 </div>
               ) : (
-                <div className="animal-face-card af-feedback-card af-feedback-done">
-                  <strong>✓ Feedback submitted</strong>
+                <div className="af-card af-feedback-done">
+                  <span>✓</span>
+                  <strong>Feedback submitted — thank you!</strong>
                 </div>
               )}
             </>
@@ -329,118 +420,63 @@ export default function AnimalFaceIdentifyPage() {
         </div>
       </div>
 
-      {showDetailsModal && (
-        <div className="animal-face-lightbox" onClick={closeDetailsModal}>
-          <div className="animal-face-lightbox-content af-details-modal" onClick={(e) => e.stopPropagation()}>
-            {!modalAnimalId ? (
-              <p className="animal-face-subtle">No animal selected.</p>
-            ) : modalLoading ? (
-              <p className="animal-face-subtle" style={{ padding: '20px', textAlign: 'center' }}>Loading animal details...</p>
-            ) : (
-              <>
-                <div className="animal-face-lightbox-header" style={{ padding: '14px 16px' }}>
-                  <div>
-                    <div style={{ fontSize: '0.76rem', color: '#999', marginBottom: '4px' }}>Animal Details</div>
-                    <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#6b3c00' }}>
-                      {modalDetails?.animal?.label || `Animal #${modalAnimalId}`}
-                    </h3>
-                  </div>
-                  <button type="button" className="btn btn-secondary btn-xs" onClick={closeDetailsModal}>Close</button>
-                </div>
-
-                <div style={{ padding: '0 16px 16px', overflowY: 'auto', maxHeight: 'calc(100vh - 200px)' }}>
-                  {modalDetails?.animal && (
-                    <>
-                      <div className="animal-face-card" style={{ marginBottom: '12px' }}>
-                        <div className="animal-face-card-title">Basic Information</div>
-                        <div className="af-details-grid">
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Animal ID</span>
-                            <span className="af-detail-value">#{modalDetails.animal.animal_id}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Farm ID</span>
-                            <span className="af-detail-value">{modalDetails.animal.farm_id || '—'}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Electronic ID</span>
-                            <span className="af-detail-value">{modalDetails.animal.e_id || '—'}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Visual ID</span>
-                            <span className="af-detail-value">{modalDetails.animal.v_id || '—'}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Status</span>
-                            <span className="af-detail-value">{modalDetails.animal.status || '—'}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Sex</span>
-                            <span className="af-detail-value">{modalDetails.animal.sex || '—'}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Date of Birth</span>
-                            <span className="af-detail-value">
-                              {modalDetails.animal.dob
-                                ? new Date(modalDetails.animal.dob).toLocaleDateString()
-                                : '—'}
-                            </span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Type</span>
-                            <span className="af-detail-value">{modalDetails.animal.type || '—'}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Breed</span>
-                            <span className="af-detail-value">{modalDetails.animal.breed || '—'}</span>
-                          </div>
-                          <div className="af-detail-item">
-                            <span className="af-detail-label">Color</span>
-                            <span className="af-detail-value">{modalDetails.animal.color || '—'}</span>
-                          </div>
-                        </div>
+      {/* ── Animal Details Modal ── */}
+      {detailsAnimal && (
+        <div className="af-modal-backdrop" onClick={() => setDetailsAnimal(null)}>
+          <div className="af-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="af-modal-header">
+              <div>
+                <span className="af-modal-eyebrow">Animal Profile</span>
+                <h3 className="af-modal-title">
+                  {detailsData?.animal?.label || `Animal #${detailsAnimal}`}
+                </h3>
+              </div>
+              <button className="af-modal-close" onClick={() => setDetailsAnimal(null)}>✕</button>
+            </div>
+            <div className="af-modal-body">
+              {detailsLoading && <div className="af-loading-state"><div className="af-spinner-lg" /><p>Loading…</p></div>}
+              {!detailsLoading && detailsData?.animal && (
+                <>
+                  <div className="af-detail-grid">
+                    {[
+                      ['Animal ID', `#${detailsData.animal.animal_id}`],
+                      ['Electronic ID', detailsData.animal.e_id],
+                      ['Visual ID', detailsData.animal.v_id],
+                      ['Farm', detailsData.animal.farm_id],
+                      ['Status', detailsData.animal.status],
+                      ['Sex', detailsData.animal.sex],
+                      ['Type', detailsData.animal.type],
+                      ['Breed', detailsData.animal.breed],
+                      ['Color', detailsData.animal.color],
+                      ['Date of Birth', detailsData.animal.dob ? new Date(detailsData.animal.dob).toLocaleDateString() : null],
+                    ].map(([label, val]) => val ? (
+                      <div key={label} className="af-detail-row">
+                        <span className="af-detail-label">{label}</span>
+                        <span className="af-detail-value">{val}</span>
                       </div>
-
-                      {modalDetails?.animal?.photo_url && (
-                        <div className="animal-face-card" style={{ marginBottom: '12px' }}>
-                          <div className="animal-face-card-title">Main Photo</div>
+                    ) : null)}
+                  </div>
+                  {detailsData.gallery?.length > 0 && (
+                    <>
+                      <div className="af-card-title" style={{ marginTop: 20 }}>
+                        Training Gallery ({detailsData.gallery.length} images)
+                      </div>
+                      <div className="af-gallery-grid">
+                        {detailsData.gallery.map((img, i) => (
                           <img
-                            src={modalDetails.animal.photo_url}
-                            alt="animal"
-                            style={{
-                              maxWidth: '100%',
-                              height: 'auto',
-                              maxHeight: '300px',
-                              objectFit: 'contain',
-                              borderRadius: '6px',
-                            }}
+                            key={i}
+                            src={animalFaceAPI.trainingFileUrl(img.file_path)}
+                            alt={`gallery ${i + 1}`}
+                            className="af-gallery-thumb"
                             onError={(e) => { e.target.style.display = 'none'; }}
                           />
-                        </div>
-                      )}
-
-                      {modalDetails?.gallery?.length > 0 && (
-                        <div className="animal-face-card">
-                          <div className="animal-face-card-title">Training Gallery ({modalDetails.gallery.length} images)</div>
-                          <div className="af-gallery-grid">
-                            {modalDetails.gallery.map((img, idx) => (
-                              <div key={idx} className="af-gallery-thumb-wrap">
-                                <img
-                                  src={animalFaceAPI.trainingFileUrl(img.file_path)}
-                                  alt={`gallery ${idx + 1}`}
-                                  className="af-gallery-thumb"
-                                  onError={(e) => { e.target.style.display = 'none'; }}
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                        ))}
+                      </div>
                     </>
                   )}
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
           </div>
         </div>
       )}

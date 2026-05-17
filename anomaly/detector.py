@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Any
@@ -11,6 +12,8 @@ from sqlalchemy import text
 
 from config.db import get_session
 from analysis.statistics import detect_outliers_iqr, detect_outliers_zscore
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================================================
@@ -350,16 +353,16 @@ def run_anomaly_detection(days_back: int = 30) -> AnomalyReport:
     """
     from datetime import datetime, timezone
 
-    print("  Detecting milk anomalies...")
+    logger.info("Detecting milk anomalies...")
     milk_signals = detect_milk_anomalies(days_back)
 
-    print("  Detecting activity anomalies...")
+    logger.info("Detecting activity anomalies...")
     activity_signals = detect_activity_anomalies(days_back)
 
-    print("  Detecting weight anomalies...")
+    logger.info("Detecting weight anomalies...")
     weight_signals = detect_weight_anomalies(days_back)
 
-    print("  Detecting data-entry anomalies...")
+    logger.info("Detecting data-entry anomalies...")
     entry_signals = detect_data_entry_anomalies()
 
     all_signals = milk_signals + activity_signals + weight_signals + entry_signals

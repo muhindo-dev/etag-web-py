@@ -17,7 +17,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
@@ -376,9 +376,7 @@ def generate_reproduction_report(days=365, farm_id=None):
         "active_pregnancies": active_pregnancies,
     }
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "reproduction"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("reproduction")
 
     timestamp = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     output_file = output_dir / f"reproduction_report_{timestamp}.json"

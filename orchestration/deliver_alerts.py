@@ -7,10 +7,11 @@ import json
 from pathlib import Path
 
 from alerts.rules import deliver_alerts, generate_early_warning_report
+from config.settings import get_output_path
 
 
 def _latest_warning_file() -> Path | None:
-    folder = Path("outputs/warnings")
+    folder = get_output_path("warnings")
     if not folder.exists():
         return None
     files = sorted(folder.glob("early_warning_*.json"), reverse=True)

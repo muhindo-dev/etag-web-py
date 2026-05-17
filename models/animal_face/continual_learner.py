@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import datetime
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union
 
 from .augmentation import augment_image_path, load_and_resize, TARGET_SIZE
 from .calibration import ConfidenceCalibrator
@@ -81,6 +81,90 @@ class ContinualLearner:
 
     def clear_pending(self) -> None:
         self._pending_new.clear()
+
+    # ── Retrain trigger logic (all 4 triggers) ────────────────────────────
+
+    def should_retrain(
+        self,
+        last_retrain_at: Optional[Union[datetime.datetime, str]],
+        n_feedback_since_last: int,
+        current_accuracy: Optional[float],
+        n_animals_now: int,
+        n_animals_at_last_train: int,
+        *,
+        # Tuneable thresholds
+        feedback_24h_threshold: int = 5,
+        accuracy_drop_threshold: float = 0.70,
+        gallery_growth_pct: float = 0.20,
+        weekly_feedback_threshold: int = 10,
+    ) -> tuple[bool, list[str]]:
+        """Check all 4 automatic retrain triggers.
+
+        Parameters
+        ----------
+        last_retrain_at         : datetime (or ISO string) of last training; None = never
+        n_feedback_since_last   : number of feedback items since last train
+        current_accuracy        : current top-1 accuracy (0–1); None = unknown
+        n_animals_now           : current gallery size in number of animals
+        n_animals_at_last_train : gallery size when last trained (for growth check)
+
+        Returns
+        -------
+        (should_retrain: bool, triggered_by: list[str])
+        """
+        reasons: list[str] = []
+
+        # Parse last_retrain_at
+        if isinstance(last_retrain_at, str) and last_retrain_at:
+            try:
+                last_retrain_at = datetime.datetime.fromisoformat(last_retrain_at)
+            except ValueError:
+                last_retrain_at = None
+
+        now = datetime.datetime.utcnow()
+
+        # Trigger 1: Feedback-driven — ≥5 corrections in 24h
+        if last_retrain_at is not None:
+            hours_since = (now - last_retrain_at.replace(tzinfo=None)).total_seconds() / 3600.0
+            if hours_since <= 24 and n_feedback_since_last >= feedback_24h_threshold:
+                reasons.append(
+                    f"feedback_burst: {n_feedback_since_last} corrections in last {hours_since:.1f}h "
+                    f"(threshold {feedback_24h_threshold})"
+                )
+        elif n_feedback_since_last >= feedback_24h_threshold:
+            reasons.append(
+                f"feedback_burst: {n_feedback_since_last} corrections since first use "
+                f"(no prior train)"
+            )
+
+        # Trigger 2: Accuracy-based — current accuracy < 70%
+        if current_accuracy is not None and current_accuracy < accuracy_drop_threshold:
+            reasons.append(
+                f"accuracy_drop: current top-1={current_accuracy:.1%} < threshold {accuracy_drop_threshold:.1%}"
+            )
+
+        # Trigger 3: Gallery growth — ≥20% new animals
+        if n_animals_at_last_train > 0:
+            growth = (n_animals_now - n_animals_at_last_train) / n_animals_at_last_train
+            if growth >= gallery_growth_pct:
+                reasons.append(
+                    f"gallery_growth: {n_animals_now} animals vs {n_animals_at_last_train} at "
+                    f"last train ({growth:.0%} growth, threshold {gallery_growth_pct:.0%})"
+                )
+        elif n_animals_now >= 2:
+            reasons.append(f"gallery_growth: {n_animals_now} animals but never trained")
+
+        # Trigger 4: Weekly — ≥10 feedback items since last train (time-gated: 7 days)
+        if last_retrain_at is not None:
+            days_since = (now - last_retrain_at.replace(tzinfo=None)).days
+            if days_since >= 7 and n_feedback_since_last >= weekly_feedback_threshold:
+                reasons.append(
+                    f"weekly_schedule: {days_since} days since last train, "
+                    f"{n_feedback_since_last} feedback items accumulated "
+                    f"(threshold {weekly_feedback_threshold})"
+                )
+
+        return len(reasons) > 0, reasons
 
     # ── Full incremental update ───────────────────────────────────────────
 

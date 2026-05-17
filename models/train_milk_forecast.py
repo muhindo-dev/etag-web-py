@@ -14,9 +14,10 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.model_selection import TimeSeriesSplit
 
 from features.feature_store import build_milk_rolling_features
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/models")
+OUTPUT_DIR = get_output_path("models")
 
 
 # ============================================================================
@@ -166,9 +167,10 @@ def run_milk_forecast(days_back: int = 365, horizon: int = 7) -> ModelReport:
         horizon: Forecast horizon in days (default: 7)
     """
     print(f"  Loading milk rolling features ({days_back} days)...")
-    milk_df = build_milk_rolling_features(days_back)
+    milk_result = build_milk_rolling_features(days_back)
 
-    if milk_df.empty:
+    if not milk_result.ok:
+        print(f"  Skipping milk forecast: {milk_result.status} — {milk_result.reason}")
         return ModelReport(
             generated_at=datetime.now(timezone.utc).isoformat(),
             farms_modeled=0, farms_skipped=0,
@@ -176,6 +178,7 @@ def run_milk_forecast(days_back: int = 365, horizon: int = 7) -> ModelReport:
             forecast_horizon_days=horizon, forecasts=[],
         )
 
+    milk_df = milk_result.data
     forecasts: list[ForecastResult] = []
     skipped = 0
     maes, rmses = [], []

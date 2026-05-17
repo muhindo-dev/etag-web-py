@@ -20,7 +20,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
@@ -312,9 +312,7 @@ def generate_field_reliability_report(days: int = 180) -> dict:
         "operator_event_attribution": operator_events,
     }
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "reliability"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("reliability")
 
     ts = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     out_file = output_dir / f"field_reliability_{ts}.json"

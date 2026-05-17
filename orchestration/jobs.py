@@ -16,9 +16,10 @@ from models.train_disease_risk import run_disease_risk_scoring, save_disease_ris
 from models.train_mortality_risk import run_mortality_risk_scoring, save_mortality_risk_report
 from orchestration.retention import cleanup_output_artifacts, save_retention_manifest
 from reports.executive_pack import build_executive_pack, write_executive_pack
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/orchestration")
+OUTPUT_DIR = get_output_path("orchestration")
 
 
 def _run_step(name: str, fn: Callable[[], Any], retries: int = 1) -> dict[str, Any]:

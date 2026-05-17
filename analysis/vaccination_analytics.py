@@ -16,7 +16,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
@@ -266,9 +266,7 @@ def generate_vaccination_report(days=365, farm_id=None, district_id=None):
         "campaign_breakdown": compute_campaign_breakdown(df),
     }
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "vaccination"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("vaccination")
 
     timestamp = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     output_file = output_dir / f"vaccination_report_{timestamp}.json"

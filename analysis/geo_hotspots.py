@@ -11,7 +11,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
-from config.settings import get_settings
+from config.settings import get_output_path
 
 logger = logging.getLogger(__name__)
 
@@ -203,7 +203,7 @@ def _sub_county_hotspots(session, start_date: date, end_date: date) -> list[dict
 
 
 def _district_anomaly_pressure() -> dict[int, int]:
-    path = _latest_file(Path("outputs") / "anomalies", "preventive_ops")
+    path = _latest_file(get_output_path("anomalies"), "preventive_ops")
     data = _load_json(path)
     signals = data.get("signals", []) if isinstance(data, dict) else []
     if not signals:
@@ -337,9 +337,7 @@ def generate_geo_hotspot_report(days: int = 90):
         "sub_county_hotspots": sub_county_hotspots,
     }
 
-    settings = get_settings()
-    output_dir = Path(settings.output_dir) / "hotspots"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = get_output_path("hotspots")
 
     ts = datetime.now().strftime("%Y%m%dT%H%M%SZ")
     out_file = output_dir / f"geo_hotspots_{ts}.json"

@@ -17,9 +17,10 @@ import pandas as pd
 from sqlalchemy import text
 
 from config.db import get_session
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/models")
+OUTPUT_DIR = get_output_path("models")
 
 
 @dataclass

@@ -15,9 +15,10 @@ from api.contracts import (
     WeeklyInsight, WeeklyInsightKPI, AnomalyAlert,
     QualityScorecardWidget, build_farm_summary_cards,
 )
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/reports")
+OUTPUT_DIR = get_output_path("reports")
 
 
 # ============================================================================
@@ -78,7 +79,7 @@ def _compute_active_farms_kpi(farm_df) -> WeeklyInsightKPI:
 
 def _load_latest_quality_snapshot() -> list[QualityScorecardWidget]:
     """Load most recent quality scorecard from outputs/quality_scores/."""
-    quality_dir = Path("outputs/quality_scores")
+    quality_dir = get_output_path("quality_scores")
     json_files = sorted(quality_dir.glob("quality_scorecard_*.json"), reverse=True)
     if not json_files:
         return []

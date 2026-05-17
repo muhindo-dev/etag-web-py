@@ -3,8 +3,13 @@
 Layout on disk
 --------------
 <version_dir>/
-    embedding_store.npz   — numpy arrays: embeddings (N,D), labels (N,) int
+    embedding_store.npz   — numpy arrays: embeddings (N,D), labels (N,) int  [legacy]
+    embedding_store.faiss — FAISS IndexFlatIP (primary when faiss is installed)
     embedding_store.json  — metadata list: [{animal_id, image_path, idx}, ...]
+
+The FAISS index is written alongside `.npz` so existing deployments that lack
+faiss-cpu continue to work via the numpy fallback.  On load, the FAISS index is
+preferred; `.npz` is the fallback.
 
 The store is append-friendly at build time but treated as immutable
 at inference time (a new version is always written after re-training).
@@ -17,11 +22,22 @@ add a lock if you move to multi-threaded or Gunicorn.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
+
+# Fix OpenMP duplicate-library issue on macOS when faiss-cpu and torch are both linked
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
+try:
+    import faiss as _faiss
+    _FAISS_AVAILABLE = True
+except ImportError:
+    _faiss = None  # type: ignore[assignment]
+    _FAISS_AVAILABLE = False
 
 
 @dataclass
@@ -33,21 +49,30 @@ class EmbeddingRecord:
 
 
 class EmbeddingStore:
-    """Stores embeddings + labels in memory; save/load from disk."""
+    """Stores embeddings + labels in memory; save/load from disk.
+
+    When faiss-cpu is installed, a FAISS IndexFlatIP is maintained alongside
+    the record list and persisted to `embedding_store.faiss`.  Callers can
+    access it via `.faiss_index` to avoid rebuilding at retrieval time.
+    """
 
     def __init__(self) -> None:
         self._records: list[EmbeddingRecord] = []
+        self._faiss_index: Optional[object] = None   # faiss.Index | None
 
     # ── Build ────────────────────────────────────────────────────────────
 
     def add(self, record: EmbeddingRecord) -> None:
         self._records.append(record)
+        self._faiss_index = None   # invalidate; rebuilt on next access
 
     def add_batch(self, records: list[EmbeddingRecord]) -> None:
         self._records.extend(records)
+        self._faiss_index = None
 
     def clear(self) -> None:
         self._records.clear()
+        self._faiss_index = None
 
     # ── Properties ───────────────────────────────────────────────────────
 
@@ -79,6 +104,28 @@ class EmbeddingStore:
     def records(self) -> list[EmbeddingRecord]:
         return list(self._records)
 
+    # ── FAISS index ───────────────────────────────────────────────────────
+
+    def _rebuild_faiss_index(self) -> None:
+        """Build (or rebuild) the in-memory FAISS IndexFlatIP from current records."""
+        if not _FAISS_AVAILABLE or not self._records:
+            self._faiss_index = None
+            return
+        gallery = self.embeddings_matrix()   # (N, D)
+        d = gallery.shape[1]
+        index = _faiss.IndexFlatIP(d)
+        index.add(gallery.astype(np.float32))
+        self._faiss_index = index
+
+    @property
+    def faiss_index(self) -> Optional[object]:
+        """Return the FAISS index, building it lazily if needed. None if faiss unavailable."""
+        if not _FAISS_AVAILABLE:
+            return None
+        if self._faiss_index is None and self._records:
+            self._rebuild_faiss_index()
+        return self._faiss_index
+
     # ── Per-animal prototype ──────────────────────────────────────────────
 
     def compute_prototypes(self) -> dict[int, np.ndarray]:
@@ -100,17 +147,29 @@ class EmbeddingStore:
     # ── Persist ───────────────────────────────────────────────────────────
 
     def save(self, directory: str | Path) -> None:
-        """Save to <directory>/embedding_store.{npz,json}."""
+        """Save to <directory>/embedding_store.{npz,faiss,json}.
+
+        Writes both .npz (numpy fallback) and .faiss (primary when faiss available)
+        so deployments with or without faiss-cpu can load the store.
+        """
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
 
         embeddings = self.embeddings_matrix()
         labels = self.labels_array()
+
+        # Keep .npz for backward compat / numpy-only deployments
         np.savez_compressed(
             directory / "embedding_store.npz",
             embeddings=embeddings,
             labels=labels,
         )
+
+        # Write FAISS index for fast load in faiss-enabled deployments
+        if _FAISS_AVAILABLE and self._records:
+            idx = self.faiss_index
+            if idx is not None:
+                _faiss.write_index(idx, str(directory / "embedding_store.faiss"))
 
         metadata = [
             {
@@ -125,11 +184,29 @@ class EmbeddingStore:
             json.dump(metadata, f, indent=2)
 
     def load(self, directory: str | Path) -> "EmbeddingStore":
-        """Load from <directory>/embedding_store.{npz,json}."""
+        """Load from <directory>/embedding_store.{faiss|npz,json}.
+
+        Prefers .faiss index (fast startup); falls back to .npz for legacy stores.
+        """
         directory = Path(directory)
-        npz = np.load(directory / "embedding_store.npz")
-        embeddings = npz["embeddings"].astype(np.float32)
-        labels = npz["labels"].astype(np.int64)
+
+        # Load embeddings — FAISS index (primary) or .npz (fallback)
+        faiss_path = directory / "embedding_store.faiss"
+        npz_path = directory / "embedding_store.npz"
+
+        if _FAISS_AVAILABLE and faiss_path.exists():
+            self._faiss_index = _faiss.read_index(str(faiss_path))
+            # Reconstruct embeddings from FAISS index for record population
+            n = self._faiss_index.ntotal
+            d = self._faiss_index.d
+            embeddings = np.zeros((n, d), dtype=np.float32)
+            self._faiss_index.reconstruct_n(0, n, embeddings)
+            labels = None   # will be populated from JSON below
+        else:
+            self._faiss_index = None
+            npz = np.load(npz_path)
+            embeddings = npz["embeddings"].astype(np.float32)
+            labels = npz["labels"].astype(np.int64)
 
         with open(directory / "embedding_store.json") as f:
             metadata_list = json.load(f)
@@ -143,7 +220,7 @@ class EmbeddingStore:
                 EmbeddingRecord(
                     animal_id=animal_id,
                     image_path=image_path,
-                    embedding=embeddings[i],
+                    embedding=embeddings[i] if i < len(embeddings) else np.zeros(embeddings.shape[1], dtype=np.float32),
                     metadata=extra,
                 )
             )

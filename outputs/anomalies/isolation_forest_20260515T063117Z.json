@@ -1,0 +1,1071 @@
+{
+  "generated_at": "2026-05-15T06:31:17.682536+00:00",
+  "days_analyzed": 180,
+  "farms_processed": 6,
+  "contamination_used": 0.1019,
+  "best_hyperparams": {
+    "n_estimators": 100,
+    "max_samples": 1.0,
+    "max_features": 0.5
+  },
+  "feature_cols": [
+    "daily_milk",
+    "treatment_count",
+    "batch_treatment_count",
+    "event_count",
+    "milk_z",
+    "treatment_burst_3d"
+  ],
+  "evaluation": {
+    "known_anomaly_evaluation": [
+      {
+        "farm_id": 186,
+        "event_date": "2026-04-30",
+        "anomaly_score": 0.7559,
+        "median_score": 0.3508,
+        "flagged_correctly": true
+      }
+    ],
+    "global_median_score": 0.3508
+  },
+  "signals": [
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.7559,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.756): event_count=512.00; treatment_burst_3d=450.00; treatment_count=448.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-30"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.6987,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.699): event_count=343.00; daily_milk=335.00; treatment_count=284.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-05-06"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.6781,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.678): event_count=330.00; treatment_count=280.00; treatment_burst_3d=280.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-03-26"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.66,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.660): daily_milk=511.00; event_count=96.00; milk_z=3.54",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-03-17"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.6415,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.641): treatment_burst_3d=293.00; daily_milk=292.00; event_count=215.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-24"
+    },
+    {
+      "entity_id": 21486,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.6355,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.636): milk_z=10.29; daily_milk=4.00; event_count=1.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-03-10"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.628,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.628): daily_milk=257.00; event_count=97.00; treatment_count=46.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-03-05"
+    },
+    {
+      "entity_id": 21486,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.6212,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.621): milk_z=7.69; daily_milk=3.00; event_count=1.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2025-11-25"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.6131,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.613): daily_milk=310.00; event_count=197.00; treatment_burst_3d=143.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-01-06"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.6066,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.607): daily_milk=286.00; treatment_burst_3d=261.00; event_count=178.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-01-12"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5967,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.597): daily_milk=269.00; event_count=178.00; treatment_count=124.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-02-17"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5945,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.595): treatment_burst_3d=455.00; daily_milk=315.00; event_count=64.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-05-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5875,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.587): treatment_burst_3d=453.00; daily_milk=338.00; event_count=60.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-05-02"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5871,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.587): daily_milk=274.00; event_count=174.00; treatment_count=118.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2025-12-17"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5842,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.584): daily_milk=309.00; event_count=188.00; treatment_count=132.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-22"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5762,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.576): treatment_burst_3d=124.00; milk_z=-3.89; daily_milk=0.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-02-18"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5753,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.575): daily_milk=293.00; event_count=191.00; treatment_count=136.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-01-11"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5751,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.575): daily_milk=304.00; event_count=67.00; treatment_burst_3d=18.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-01-03"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5738,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.574): daily_milk=302.00; treatment_burst_3d=171.00; event_count=66.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-25"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5667,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.567): event_count=143.00; milk_z=-3.89; daily_milk=0.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-02-11"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5629,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.563): event_count=371.00; daily_milk=322.00; treatment_count=2.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-29"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5592,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.559): event_count=616.00; daily_milk=316.00; treatment_burst_3d=3.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-04"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5553,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.555): treatment_burst_3d=17.00; milk_z=-3.89; daily_milk=0.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-01-04"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5532,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.553): event_count=499.00; daily_milk=336.00; milk_z=1.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-05-13"
+    },
+    {
+      "entity_id": 21486,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5218,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.522): treatment_count=2.00; event_count=2.00; treatment_burst_3d=2.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-24"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5201,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.520): daily_milk=334.00; treatment_burst_3d=284.00; event_count=57.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-05-08"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.5105,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.510): daily_milk=340.00; event_count=63.00; treatment_count=3.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-05-09"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4975,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.498): event_count=466.00; daily_milk=314.00; milk_z=0.68",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-28"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4893,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.489): event_count=375.00; daily_milk=250.00; milk_z=-0.25",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-02-12"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4886,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.489): daily_milk=267.00; event_count=167.00; treatment_count=1.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2025-12-11"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4873,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.487): event_count=508.00; daily_milk=286.00; treatment_burst_3d=2.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4866,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.487): daily_milk=291.00; event_count=62.00; treatment_count=7.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-09"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4859,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.486): daily_milk=316.00; treatment_burst_3d=284.00; event_count=57.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-05-07"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4836,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.484): daily_milk=296.00; treatment_burst_3d=261.00; event_count=56.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-01-13"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4778,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.478): treatment_burst_3d=280.00; daily_milk=277.00; event_count=52.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-03-27"
+    },
+    {
+      "entity_id": 21486,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4757,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.476): event_count=476.00; milk_z=-0.11; daily_milk=0.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-04-30"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "multivariate_isolation_forest",
+      "severity": "high",
+      "metric_value": 0.4741,
+      "expected_range": [
+        0.3259,
+        0.3987
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "IF anomaly (score=0.474): daily_milk=280.00; treatment_burst_3d=280.00; event_count=52.00",
+      "recommended_action": "Investigate farm immediately \u2014 composite stress signal",
+      "detected_on": "2026-03-28"
+    }
+  ],
+  "top_anomalies": [
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-30",
+      "anomaly_score": 0.7559,
+      "features": {
+        "daily_milk": 324.0,
+        "treatment_count": 448.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 512.0,
+        "milk_z": 0.821,
+        "treatment_burst_3d": 450.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-05-06",
+      "anomaly_score": 0.6987,
+      "features": {
+        "daily_milk": 335.0,
+        "treatment_count": 284.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 343.0,
+        "milk_z": 0.981,
+        "treatment_burst_3d": 284.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-26",
+      "anomaly_score": 0.6781,
+      "features": {
+        "daily_milk": 273.0,
+        "treatment_count": 280.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 330.0,
+        "milk_z": 0.08,
+        "treatment_burst_3d": 280.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-17",
+      "anomaly_score": 0.66,
+      "features": {
+        "daily_milk": 511.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 96.0,
+        "milk_z": 3.539,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-24",
+      "anomaly_score": 0.6415,
+      "features": {
+        "daily_milk": 292.0,
+        "treatment_count": 161.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 215.0,
+        "milk_z": 0.356,
+        "treatment_burst_3d": 293.0
+      }
+    },
+    {
+      "farm_id": 21486,
+      "event_date": "2026-03-10",
+      "anomaly_score": 0.6355,
+      "features": {
+        "daily_milk": 4.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 1.0,
+        "milk_z": 10.291,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-05",
+      "anomaly_score": 0.628,
+      "features": {
+        "daily_milk": 257.0,
+        "treatment_count": 46.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 97.0,
+        "milk_z": -0.152,
+        "treatment_burst_3d": 46.0
+      }
+    },
+    {
+      "farm_id": 21486,
+      "event_date": "2025-11-25",
+      "anomaly_score": 0.6212,
+      "features": {
+        "daily_milk": 3.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 1.0,
+        "milk_z": 7.691,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-06",
+      "anomaly_score": 0.6131,
+      "features": {
+        "daily_milk": 310.0,
+        "treatment_count": 141.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 197.0,
+        "milk_z": 0.618,
+        "treatment_burst_3d": 143.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-12",
+      "anomaly_score": 0.6066,
+      "features": {
+        "daily_milk": 286.0,
+        "treatment_count": 125.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 178.0,
+        "milk_z": 0.269,
+        "treatment_burst_3d": 261.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-02-17",
+      "anomaly_score": 0.5967,
+      "features": {
+        "daily_milk": 269.0,
+        "treatment_count": 124.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 178.0,
+        "milk_z": 0.022,
+        "treatment_burst_3d": 124.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-05-01",
+      "anomaly_score": 0.5945,
+      "features": {
+        "daily_milk": 315.0,
+        "treatment_count": 5.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 64.0,
+        "milk_z": 0.691,
+        "treatment_burst_3d": 455.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-05-02",
+      "anomaly_score": 0.5875,
+      "features": {
+        "daily_milk": 338.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 60.0,
+        "milk_z": 1.025,
+        "treatment_burst_3d": 453.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2025-12-17",
+      "anomaly_score": 0.5871,
+      "features": {
+        "daily_milk": 274.0,
+        "treatment_count": 118.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 174.0,
+        "milk_z": 0.095,
+        "treatment_burst_3d": 118.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-22",
+      "anomaly_score": 0.5842,
+      "features": {
+        "daily_milk": 309.0,
+        "treatment_count": 132.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 188.0,
+        "milk_z": 0.603,
+        "treatment_burst_3d": 132.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-02-18",
+      "anomaly_score": 0.5762,
+      "features": {
+        "daily_milk": 0.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 0.0,
+        "milk_z": -3.887,
+        "treatment_burst_3d": 124.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-11",
+      "anomaly_score": 0.5753,
+      "features": {
+        "daily_milk": 293.0,
+        "treatment_count": 136.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 191.0,
+        "milk_z": 0.371,
+        "treatment_burst_3d": 136.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-03",
+      "anomaly_score": 0.5751,
+      "features": {
+        "daily_milk": 304.0,
+        "treatment_count": 13.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 67.0,
+        "milk_z": 0.531,
+        "treatment_burst_3d": 18.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-25",
+      "anomaly_score": 0.5738,
+      "features": {
+        "daily_milk": 302.0,
+        "treatment_count": 10.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 66.0,
+        "milk_z": 0.502,
+        "treatment_burst_3d": 171.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-02-11",
+      "anomaly_score": 0.5667,
+      "features": {
+        "daily_milk": 0.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 143.0,
+        "milk_z": -3.887,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-29",
+      "anomaly_score": 0.5629,
+      "features": {
+        "daily_milk": 322.0,
+        "treatment_count": 2.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 371.0,
+        "milk_z": 0.792,
+        "treatment_burst_3d": 2.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-04",
+      "anomaly_score": 0.5592,
+      "features": {
+        "daily_milk": 316.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 616.0,
+        "milk_z": 0.705,
+        "treatment_burst_3d": 3.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-04",
+      "anomaly_score": 0.5553,
+      "features": {
+        "daily_milk": 0.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 0.0,
+        "milk_z": -3.887,
+        "treatment_burst_3d": 17.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-05-13",
+      "anomaly_score": 0.5532,
+      "features": {
+        "daily_milk": 336.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 499.0,
+        "milk_z": 0.996,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 21486,
+      "event_date": "2026-04-24",
+      "anomaly_score": 0.5218,
+      "features": {
+        "daily_milk": 0.0,
+        "treatment_count": 2.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 2.0,
+        "milk_z": -0.108,
+        "treatment_burst_3d": 2.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-05-08",
+      "anomaly_score": 0.5201,
+      "features": {
+        "daily_milk": 334.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 57.0,
+        "milk_z": 0.967,
+        "treatment_burst_3d": 284.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-05-09",
+      "anomaly_score": 0.5105,
+      "features": {
+        "daily_milk": 340.0,
+        "treatment_count": 3.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 63.0,
+        "milk_z": 1.054,
+        "treatment_burst_3d": 3.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-28",
+      "anomaly_score": 0.4975,
+      "features": {
+        "daily_milk": 314.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 466.0,
+        "milk_z": 0.676,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-02-12",
+      "anomaly_score": 0.4893,
+      "features": {
+        "daily_milk": 250.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 375.0,
+        "milk_z": -0.254,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2025-12-11",
+      "anomaly_score": 0.4886,
+      "features": {
+        "daily_milk": 267.0,
+        "treatment_count": 1.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 167.0,
+        "milk_z": -0.007,
+        "treatment_burst_3d": 1.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-01",
+      "anomaly_score": 0.4873,
+      "features": {
+        "daily_milk": 286.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 508.0,
+        "milk_z": 0.269,
+        "treatment_burst_3d": 2.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-04-09",
+      "anomaly_score": 0.4866,
+      "features": {
+        "daily_milk": 291.0,
+        "treatment_count": 7.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 62.0,
+        "milk_z": 0.342,
+        "treatment_burst_3d": 7.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-05-07",
+      "anomaly_score": 0.4859,
+      "features": {
+        "daily_milk": 316.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 57.0,
+        "milk_z": 0.705,
+        "treatment_burst_3d": 284.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-01-13",
+      "anomaly_score": 0.4836,
+      "features": {
+        "daily_milk": 296.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 56.0,
+        "milk_z": 0.414,
+        "treatment_burst_3d": 261.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-27",
+      "anomaly_score": 0.4778,
+      "features": {
+        "daily_milk": 277.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 52.0,
+        "milk_z": 0.138,
+        "treatment_burst_3d": 280.0
+      }
+    },
+    {
+      "farm_id": 21486,
+      "event_date": "2026-04-30",
+      "anomaly_score": 0.4757,
+      "features": {
+        "daily_milk": 0.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 476.0,
+        "milk_z": -0.108,
+        "treatment_burst_3d": 0.0
+      }
+    },
+    {
+      "farm_id": 186,
+      "event_date": "2026-03-28",
+      "anomaly_score": 0.4741,
+      "features": {
+        "daily_milk": 280.0,
+        "treatment_count": 0.0,
+        "batch_treatment_count": 0.0,
+        "event_count": 52.0,
+        "milk_z": 0.182,
+        "treatment_burst_3d": 280.0
+      }
+    }
+  ]
+}

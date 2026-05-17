@@ -183,3 +183,21 @@
 9. ✨ **Full prediction logging** — top5_animal_ids, raw_scores, calibrated_percentages, model_version, embedding_version, user_feedback, post_review_label
 10. ✨ Stack info updated: no more "SCRFD (planned)" or "FAISS (planned)" stale strings
 
+I want you yo focus on farm with id 186 , I want you yo analyze its real data from database. focusing only and only on drug usage. you will use database events and finance records. dont just guess, but look at detail for the real data in the database. understand it. 
+come up with a perfect, complete and clean report about usgag of drugs. think deeply and creatively, include different interesting things;
+- such as;- 
+- drugs used
+- trends
+- monethly
+- change
+- some important graphs
+- some important summary
+- financials 
+- top 10 animals..
+- red flags 
+- accountability of drugs
+- etc.
+- be very creative.
+- come up with other more nice metircs you think boss can be intrested in.
+- i suggest you use latext to create a report and then later complike it to pdf. but if you have a better and perfect aproach , you cna use it. 
+- make the report be very proffesional, perfect, well designed and well branded , genrated by the system with our releant logos included, name, dates ... ect. to be presnted to the farm own, infomration already in database.

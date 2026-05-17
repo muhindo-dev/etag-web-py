@@ -8,9 +8,11 @@ from pathlib import Path
 import json
 
 
-OUTPUTS = Path("outputs")
-WARNINGS_DIR = OUTPUTS / "warnings"
-ALERTS_DIR = OUTPUTS / "alerts"
+from config.settings import get_output_path
+
+OUTPUTS = get_output_path()                          # …/outputs/
+WARNINGS_DIR = get_output_path("warnings")
+ALERTS_DIR = get_output_path("alerts")
 ALERT_STATE_PATH = ALERTS_DIR / "alert_state_latest.json"
 
 LEVEL_ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}

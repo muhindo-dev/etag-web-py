@@ -1,0 +1,72 @@
+{
+  "1": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/1/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/1/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/1/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/1/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/1/img_4.png"
+  ],
+  "2": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/2/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/2/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/2/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/2/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/2/img_4.png"
+  ],
+  "3": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/3/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/3/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/3/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/3/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/3/img_4.png"
+  ],
+  "4": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/4/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/4/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/4/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/4/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/4/img_4.png"
+  ],
+  "5": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/5/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/5/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/5/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/5/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/5/img_4.png"
+  ],
+  "6": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/6/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/6/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/6/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/6/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/6/img_4.png"
+  ],
+  "7": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/7/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/7/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/7/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/7/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/7/img_4.png"
+  ],
+  "8": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/8/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/8/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/8/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/8/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/8/img_4.png"
+  ],
+  "9": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/9/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/9/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/9/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/9/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/9/img_4.png"
+  ],
+  "10": [
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/10/img_0.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/10/img_1.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/10/img_2.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/10/img_3.png",
+    "/Applications/MAMP/htdocs/etag-web-py/tests/fixtures/animal_face_eval/10/img_4.png"
+  ]
+}

@@ -223,10 +223,17 @@ export const animalFaceAPI = {
   experiments: (limit = 20) => api.get('/animal-face/experiments', { params: { limit } }),
   /** POST /api/animal-face/retrain — force a full retrain immediately */
   retrain: () => api.post('/animal-face/retrain'),
+  /** POST /api/animal-face/retrain/from-disk — retrain using images on disk */
+  retrainFromDisk: () => api.post('/animal-face/retrain/from-disk'),
   /** POST /api/animal-face/retrain/from-feedback — retrain seeded by feedback corrections */
   retrainFromFeedback: () => api.post('/animal-face/retrain/from-feedback'),
   /** GET /api/animal-face/retrain/status — current async retrain job status */
   retrainStatus: () => api.get('/animal-face/retrain/status'),
+  /** GET /api/animal-face/versions */
+  modelVersions: (limit = 20) => api.get('/animal-face/versions', { params: { limit } }),
+  /** GET /api/animal-face/confidence-trend/:animalId */
+  confidenceTrend: (animalId, days = 30) =>
+    api.get(`/animal-face/confidence-trend/${animalId}`, { params: { days } }),
 
   // ── Animal DB lookup ─────────────────────────────────────────────────
   /** GET /api/animal-face/animals/lookup?ids=1,2,3 */

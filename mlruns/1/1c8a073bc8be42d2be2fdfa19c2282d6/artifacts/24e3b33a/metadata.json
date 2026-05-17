@@ -1,0 +1,33 @@
+{
+  "version": "24e3b33a",
+  "trained_at": "2026-05-15T08:12:41.631258",
+  "n_animals": 5,
+  "n_images": 15,
+  "animal_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "top1_accuracy": 0.0,
+  "top5_accuracy": 1.0,
+  "mrr": 0.4,
+  "auroc": 0.6,
+  "unknown_threshold": 0.8,
+  "extractor_backend": "torch+timm-efficientnet_b0",
+  "extractor_n_components": 134,
+  "quality_report_summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "fallback_images_used": 15
+  },
+  "per_animal_top1": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0
+  }
+}

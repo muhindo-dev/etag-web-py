@@ -3,50 +3,83 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import csv
 import sys
 from io import StringIO
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
+from uuid import uuid4
 
 # Fix OpenMP duplicate-library crash on macOS (faiss-cpu + torch both use libomp)
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
-from flask import Flask, jsonify, request, Response, send_file
+from flask import Flask, jsonify, request, Response, send_file, g
 
 # Allow running as `python api/app.py` by adding project root to import path.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+# Configure structured logging before any module imports write their first log.
+from config.logging_config import configure_logging, get_recent_logs  # noqa: E402
+from api.validators import (  # noqa: E402
+    validate_body,
+    MonitoringProfileCreate,
+    LiveRunRequest,
+    ResolutionCreate,
+    KpiResolveRequest,
+    TrainSessionCreate,
+    SelectedAnimalsRequest,
+    FeedbackCreate,
+    StreamEventsRequest,
+)
+from api.rate_limiter import init_limiter, detect_limit, retrain_limit  # noqa: E402
+_debug_mode = os.environ.get("FLASK_ENV", "development") != "production"
+configure_logging(debug=_debug_mode)
+
 app = Flask(__name__)
+logger = logging.getLogger(__name__)
+init_limiter(app)
 
-OUTPUTS = Path("outputs")
+from api.metrics import init_metrics  # noqa: E402
+init_metrics(app)
 
-ALLOWED_DEV_ORIGINS = {
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:5174",
-    "http://127.0.0.1:5174",
-}
+from config.settings import get_output_path  # noqa: E402 — must follow sys.path setup
+from config.cache import cached_result, invalidate_all as _cache_invalidate_all, cache_stats as _cache_stats  # noqa: E402
+
+_cors_env = os.environ.get(
+    "CORS_ORIGINS",
+    "https://u-lits.com,http://localhost:8888,http://localhost:3000",
+)
+ALLOWED_ORIGINS: frozenset[str] = frozenset(
+    o.strip() for o in _cors_env.split(",") if o.strip()
+)
+
+
+@app.before_request
+def _set_request_id() -> None:
+    """Attach a UUID request_id to Flask g so all log records carry it."""
+    g.request_id = str(uuid4())
+    g.farm_id = request.args.get("farm_id") or request.view_args and request.view_args.get("farm_id")
+    g._request_start = datetime.now(timezone.utc)
 
 
 @app.after_request
 def add_default_headers(response: Response):
-    """Apply consistent security and CORS headers for browser AJAX clients."""
+    """Apply CORS and security headers. Only allowlisted origins receive ACAO."""
     origin = request.headers.get("Origin")
-    if origin and origin in ALLOWED_DEV_ORIGINS:
+    # Always set Vary: Origin so caches/proxies don't serve wrong ACAO to clients
+    response.headers["Vary"] = "Origin"
+    if origin and origin in ALLOWED_ORIGINS:
         response.headers["Access-Control-Allow-Origin"] = origin
-        response.headers["Vary"] = "Origin"
-    else:
-        response.headers["Access-Control-Allow-Origin"] = "*"
+    # No wildcard fallback — unlisted origins receive no ACAO header
 
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, user"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["X-Request-ID"] = getattr(g, "request_id", "")
     return response
 
 
@@ -56,19 +89,36 @@ def api_options(_path: str):
     return ("", 204)
 
 
+# ── Admin: logs ──────────────────────────────────────────────────────────────
+
+@app.route("/api/logs/recent")
+def api_logs_recent():
+    """Return recent in-memory log entries for admin inspection.
+
+    Query params:
+      level=ERROR   — only return records at this level or above
+      limit=50      — max records to return (default 100, capped at 500)
+    """
+    level = request.args.get("level")
+    limit = min(int(request.args.get("limit", 100)), 500)
+    entries = get_recent_logs(level=level, limit=limit)
+    return jsonify({"count": len(entries), "logs": entries})
+
+
 # ============================================================================
 # Helpers
 # ============================================================================
 
 def _latest_file(directory: str, prefix: str) -> Path | None:
     """Return the most recently created file in outputs/{directory}/ matching prefix."""
-    folder = OUTPUTS / directory
+    folder = get_output_path(directory)
     if not folder.exists():
         return None
     matches = sorted(folder.glob(f"{prefix}_*.json"), reverse=True)
     return matches[0] if matches else None
 
 
+@cached_result("json_file_cache", ttl=300)
 def _load_json(path: Path) -> dict | list | None:
     try:
         return json.loads(path.read_text())
@@ -76,8 +126,46 @@ def _load_json(path: Path) -> dict | list | None:
         return None
 
 
-def _error(message: str, code: int = 404):
-    return jsonify({"error": message}), code
+def _ok(data=None, message: str = "Success", http_code: int = 200):
+    """Standard success envelope: {"code": "1", "message": "...", "data": ...}"""
+    return jsonify({"code": "1", "message": message, "data": data}), http_code
+
+
+def _error(message: str, code: int = 400, error_code: str = "ERROR"):
+    """Standard error envelope: {"code": "0", "message": "...", "error_code": "...", "data": null}"""
+    return jsonify({"code": "0", "message": message, "error_code": error_code, "data": None}), code
+
+
+# ── Global error handlers ─────────────────────────────────────────────────────
+
+@app.errorhandler(400)
+def handle_400(exc):
+    return _error(str(exc) or "Bad request", 400, "BAD_REQUEST")
+
+
+@app.errorhandler(404)
+def handle_404(exc):
+    return _error(str(exc) or "Not found", 404, "NOT_FOUND")
+
+
+@app.errorhandler(405)
+def handle_405(exc):
+    return _error("Method not allowed", 405, "METHOD_NOT_ALLOWED")
+
+
+@app.errorhandler(422)
+def handle_422(exc):
+    return _error(str(exc) or "Unprocessable entity", 422, "UNPROCESSABLE")
+
+
+@app.errorhandler(429)
+def handle_429(exc):
+    return _error("Too many requests — please slow down", 429, "RATE_LIMITED")
+
+
+@app.errorhandler(500)
+def handle_500(exc):
+    return _error("Internal server error", 500, "INTERNAL_ERROR")
 
 
 def _csv_response(filename: str, headers: list[str], rows: list[list]):
@@ -126,12 +214,188 @@ def root():
 
 @app.route("/api/health", methods=["GET"])
 def health():
-    """Liveness check."""
+    """Comprehensive health check — DB, models, disk, output directory."""
+    import shutil
+    from config.settings import get_output_path
+
+    now_ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checks: dict = {}
+    critical_failures: list[str] = []
+
+    # ── DB connectivity ────────────────────────────────────────────────────
+    try:
+        from config.db import create_db_engine
+        from sqlalchemy import text as _text
+        with create_db_engine().connect() as _conn:
+            _conn.execute(_text("SELECT 1"))
+        checks["db"] = "connected"
+    except Exception as exc:
+        checks["db"] = f"error: {exc}"
+        critical_failures.append("db")
+
+    # ── Animal face model ──────────────────────────────────────────────────
+    try:
+        model_dir = get_output_path("animal_face", "model")
+        meta_files = sorted(model_dir.glob("*/metadata.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if meta_files:
+            meta = json.loads(meta_files[0].read_text())
+            checks["animal_face_model"] = {
+                "version": meta.get("version"),
+                "trained_at": meta.get("trained_at"),
+                "loaded": True,
+                "n_animals": meta.get("n_animals", 0),
+                "n_images": meta.get("n_images", 0),
+                "top1_accuracy": meta.get("top1_accuracy"),
+            }
+        else:
+            checks["animal_face_model"] = {"loaded": False, "reason": "no model files found"}
+    except Exception as exc:
+        checks["animal_face_model"] = {"loaded": False, "error": str(exc)}
+
+    # ── Disease risk model ─────────────────────────────────────────────────
+    try:
+        risk_dir = get_output_path("models")
+        risk_files = sorted(risk_dir.glob("disease_risk_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if risk_files:
+            risk_data = json.loads(risk_files[0].read_text())
+            model_meta = risk_data.get("model_metadata", {})
+            checks["disease_risk_model"] = {
+                "loaded": True,
+                "version": model_meta.get("model_version"),
+                "trained_at": model_meta.get("trained_at"),
+                "n_farms": risk_data.get("n_farms"),
+            }
+        else:
+            checks["disease_risk_model"] = {"loaded": False, "reason": "no model files found"}
+    except Exception as exc:
+        checks["disease_risk_model"] = {"loaded": False, "error": str(exc)}
+
+    # ── Milk forecast model ────────────────────────────────────────────────
+    try:
+        forecast_dir = get_output_path("models")
+        fc_files = sorted(forecast_dir.glob("milk_forecast_v2_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if fc_files:
+            fc_data = json.loads(fc_files[0].read_text())
+            checks["milk_forecast_model"] = {
+                "loaded": True,
+                "generated_at": fc_data.get("generated_at"),
+                "n_farms": len(fc_data.get("farms", [])),
+                "horizon_days": fc_data.get("horizon_days"),
+                "backend": fc_data.get("backend"),
+            }
+        else:
+            checks["milk_forecast_model"] = {"loaded": False, "reason": "no forecast files found"}
+    except Exception as exc:
+        checks["milk_forecast_model"] = {"loaded": False, "error": str(exc)}
+
+    # ── Disk space ─────────────────────────────────────────────────────────
+    try:
+        output_dir = get_output_path()
+        usage = shutil.disk_usage(str(output_dir))
+        checks["disk_free_gb"] = round(usage.free / 1e9, 2)
+        checks["disk_total_gb"] = round(usage.total / 1e9, 2)
+        if usage.free < 1e9:  # < 1 GB free
+            critical_failures.append("disk_low")
+    except Exception as exc:
+        checks["disk_free_gb"] = None
+        checks["disk_error"] = str(exc)
+
+    # ── Output directory writable ──────────────────────────────────────────
+    try:
+        output_dir = get_output_path()
+        output_dir.mkdir(parents=True, exist_ok=True)
+        _test_file = output_dir / ".health_write_test"
+        _test_file.write_text("ok")
+        _test_file.unlink()
+        checks["output_dir_writable"] = True
+    except Exception as exc:
+        checks["output_dir_writable"] = False
+        checks["output_dir_error"] = str(exc)
+        critical_failures.append("output_dir")
+
+    overall = "ok" if not critical_failures else "degraded"
+    status_code = 200 if overall == "ok" else 503
+    return jsonify({"status": overall, "timestamp": now_ts, **checks}), status_code
+
+
+@app.route("/api/health/deep", methods=["GET"])
+def health_deep():
+    """Deep health check — runs a test inference with a synthetic image."""
+    import io
+    import struct
+    import zlib
+
+    now_ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    # Build a minimal valid 8×8 white PNG in pure Python (no Pillow needed)
+    def _tiny_png(w: int = 8, h: int = 8) -> bytes:
+        def _chunk(name: bytes, data: bytes) -> bytes:
+            c = struct.pack(">I", len(data)) + name + data
+            return c + struct.pack(">I", zlib.crc32(name + data) & 0xFFFFFFFF)
+        header = b"\x89PNG\r\n\x1a\n"
+        ihdr = _chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+        raw = b"".join(b"\x00" + b"\xFF\xFF\xFF" * w for _ in range(h))
+        idat = _chunk(b"IDAT", zlib.compress(raw))
+        iend = _chunk(b"IEND", b"")
+        return header + ihdr + idat + iend
+
+    model_loaded = False
+    model_detail: str = "not checked"
+    inference_note: str = "not attempted"
+    try:
+        import tempfile
+        import os
+        from models.animal_face.pipeline import get_pipeline
+        pipeline = get_pipeline()
+        status_info = pipeline.get_status()
+        model_loaded = status_info.get("is_trained", False)
+        model_detail = (
+            f"v{status_info.get('version')} n_animals={status_info.get('n_animals')}"
+            if model_loaded else status_info.get("message", "not trained")
+        )
+        # Attempt inference on synthetic image — failure here is non-critical
+        if model_loaded:
+            dummy_bytes = _tiny_png()
+            with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
+                tf.write(dummy_bytes)
+                tmp_path = tf.name
+            try:
+                result = pipeline.predict(tmp_path, top_k=1)
+                predictions = result.get("predictions") or []
+                top = predictions[0] if predictions else {}
+                inference_note = f"top match animal_id={top.get('animal_id')} confidence={top.get('probability')}"
+            except Exception as inf_exc:
+                inference_note = f"synthetic image inference skipped: {inf_exc}"
+            finally:
+                os.unlink(tmp_path)
+    except Exception as exc:
+        model_detail = str(exc)
+
+    # 503 only if the model cannot be loaded at all
+    status = "ok" if model_loaded else "degraded"
     return jsonify({
-        "status": "ok",
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "version": "1.0.0",
-    })
+        "status": status,
+        "timestamp": now_ts,
+        "model": {"loaded": model_loaded, "detail": model_detail},
+        "inference_note": inference_note,
+    }), (200 if model_loaded else 503)
+
+
+# ============================================================================
+# Cache Admin
+# ============================================================================
+
+@app.route("/api/cache/stats", methods=["GET"])
+def cache_stats_endpoint():
+    """Return in-process cache statistics (size, maxsize, ttl per namespace)."""
+    return _ok(_cache_stats(), "Cache statistics")
+
+
+@app.route("/api/cache/invalidate", methods=["POST"])
+def cache_invalidate_endpoint():
+    """Flush all in-process caches. Call after running rebuild scripts."""
+    _cache_invalidate_all()
+    return _ok(None, "All caches flushed")
 
 
 # ============================================================================
@@ -214,6 +478,300 @@ def anomalies_preventive_ops():
     return jsonify(data)
 
 
+@app.route("/api/anomalies/isolation-forest", methods=["GET"])
+def anomalies_isolation_forest():
+    """Return the latest tuned Isolation Forest anomaly report.
+
+    Contamination is estimated from data (not fixed at 0.1). Hyperparameters
+    (n_estimators, max_samples, max_features) selected by score-stability grid search.
+
+    Query params:
+      severity : str — filter to 'high' | 'medium' | 'low' (optional)
+      farm_id  : int — filter to a single farm (optional)
+    """
+    path = _latest_file("anomalies", "isolation_forest")
+    if not path:
+        return _error("No IF report found. Run: python -m anomaly.isolation_forest_detector")
+    data = _load_json(path)
+    if data is None:
+        return _error("Failed to parse IF report", 500)
+
+    signals = data.get("signals", [])
+    severity = request.args.get("severity")
+    farm_id  = request.args.get("farm_id")
+
+    if severity:
+        signals = [s for s in signals if s.get("severity") == severity]
+    if farm_id:
+        try:
+            fid = int(farm_id)
+            signals = [s for s in signals if s.get("entity_id") == fid]
+        except (ValueError, TypeError):
+            pass
+
+    return jsonify({
+        "generated_at":        data.get("generated_at"),
+        "days_analyzed":       data.get("days_analyzed"),
+        "farms_processed":     data.get("farms_processed"),
+        "contamination_used":  data.get("contamination_used"),
+        "best_hyperparams":    data.get("best_hyperparams"),
+        "feature_cols":        data.get("feature_cols"),
+        "evaluation":          data.get("evaluation"),
+        "anomalies_returned":  len(signals),
+        "signals":             signals,
+        "top_anomalies":       data.get("top_anomalies", [])[:20],
+    })
+
+
+@app.route("/api/anomalies/isolation-forest/run", methods=["POST"])
+def anomalies_isolation_forest_run():
+    """Trigger a fresh Isolation Forest detection run (synchronous).
+
+    Body params (JSON, optional):
+      days_back : int — training window in days (default 180)
+    """
+    try:
+        from anomaly.isolation_forest_detector import run_isolation_forest_detection, save_if_result
+        body = request.get_json(silent=True) or {}
+        days_back = int(body.get("days_back", 180))
+        days_back = max(30, min(730, days_back))
+        result = run_isolation_forest_detection(days_back=days_back)
+        path   = save_if_result(result)
+        return jsonify({
+            "status":             "ok",
+            "farms_processed":    result.farms_processed,
+            "anomalies_flagged":  len(result.signals),
+            "contamination_used": result.contamination_used,
+            "best_hyperparams":   result.best_hyperparams,
+            "saved_to":           str(path.name),
+        })
+    except Exception as exc:
+        return _error(f"IF detection failed: {exc}", 500)
+
+
+@app.route("/api/anomalies/multivariate", methods=["GET"])
+def anomalies_multivariate():
+    """Return the latest HBOS+COPOD+MatrixProfile ensemble anomaly report.
+
+    Three complementary detectors flagging points by vote count:
+      - HBOS / LOF fallback — histogram-based marginal outliers
+      - COPOD / EllipticEnvelope fallback — copula multivariate dependence
+      - Matrix Profile / z-score fallback — time-series subsequence anomalies
+
+    A point flagged by ≥ 2 detectors gets severity='high'.
+
+    Query params:
+      severity   : str — filter 'high' | 'medium' | 'low' (optional)
+      farm_id    : int — filter to one farm (optional)
+      min_votes  : int — only return points flagged by ≥ N detectors (optional)
+    """
+    path = _latest_file("anomalies", "multivariate_anomaly")
+    if not path:
+        return _error("No multivariate report found. Run: python -m anomaly.multivariate")
+    data = _load_json(path)
+    if data is None:
+        return _error("Failed to parse multivariate report", 500)
+
+    signals = data.get("signals", [])
+    severity  = request.args.get("severity")
+    farm_id   = request.args.get("farm_id")
+    min_votes = request.args.get("min_votes")
+
+    if severity:
+        signals = [s for s in signals if s.get("severity") == severity]
+    if farm_id:
+        try:
+            fid = int(farm_id)
+            signals = [s for s in signals if s.get("entity_id") == fid]
+        except (ValueError, TypeError):
+            pass
+
+    top_anomalies = data.get("top_anomalies", [])
+    if min_votes:
+        try:
+            mv = int(min_votes)
+            top_anomalies = [t for t in top_anomalies if t.get("vote_count", 0) >= mv]
+        except (ValueError, TypeError):
+            pass
+
+    return jsonify({
+        "generated_at":       data.get("generated_at"),
+        "days_analyzed":      data.get("days_analyzed"),
+        "farms_processed":    data.get("farms_processed"),
+        "pyod_available":     data.get("pyod_available"),
+        "stumpy_available":   data.get("stumpy_available"),
+        "detectors_run":      data.get("detectors_run"),
+        "summary":            data.get("summary"),
+        "anomalies_returned": len(signals),
+        "signals":            signals,
+        "top_anomalies":      top_anomalies[:20],
+    })
+
+
+@app.route("/api/anomalies/multivariate/run", methods=["POST"])
+def anomalies_multivariate_run():
+    """Trigger a fresh multivariate ensemble detection run.
+
+    Body params (JSON, optional):
+      days_back : int — training window (default 180)
+    """
+    try:
+        from anomaly.multivariate import run_multivariate_detection, save_multivariate_result
+        body = request.get_json(silent=True) or {}
+        days_back = int(body.get("days_back", 180))
+        days_back = max(30, min(730, days_back))
+        result = run_multivariate_detection(days_back=days_back)
+        path   = save_multivariate_result(result)
+        return jsonify({
+            "status":            "ok",
+            "farms_processed":   result.farms_processed,
+            "detectors_run":     result.detectors_run,
+            "summary":           result.summary,
+            "saved_to":          str(path.name),
+        })
+    except Exception as exc:
+        return _error(f"Multivariate detection failed: {exc}", 500)
+
+
+@app.route("/api/anomalies/contextual", methods=["GET"])
+def anomalies_contextual():
+    """Return the latest contextual (Uganda seasonal) anomaly report.
+
+    Anomalies are scored against each farm's own seasonal baseline:
+      wet_long (Mar-May): +20% expected → drops are anomalous
+      dry_long (Jun-Aug, Jan-Feb): -25% expected → drops are normal
+      wet_short (Oct-Nov): +10% expected
+      transition (Sep, Dec): neutral
+
+    Campaign-window suppression removes false positives from scheduled
+    batch treatments / vaccinations (±3 days around each campaign).
+
+    Query params:
+      severity : str — filter 'high' | 'medium' | 'low' (optional)
+      farm_id  : int — filter to one farm (optional)
+      season   : str — filter 'wet_long' | 'dry_long' | 'wet_short' | 'transition' (optional)
+    """
+    path = _latest_file("anomalies", "contextual_anomaly")
+    if not path:
+        return _error("No contextual report found. Run: python -m anomaly.contextual")
+    data = _load_json(path)
+    if data is None:
+        return _error("Failed to parse contextual report", 500)
+
+    signals = data.get("signals", [])
+    top     = data.get("top_anomalies", [])
+
+    severity = request.args.get("severity")
+    farm_id  = request.args.get("farm_id")
+    season   = request.args.get("season")
+
+    if severity:
+        signals = [s for s in signals if s.get("severity") == severity]
+    if farm_id:
+        try:
+            fid = int(farm_id)
+            signals = [s for s in signals if s.get("entity_id") == fid]
+            top     = [t for t in top     if t.get("farm_id")   == fid]
+        except (ValueError, TypeError):
+            pass
+    if season:
+        top = [t for t in top if t.get("season") == season]
+
+    return jsonify({
+        "generated_at":     data.get("generated_at"),
+        "days_analyzed":    data.get("days_analyzed"),
+        "farms_processed":  data.get("farms_processed"),
+        "summary":          data.get("summary"),
+        "suppressed_count": data.get("suppressed_count"),
+        "signals_returned": len(signals),
+        "signals":          signals,
+        "top_anomalies":    top[:20],
+    })
+
+
+@app.route("/api/anomalies/contextual/run", methods=["POST"])
+def anomalies_contextual_run():
+    """Trigger a fresh contextual detection run.
+
+    Body params (JSON, optional):
+      days_back : int — training window (default 180)
+    """
+    try:
+        from anomaly.contextual import run_contextual_detection, save_contextual_result
+        body = request.get_json(silent=True) or {}
+        days_back = int(body.get("days_back", 180))
+        days_back = max(30, min(730, days_back))
+        result = run_contextual_detection(days_back=days_back)
+        path   = save_contextual_result(result)
+        return jsonify({
+            "status":            "ok",
+            "farms_processed":   result.farms_processed,
+            "anomalies_flagged": len(result.signals),
+            "suppressed":        result.suppressed_count,
+            "summary":           result.summary,
+            "saved_to":          str(path.name),
+        })
+    except Exception as exc:
+        return _error(f"Contextual detection failed: {exc}", 500)
+
+
+@app.route("/api/events/stream", methods=["POST"])
+def events_stream():
+    """Receive a batch of new events from Laravel and score them in real-time.
+
+    Called by Laravel after each batch of events is saved. Runs incremental
+    HalfSpaceTrees (or z-score fallback) per farm. Fires a StreamingAlert if
+    a farm scores above 0.8 for 3 consecutive events.
+
+    Body (JSON):
+      {
+        "events": [
+          {"farm_id": 186, "type": "Milking", "milk": 12.5, "weight": null, ...},
+          ...
+        ]
+      }
+
+    Response:
+      {
+        "status":      "ok",
+        "scored":      N,
+        "new_alerts":  K,
+        "alerts":      [{farm_id, triggered_at, anomaly_score, message, ...}]
+      }
+    """
+    try:
+        from anomaly.streaming import score_events
+        from dataclasses import asdict
+        validated, err = validate_body(StreamEventsRequest, request.get_json(silent=True))
+        if err:
+            return err
+        alerts, scored = score_events(validated.events)
+        return jsonify({
+            "status":     "ok",
+            "scored":     scored,
+            "new_alerts": len(alerts),
+            "alerts":     [asdict(a) for a in alerts],
+        })
+    except Exception as exc:
+        return _error(f"Streaming score failed: {exc}", 500)
+
+
+@app.route("/api/anomalies/streaming/status", methods=["GET"])
+def streaming_status():
+    """Return current streaming anomaly detector status and recent score trend.
+
+    Query params:
+      farm_id : int — filter to a single farm (optional)
+    """
+    try:
+        from anomaly.streaming import get_streaming_status
+        farm_id = request.args.get("farm_id")
+        fid = int(farm_id) if farm_id else None
+        return jsonify(get_streaming_status(farm_id=fid))
+    except Exception as exc:
+        return _error(f"Streaming status failed: {exc}", 500)
+
+
 # ============================================================================
 # Data Quality
 # ============================================================================
@@ -252,7 +810,7 @@ def weekly_report():
 
 @app.route("/api/forecast/milk", methods=["GET"])
 def forecast_milk():
-    """Return the latest 7-day milk forecast per farm."""
+    """Return the latest 7-day milk forecast per farm (v1 Linear Regression)."""
     path = _latest_file("models", "milk_forecast")
     if not path:
         return _error("No forecast found. Run: python -m models.train_milk_forecast")
@@ -260,6 +818,202 @@ def forecast_milk():
     if data is None:
         return _error("Failed to parse forecast file", 500)
     return jsonify(data)
+
+
+@app.route("/api/forecast/milk/v2", methods=["GET"])
+def forecast_milk_v2():
+    """Return the latest 30-day milk forecast with uncertainty bands (v2 Prophet/LightGBM).
+
+    Picks the newest milk_forecast_v2_*.json. Each farm record includes:
+      forecast[].yhat_lower, yhat_upper  — 90% prediction interval
+      cv_mae, cv_rmse                    — rolling-origin CV accuracy
+      model_backend                      — prophet | lightgbm | ridge
+      regressors_used                    — extra signals incorporated
+
+    Query params:
+      farm_id : int — filter to a single farm (optional)
+    """
+    path = _latest_file("models", "milk_forecast_v2")
+    if not path:
+        return _error("No v2 forecast found. Run: python -m models.train_milk_forecast_v2")
+    data = _load_json(path)
+    if data is None:
+        return _error("Failed to parse v2 forecast file", 500)
+
+    farm_id = request.args.get("farm_id")
+    if farm_id:
+        try:
+            fid = int(farm_id)
+            data = dict(data)
+            data["forecasts"] = [f for f in data.get("forecasts", []) if f.get("farm_id") == fid]
+        except (ValueError, TypeError):
+            pass
+
+    return jsonify(data)
+
+
+@app.route("/api/forecast/milk/v2/benchmark", methods=["GET"])
+def forecast_milk_v2_benchmark():
+    """Return v1 vs v2 rolling-origin CV benchmark from the latest v2 report."""
+    path = _latest_file("models", "milk_forecast_v2")
+    if not path:
+        return _error("No v2 forecast found. Run: python -m models.train_milk_forecast_v2")
+    data = _load_json(path)
+    if data is None:
+        return _error("Failed to parse v2 forecast file", 500)
+
+    benchmark = data.get("benchmark", [])
+    v2_wins = sum(1 for b in benchmark if b.get("winner") == "v2")
+    v1_wins = sum(1 for b in benchmark if b.get("winner") == "v1")
+    ties    = sum(1 for b in benchmark if b.get("winner") == "tie")
+    return jsonify({
+        "summary": {"v2_wins": v2_wins, "v1_wins": v1_wins, "ties": ties, "total_farms": len(benchmark)},
+        "avg_cv_mae": data.get("avg_cv_mae"),
+        "avg_cv_rmse": data.get("avg_cv_rmse"),
+        "model_backend": data.get("model_backend"),
+        "benchmark": benchmark,
+    })
+
+
+@app.route("/api/forecast/milk/accuracy", methods=["GET"])
+def forecast_milk_accuracy():
+    """Return per-farm MAPE by month and consecutive-week alert flags.
+
+    Evaluates past forecast dates against actual milking events, then
+    returns a monthly MAPE summary and any retraining alerts.
+
+    Query params:
+      months_back : int — how many months of history to summarise (default 3)
+      evaluate    : bool — if '1', run a fresh evaluation pass first (default 0)
+    """
+    try:
+        from models.forecast_accuracy_tracker import (
+            evaluate_latest_forecast, get_accuracy_summary
+        )
+        if request.args.get("evaluate", "0") == "1":
+            new_rows = evaluate_latest_forecast()
+            evaluated = len(new_rows)
+        else:
+            evaluated = None
+
+        months_back = int(request.args.get("months_back", 3))
+        months_back = max(1, min(24, months_back))
+        summary = get_accuracy_summary(months_back=months_back)
+        if evaluated is not None:
+            summary["newly_evaluated_pairs"] = evaluated
+        return jsonify(summary)
+    except Exception as exc:
+        return _error(f"Accuracy summary failed: {exc}", 500)
+
+
+@app.route("/api/forecast/milk/accuracy/evaluate", methods=["POST"])
+def forecast_milk_accuracy_evaluate():
+    """Trigger a one-shot forecast accuracy evaluation pass (background-safe).
+
+    Compares all past forecast dates in the newest forecast file against
+    actual milking events and writes new rows to milk_forecast_accuracy_log.
+    Idempotent — already-logged (farm, date, run_ts) triplets are skipped.
+    """
+    try:
+        from models.forecast_accuracy_tracker import evaluate_latest_forecast
+        new_rows = evaluate_latest_forecast()
+        return jsonify({"status": "ok", "new_pairs_scored": len(new_rows)})
+    except Exception as exc:
+        return _error(f"Evaluation failed: {exc}", 500)
+
+
+@app.route("/api/risk/uncertainty/summary", methods=["GET"])
+def risk_uncertainty_summary():
+    """Return disease risk scores with Wilson 95% confidence intervals.
+
+    Reads the latest v2 (or v1 fallback) disease risk report and enriches
+    each animal record with lower_bound, upper_bound, and n_observations.
+    Records with fewer than 10 observations are flagged as insufficient_data.
+
+    Query params:
+      limit : int — max animals to return (default 100)
+    """
+    try:
+        from models.uncertainty import add_uncertainty, MIN_OBSERVATIONS
+
+        limit = int(request.args.get("limit", 100))
+        limit = max(1, min(500, limit))
+
+        # Try v2 first, then v1
+        path = _latest_file("models", "disease_risk_v2") or _latest_file("models", "disease_risk")
+        if not path:
+            return _error("No disease risk data found. Run train_disease_risk or train_disease_risk_v2.", 404)
+        data = _load_json(path)
+        if data is None:
+            return _error("Failed to parse disease risk file", 500)
+
+        per_animal = data.get("per_animal_risk", [])[:limit]
+        if not per_animal:
+            top_risks = data.get("top_risks", [])[:limit]
+            enriched = []
+            for r in top_risks:
+                n_obs = r.get("events_total", 0) or 10
+                unc = add_uncertainty(
+                    risk_score=float(r.get("risk_probability", r.get("risk_score", 0.5))),
+                    n_observations=int(n_obs),
+                )
+                enriched.append({**r, **{
+                    "confidence_interval": {
+                        "lower_bound": unc.lower_bound,
+                        "upper_bound": unc.upper_bound,
+                        "interval_width": unc.interval_width,
+                        "confidence_level": "95%",
+                        "method": unc.method,
+                    },
+                    "n_observations": unc.n_observations,
+                    "uncertainty_status": unc.status,
+                }})
+        else:
+            # v2 per_animal records — n_observations comes from shap/feature data
+            # Use a default estimate of 30 obs if not present
+            enriched = []
+            for r in per_animal:
+                n_obs = int(r.get("n_observations", 30))
+                unc = add_uncertainty(
+                    risk_score=float(r.get("risk_score", 0.5)),
+                    n_observations=n_obs,
+                )
+                enriched.append({**r, **{
+                    "confidence_interval": {
+                        "lower_bound": unc.lower_bound,
+                        "upper_bound": unc.upper_bound,
+                        "interval_width": unc.interval_width,
+                        "confidence_level": "95%",
+                        "method": unc.method,
+                    },
+                    "n_observations": n_obs,
+                    "uncertainty_status": unc.status,
+                }})
+
+        return _ok({
+            "model_type": data.get("model_type", "unknown"),
+            "generated_at": data.get("generated_at"),
+            "n_records": len(enriched),
+            "min_observations_threshold": MIN_OBSERVATIONS,
+            "records": enriched,
+        })
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/risk/labels/readiness", methods=["GET"])
+def risk_labels_readiness():
+    """Check whether enough vet-confirmed labels exist to train supervised risk models.
+
+    Returns readiness status for both disease and mortality, including how many
+    more labels are needed and how many collection days remain before the
+    minimum 90-day window is satisfied.
+    """
+    try:
+        from features.label_pipeline import check_label_readiness
+        return _ok(check_label_readiness())
+    except Exception as exc:
+        return _error(str(exc), 500)
 
 
 @app.route("/api/risk/disease", methods=["GET"])
@@ -272,6 +1026,57 @@ def risk_disease():
     if data is None:
         return _error("Failed to parse disease risk file", 500)
     return jsonify(data)
+
+
+@app.route("/api/risk/disease/v2", methods=["GET"])
+def risk_disease_v2():
+    """Return the latest XGBoost-based disease risk report (v2).
+
+    Falls back to proxy model output when labels are insufficient.
+    """
+    path = _latest_file("models", "disease_risk_v2")
+    if not path:
+        return _error(
+            "No disease risk v2 output found. Run: python -m models.train_disease_risk_v2",
+            404,
+        )
+    data = _load_json(path)
+    if data is None:
+        return _error("Failed to parse disease risk v2 file", 500)
+    return _ok(data)
+
+
+@app.route("/api/risk/disease/explain/<int:animal_id>", methods=["GET"])
+def risk_disease_explain(animal_id: int):
+    """Return SHAP explanation for a specific animal's disease risk score.
+
+    Reads from the latest v2 report. Returns the top-3 contributing features
+    and their direction (risk-increasing vs risk-decreasing).
+    """
+    path = _latest_file("models", "disease_risk_v2")
+    if not path:
+        return _error("No disease risk v2 output. Run train_disease_risk_v2 first.", 404)
+    data = _load_json(path)
+    if data is None:
+        return _error("Failed to parse disease risk v2 file", 500)
+    if data.get("model_type") != "xgboost":
+        return _error(
+            "SHAP explanations only available for XGBoost model. "
+            "Current model is proxy-based (insufficient labels).",
+            400,
+        )
+    per_animal = data.get("per_animal_risk", [])
+    animal_record = next((r for r in per_animal if r.get("animal_id") == animal_id), None)
+    if animal_record is None:
+        return _error(f"Animal {animal_id} not found in risk report", 404)
+    return _ok({
+        "animal_id": animal_id,
+        "risk_score": animal_record["risk_score"],
+        "risk_level": animal_record["risk_level"],
+        "shap_top3": animal_record.get("shap_top3", []),
+        "model_version": data.get("model_version"),
+        "generated_at": data.get("generated_at"),
+    })
 
 
 @app.route("/api/risk/mortality", methods=["GET"])
@@ -1119,6 +1924,11 @@ from controllers.animal_face_controller import (  # noqa: E402
     attach_training_images,
     training_image_absolute_path,
     update_training_image_flags,
+    get_confidence_trend_for_animal,
+    list_model_versions,
+    activate_model_version,
+    run_drift_check,
+    get_drift_trend,
 )
 
 
@@ -1144,7 +1954,7 @@ def farms_search():
         limit = 15
 
     if not q:
-        return jsonify({"status": "ok", "data": [], "count": 0})
+        return _ok([])
 
     # Build reusable match patterns for relevance ranking.
     id_clause = ""
@@ -1215,7 +2025,7 @@ def farms_search():
     try:
         df = _mc_query(sql, params)
         records = df.where(df.notna(), other=None).to_dict(orient="records")
-        return jsonify({"status": "ok", "data": records, "count": len(records)})
+        return _ok(records)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1226,7 +2036,7 @@ def monitoring_list_farms():
     active_only = request.args.get("active_only", "true").lower() != "false"
     try:
         profiles = list_profiles(active_only=active_only)
-        return jsonify({"status": "ok", "data": profiles, "count": len(profiles)})
+        return _ok(profiles)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1236,7 +2046,7 @@ def monitoring_kpi_catalog():
     """GET /api/monitoring/kpis — return the monitoring KPI catalog metadata."""
     try:
         rows = list_kpi_catalog()
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1248,7 +2058,7 @@ def monitoring_get_farm(farm_id: int):
         profile = get_profile(farm_id)
         if profile is None:
             return _error(f"No monitoring profile found for farm_id={farm_id}", 404)
-        return jsonify({"status": "ok", "data": profile})
+        return _ok(profile)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1259,12 +2069,12 @@ def monitoring_upsert_farm():
 
     Body (JSON): { farm_id: int, ...benchmark_fields }
     """
-    body = request.get_json(force=True, silent=True)
-    if not body or not body.get("farm_id"):
-        return _error("Request body must be JSON and include 'farm_id'.", 400)
+    validated, err = validate_body(MonitoringProfileCreate, request.get_json(force=True, silent=True))
+    if err:
+        return err
     try:
-        result = upsert_profile(body)
-        return jsonify({"status": "ok", "data": result}), 201
+        result = upsert_profile(validated.model_dump())
+        return _ok(result), 201
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1278,7 +2088,7 @@ def monitoring_delete_farm(farm_id: int):
         found = deactivate_profile(farm_id)
         if not found:
             return _error(f"No monitoring profile found for farm_id={farm_id}", 404)
-        return jsonify({"status": "ok", "message": f"Farm {farm_id} monitoring deactivated."})
+        return _ok(None, f"Farm {farm_id} monitoring deactivated.")
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1288,7 +2098,7 @@ def monitoring_evaluate_farm(farm_id: int):
     """GET /api/monitoring/farms/<farm_id>/evaluate — run live KPI evaluation for a farm."""
     try:
         result = evaluate_farm(farm_id)
-        return jsonify({"status": "ok", "data": result.to_dict()})
+        return _ok(result.to_dict())
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1298,7 +2108,7 @@ def monitoring_evaluate_all():
     """GET /api/monitoring/evaluate-all — evaluate all active monitored farms."""
     try:
         results = evaluate_all()
-        return jsonify({"status": "ok", "data": results, "count": len(results)})
+        return _ok(results)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1307,17 +2117,17 @@ def monitoring_evaluate_all():
 def monitoring_live_run():
     """POST /api/monitoring/live/run — execute and persist a live monitoring run."""
     body = request.get_json(force=True, silent=True) or {}
-    farm_ids = body.get("farm_ids") or []
-    if isinstance(farm_ids, str):
-        farm_ids = [chunk.strip() for chunk in farm_ids.split(",") if chunk.strip()]
-    elif not isinstance(farm_ids, list):
-        return _error("'farm_ids' must be an array of IDs or comma-separated string.", 400)
-    run_mode = body.get("run_mode", "manual")
-    trigger_source = body.get("trigger_source", "api")
-    existing_snapshot_behavior = str(body.get("existing_snapshot_behavior", "skip")).strip().lower()
-    if existing_snapshot_behavior not in {"skip", "update"}:
-        return _error("'existing_snapshot_behavior' must be either 'skip' or 'update'.", 400)
-    force_override_reset = bool(body.get("force_override_reset", False))
+    # Support comma-separated farm_ids string from legacy clients before Pydantic validation
+    if isinstance(body.get("farm_ids"), str):
+        body["farm_ids"] = [int(x) for x in body["farm_ids"].split(",") if x.strip().isdigit()]
+    validated, err = validate_body(LiveRunRequest, body)
+    if err:
+        return err
+    farm_ids = validated.farm_ids
+    run_mode = validated.run_mode
+    trigger_source = validated.trigger_source
+    existing_snapshot_behavior = validated.existing_snapshot_behavior
+    force_override_reset = validated.force_override_reset
 
     start_date_raw = body.get("start_date")
     end_date_raw = body.get("end_date")
@@ -1393,7 +2203,7 @@ def monitoring_live_run():
                 },
                 "runs": run_payloads,
             }
-        return jsonify({"status": "ok", "data": payload}), 201
+        return _ok(payload), 201
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1407,7 +2217,7 @@ def monitoring_live_overview():
         return _error("Invalid 'limit_runs' value. Must be an integer.", 400)
     try:
         payload = get_live_overview(limit_runs=limit_runs)
-        return jsonify({"status": "ok", "data": payload})
+        return _ok(payload)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1419,7 +2229,7 @@ def monitoring_live_farm_latest(farm_id: int):
         payload = get_latest_farm_snapshot(farm_id)
         if payload is None:
             return _error(f"No live monitoring snapshot found for farm_id={farm_id}", 404)
-        return jsonify({"status": "ok", "data": payload})
+        return _ok(payload)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1433,7 +2243,7 @@ def monitoring_live_farm_timeline(farm_id: int):
         return _error("Invalid 'limit' value. Must be an integer.", 400)
     try:
         rows = get_farm_timeline(farm_id=farm_id, limit=limit)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1454,7 +2264,7 @@ def monitoring_live_alerts():
         return _error("Invalid 'farm_id' value. Must be an integer.", 400)
     try:
         rows = list_alerts(farm_id=farm_id, active_only=active_only, limit=limit)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1469,7 +2279,7 @@ def monitoring_live_alert_acknowledge(alert_id: int):
         row = acknowledge_alert(alert_id=alert_id, acknowledged_by=acknowledged_by)
         if row is None:
             return _error(f"Alert not found: id={alert_id}", 404)
-        return jsonify({"status": "ok", "data": row})
+        return _ok(row)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1490,7 +2300,7 @@ def monitoring_list_resolutions():
 
     try:
         rows = list_issue_resolutions(farm_id=farm_id, limit=limit)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1498,12 +2308,12 @@ def monitoring_list_resolutions():
 @app.route("/api/monitoring/resolutions", methods=["POST"])
 def monitoring_create_resolution():
     """POST /api/monitoring/resolutions — create an issue resolution record."""
-    body = request.get_json(force=True, silent=True)
-    if not body:
-        return _error("Request body must be JSON.", 400)
+    validated, err = validate_body(ResolutionCreate, request.get_json(force=True, silent=True))
+    if err:
+        return err
     try:
-        row = create_issue_resolution(body)
-        return jsonify({"status": "ok", "data": row}), 201
+        row = create_issue_resolution(validated.model_dump())
+        return _ok(row), 201
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1515,7 +2325,7 @@ def monitoring_delete_resolution(resolution_id: int):
     """DELETE /api/monitoring/resolutions/<id> — remove a resolution (unresolve)."""
     try:
         result = unresolve_kpi_result(resolution_id)
-        return jsonify({"status": "ok", "data": result})
+        return _ok(result)
     except ValueError as exc:
         return _error(str(exc), 404)
     except Exception as exc:
@@ -1527,7 +2337,7 @@ def monitoring_snapshot_resolutions(snapshot_id: int):
     """GET /api/monitoring/snapshots/<snapshot_id>/resolutions — list overrides for a snapshot."""
     try:
         rows = get_snapshot_resolutions(snapshot_id)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1547,12 +2357,12 @@ def monitoring_resolve_kpi(snapshot_id: int, kpi_name: str):
       next_tracking_start_at (ISO datetime|null)
       resolved_by (int|null)
     """
-    body = request.get_json(force=True, silent=True)
-    if not body:
-        return _error("Request body must be JSON.", 400)
+    validated, err = validate_body(KpiResolveRequest, request.get_json(force=True, silent=True))
+    if err:
+        return err
     try:
-        result = resolve_kpi_result(snapshot_id, kpi_name, body)
-        return jsonify({"status": "ok", "data": result}), 201
+        result = resolve_kpi_result(snapshot_id, kpi_name, validated.model_dump())
+        return _ok(result), 201
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1568,7 +2378,7 @@ def monitoring_farm_trend(farm_id: int):
         return _error("Invalid 'limit' value. Must be an integer.", 400)
     try:
         rows = get_farm_points_trend(farm_id=farm_id, limit=limit)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1582,7 +2392,7 @@ def monitoring_snapshots_list_runs():
         return _error("Invalid 'limit' value. Must be an integer.", 400)
     try:
         rows = list_runs(limit=limit)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1594,7 +2404,7 @@ def monitoring_snapshots_run_detail(run_id: int):
         payload = get_run_snapshots(run_id)
         if payload is None:
             return _error(f"Monitoring run not found: id={run_id}", 404)
-        return jsonify({"status": "ok", "data": payload})
+        return _ok(payload)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1604,7 +2414,7 @@ def monitoring_snapshots_delete(snapshot_id: int):
     """DELETE /api/monitoring/snapshots/<snapshot_id> — remove one farm snapshot."""
     try:
         result = delete_snapshot(snapshot_id)
-        return jsonify({"status": "ok", "data": result})
+        return _ok(result)
     except ValueError as exc:
         return _error(str(exc), 404)
     except Exception as exc:
@@ -1637,7 +2447,7 @@ def animal_face_training_candidates():
             min_events=min_events,
             limit=limit,
         )
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1652,7 +2462,7 @@ def animal_face_training_sessions_list():
 
     try:
         rows = list_training_sessions(limit=limit)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1660,10 +2470,12 @@ def animal_face_training_sessions_list():
 @app.route("/api/animal-face/training/sessions", methods=["POST"])
 def animal_face_training_session_create():
     """Create a new training session from selected existing animals."""
-    body = request.get_json(force=True, silent=True) or {}
+    validated, err = validate_body(TrainSessionCreate, request.get_json(force=True, silent=True) or {})
+    if err:
+        return err
     try:
-        row = create_training_session(body)
-        return jsonify({"status": "ok", "data": row}), 201
+        row = create_training_session(validated.model_dump(exclude_none=True))
+        return _ok(row), 201
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1675,7 +2487,7 @@ def animal_face_selected_animals_list():
     """Return animals currently selected in training sidebar."""
     try:
         rows = list_selected_training_animals()
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        return _ok(rows)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1683,13 +2495,12 @@ def animal_face_selected_animals_list():
 @app.route("/api/animal-face/training/selected-animals", methods=["POST"])
 def animal_face_selected_animals_save():
     """Save selected training animals from click-to-select table interactions."""
-    body = request.get_json(force=True, silent=True) or {}
-    animal_ids = body.get("animal_ids") or []
-    if not isinstance(animal_ids, list):
-        return _error("animal_ids must be an array", 400)
+    validated, err = validate_body(SelectedAnimalsRequest, request.get_json(force=True, silent=True) or {})
+    if err:
+        return err
     try:
-        rows = save_selected_training_animals(animal_ids)
-        return jsonify({"status": "ok", "data": rows, "count": len(rows)})
+        rows = save_selected_training_animals(validated.animal_ids)
+        return _ok(rows)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1705,7 +2516,7 @@ def animal_face_attach_training_images(animal_id: int):
         return _error("At least one file is required: main_image or images[]", 400)
     try:
         row = attach_training_images(animal_id=animal_id, main_image=main_image, extra_images=extra_images)
-        return jsonify({"status": "ok", "data": row})
+        return _ok(row)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1721,7 +2532,7 @@ def animal_face_delete_training_image(animal_id: int):
         return _error("image_path is required", 400)
     try:
         row = delete_training_image(animal_id=animal_id, image_path=image_path)
-        return jsonify({"status": "ok", "data": row})
+        return _ok(row)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1748,7 +2559,7 @@ def animal_face_training_image_flags(animal_id: int):
             is_clean=is_clean,
             ready_for_training=ready_for_training,
         )
-        return jsonify({"status": "ok", "data": row})
+        return _ok(row)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1770,7 +2581,7 @@ def animal_face_training_image_crop(animal_id: int):
             image_path=image_path,
             cropped_image=cropped,
         )
-        return jsonify({"status": "ok", "data": row})
+        return _ok(row)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1802,7 +2613,7 @@ def animal_face_import_laravel_gallery(animal_id: int):
             limit=limit,
             set_main_if_missing=set_main_if_missing,
         )
-        return jsonify({"status": "ok", "data": row})
+        return _ok(row)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1828,7 +2639,7 @@ def animal_face_training_session_complete(session_id: str):
     """Mark a queued training session as completed (template integration hook)."""
     try:
         row = complete_training_session(session_id)
-        return jsonify({"status": "ok", "data": row})
+        return _ok(row)
     except ValueError as exc:
         return _error(str(exc), 404)
     except Exception as exc:
@@ -1836,6 +2647,7 @@ def animal_face_training_session_complete(session_id: str):
 
 
 @app.route("/api/animal-face/detect", methods=["POST"])
+@detect_limit
 def animal_face_detect():
     """Inference endpoint. Accepts multipart/form-data with 'image' file OR JSON with image_path."""
     content_type = request.content_type or ""
@@ -1848,7 +2660,7 @@ def animal_face_detect():
         else:
             body = request.get_json(force=True, silent=True) or {}
             result = detect_animal_face(body)
-        return jsonify({"status": "ok", "data": result})
+        return _ok(result)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1858,10 +2670,12 @@ def animal_face_detect():
 @app.route("/api/animal-face/feedback", methods=["POST"])
 def animal_face_feedback():
     """Capture user feedback for prediction correctness."""
-    body = request.get_json(force=True, silent=True) or {}
+    validated, err = validate_body(FeedbackCreate, request.get_json(force=True, silent=True))
+    if err:
+        return err
     try:
-        row = submit_feedback(body)
-        return jsonify({"status": "ok", "data": row}), 201
+        row = submit_feedback(validated.model_dump())
+        return _ok(row), 201
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1887,7 +2701,7 @@ def animal_face_enroll():
         else:
             body = request.get_json(force=True, silent=True) or {}
             result = enroll_animal(body)
-        return jsonify({"status": "ok", "data": result}), 201
+        return _ok(result), 201
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1899,7 +2713,55 @@ def animal_face_predictions():
     """Return recent prediction events with full schema (top5, scores, feedback status)."""
     try:
         limit = max(1, min(200, int(request.args.get("limit", 50))))
-        return jsonify({"status": "ok", "data": list_predictions(limit)})
+        return _ok(list_predictions(limit))
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/embeddings/cache", methods=["GET"])
+def animal_face_embeddings_cache():
+    """Return mean embedding per animal for offline cosine-similarity matching.
+
+    Intended for Flutter's offline prediction cache. Response is a list of
+    {animal_id, embedding: [float, ...], n_images} objects — one per enrolled
+    animal.  Limit via ?limit=50 (default 50).
+    """
+    try:
+        from models.animal_face.pipeline import get_pipeline
+        import numpy as np
+
+        limit = max(1, min(200, int(request.args.get("limit", 50))))
+        pipeline = get_pipeline()
+
+        if not pipeline._is_loaded or not hasattr(pipeline, "store"):
+            return _ok([], "No trained model — embedding cache is empty")
+
+        records = pipeline.store._records
+        if not records:
+            return _ok([], "No embeddings in store")
+
+        # Group by animal_id and average
+        from collections import defaultdict
+        by_animal: dict[int, list] = defaultdict(list)
+        for rec in records:
+            by_animal[rec.animal_id].append(rec.embedding)
+
+        result = []
+        for aid, embs in sorted(by_animal.items()):
+            mean_emb = np.mean(np.stack(embs, axis=0), axis=0)
+            # L2-normalise mean before sending
+            norm = np.linalg.norm(mean_emb)
+            if norm > 0:
+                mean_emb = mean_emb / norm
+            result.append({
+                "animal_id": int(aid),
+                "n_images": len(embs),
+                "embedding": mean_emb.tolist(),
+            })
+            if len(result) >= limit:
+                break
+
+        return _ok(result, f"{len(result)} animal embeddings")
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1909,18 +2771,38 @@ def animal_face_experiments():
     """Return MLflow / JSONL experiment run history."""
     try:
         limit = max(1, min(100, int(request.args.get("limit", 20))))
-        return jsonify({"status": "ok", "data": list_experiment_runs(limit)})
+        return _ok(list_experiment_runs(limit))
     except Exception as exc:
         return _error(str(exc), 500)
 
 
 @app.route("/api/animal-face/retrain", methods=["POST"])
+@retrain_limit
 def animal_face_retrain():
     """Start a full retrain job asynchronously."""
     try:
         result = start_retrain_job(source="manual")
         status_code = 202 if result.get("started") else 200
-        return jsonify({"status": "ok", "data": result}), status_code
+        return _ok(result), status_code
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/retrain/from-disk", methods=["POST"])
+@retrain_limit
+def animal_face_retrain_from_disk():
+    """Start a full retrain using images discovered on disk (no portal queue needed)."""
+    try:
+        from controllers.animal_face_controller import _discover_portal_animals_from_disk, start_retrain_job
+        animals = _discover_portal_animals_from_disk()
+        if not animals:
+            return _error("No animal image folders found on disk.", 400)
+        result = start_retrain_job(source="disk")
+        result["disk_animals_found"] = len(animals)
+        http_code = 202 if result.get("started") else 200
+        return _ok(result, http_code=http_code)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -1928,6 +2810,7 @@ def animal_face_retrain():
 
 
 @app.route("/api/animal-face/retrain/from-feedback", methods=["POST"])
+@retrain_limit
 def animal_face_retrain_from_feedback():
     """Start a retrain job seeded by user feedback corrections."""
     try:
@@ -1945,7 +2828,115 @@ def animal_face_retrain_from_feedback():
 def animal_face_retrain_status():
     """Get currently active/last retrain job status and progress."""
     try:
-        return jsonify({"status": "ok", "data": get_retrain_job_status()})
+        return _ok(get_retrain_job_status())
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/retrain/stream", methods=["GET"])
+def animal_face_retrain_stream():
+    """Server-Sent Events stream for retrain progress.
+
+    Emits one JSON event per second while a job is running, then a final
+    ``done`` event when status is completed/failed/idle.  Flutter can listen
+    with an HTTP client chunked-read loop.
+
+    Event format (newline-delimited JSON):
+        {"step": "training", "progress": 45, "total": 100, "message": "..."}
+        {"step": "done",     "progress": 100, "total": 100, "status": "completed", ...}
+    """
+    import time as _time
+
+    from controllers.animal_face_controller import get_retrain_job_status
+
+    def _generate():
+        MAX_IDLE_POLLS = 5   # stop after 5 consecutive idle polls (no job running)
+        idle_count = 0
+        while True:
+            state = get_retrain_job_status()
+            status = state.get("status", "idle")
+            stage  = state.get("stage", "idle")
+            prog   = int(state.get("progress", 0))
+            msg    = state.get("message", "")
+
+            if status in ("idle",) and stage == "idle":
+                idle_count += 1
+                if idle_count >= MAX_IDLE_POLLS:
+                    event = json.dumps({
+                        "step": "idle", "progress": 0, "total": 100,
+                        "message": "No active retrain job.",
+                    })
+                    yield f"data: {event}\n\n"
+                    break
+            else:
+                idle_count = 0
+
+            event_data: dict = {
+                "step": stage,
+                "progress": prog,
+                "total": 100,
+                "message": msg,
+                "status": status,
+            }
+
+            if status in ("completed", "failed"):
+                result = state.get("result") or {}
+                event_data["step"] = "done"
+                event_data["accuracy_before"] = result.get("accuracy_before")
+                event_data["accuracy_after"]  = result.get("top1_accuracy") or result.get("accuracy_after")
+                event_data["error"] = state.get("error")
+                yield f"data: {json.dumps(event_data)}\n\n"
+                break
+
+            yield f"data: {json.dumps(event_data)}\n\n"
+            _time.sleep(1)
+
+    return Response(
+        _generate(),
+        mimetype="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",  # disable nginx buffering
+        },
+    )
+
+
+@app.route("/api/experiments", methods=["GET"])
+def experiments_list():
+    """List animal-face training runs from the experiment tracker.
+
+    Query params:
+      n     : int  — max runs to return (default 20, max 100)
+      best  : bool — if 'true', also return the best run by top1_accuracy
+
+    Returns the local JSONL runs (always available) merged with MLflow metadata
+    when the tracking URI is reachable.
+    """
+    try:
+        from models.animal_face.pipeline import get_pipeline
+        pipeline = get_pipeline()
+        n = min(int(request.args.get("n", 20)), 100)
+        runs = pipeline.tracker.list_runs(n=n)
+        result: dict = {"runs": runs, "count": len(runs)}
+        if request.args.get("best", "").lower() == "true":
+            result["best_run"] = pipeline.tracker.get_best_run("top1_accuracy")
+        return jsonify({"code": "1", "message": "ok", "data": result})
+    except Exception as exc:
+        return jsonify({"code": "0", "message": str(exc), "data": None}), 500
+
+
+@app.route("/api/animal-face/retrain/history", methods=["GET"])
+def animal_face_retrain_history():
+    """Return persistent retrain job history (all past jobs, newest first).
+
+    Query params:
+      limit : int — max jobs to return (default 20)
+    """
+    try:
+        from api.tasks import list_recent_jobs
+        limit = int(request.args.get("limit", 20))
+        limit = max(1, min(100, limit))
+        return _ok(list_recent_jobs(limit=limit))
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1959,10 +2950,10 @@ def animal_face_animal_lookup():
     except ValueError:
         return _error("ids must be comma-separated integers.", 400)
     if not ids:
-        return jsonify({"status": "ok", "data": {}})
+        return _ok({})
     try:
         result = lookup_animals_by_ids(ids)
-        return jsonify({"status": "ok", "data": result})
+        return _ok(result)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1976,7 +2967,7 @@ def animal_face_training_animal_editor(animal_id: int):
         return _error("Invalid 'gallery_limit' value. Must be an integer.", 400)
     try:
         data = get_animal_editor_payload(animal_id=animal_id, gallery_limit=limit)
-        return jsonify({"status": "ok", "data": data})
+        return _ok(data)
     except ValueError as exc:
         return _error(str(exc), 404)
     except Exception as exc:
@@ -1988,7 +2979,7 @@ def animal_face_training_form_options():
     """Return selectable form options for animal editor controls."""
     try:
         data = get_animal_form_options()
-        return jsonify({"status": "ok", "data": data})
+        return _ok(data)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -1999,7 +2990,7 @@ def animal_face_training_update_basic_info(animal_id: int):
     body = request.get_json(force=True, silent=True) or {}
     try:
         data = update_animal_basic_info(animal_id=animal_id, payload=body)
-        return jsonify({"status": "ok", "data": data})
+        return _ok(data)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2015,7 +3006,7 @@ def animal_face_training_remote_gallery_list(animal_id: int):
         return _error("Invalid 'limit' value. Must be an integer.", 400)
     try:
         data = remote_gallery_list(animal_id=animal_id, limit=limit)
-        return jsonify({"status": "ok", "data": data})
+        return _ok(data)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2060,7 +3051,7 @@ def animal_face_training_remote_gallery_upload(animal_id: int):
             set_main=set_main,
             note=note,
         )
-        return jsonify({"status": "ok", "data": data})
+        return _ok(data)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2081,7 +3072,7 @@ def animal_face_training_remote_gallery_set_main(animal_id: int):
             return _error("image_id must be an integer", 400)
     try:
         data = remote_gallery_set_main(animal_id=animal_id, image_id=image_id, src=src)
-        return jsonify({"status": "ok", "data": data})
+        return _ok(data)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2093,7 +3084,7 @@ def animal_face_training_remote_gallery_delete(animal_id: int, image_id: int):
     """Delete one image from remote Laravel gallery."""
     try:
         data = remote_gallery_delete(animal_id=animal_id, image_id=image_id)
-        return jsonify({"status": "ok", "data": data})
+        return _ok(data)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2104,7 +3095,76 @@ def animal_face_training_remote_gallery_delete(animal_id: int, image_id: int):
 def animal_face_model_status():
     """Return model readiness, training sessions, and training-data stats for dashboard UI."""
     try:
-        return jsonify({"status": "ok", "data": get_model_status()})
+        return _ok(get_model_status())
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/versions", methods=["GET"])
+def animal_face_versions_list():
+    """List model version history with status and accuracy metrics."""
+    try:
+        limit = int(request.args.get("limit", 20))
+        return _ok(list_model_versions(limit=limit))
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/versions/<version_uuid>/activate", methods=["POST"])
+def animal_face_version_activate(version_uuid: str):
+    """Manually activate a specific model version (rollback / re-activate)."""
+    try:
+        result = activate_model_version(version_uuid)
+        if not result["success"]:
+            return _error(result["message"], 404)
+        return _ok(result)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/confidence-trend/<int:animal_id>", methods=["GET"])
+def animal_face_confidence_trend(animal_id: int):
+    """Return per-animal recognition confidence trend and 7-day rolling average.
+
+    Query params:
+      days  : int  — lookback window in days (default 30)
+
+    Response includes daily aggregates, rolling_7d_avg, accuracy, and a
+    low_confidence_alert flag when rolling_7d_avg < 0.50.
+    """
+    try:
+        days = int(request.args.get("days", 30))
+        days = max(1, min(365, days))
+        return _ok(get_confidence_trend_for_animal(animal_id, days=days))
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/drift/check", methods=["POST"])
+def animal_face_drift_check():
+    """Run an MMD+PSI drift check comparing recent inference vs training distribution.
+
+    Persists the result to the model_drift_log DB table.
+    Returns drift_detected=True with reasons if MMD² > 0.05 or max PSI > 0.20.
+    """
+    try:
+        result = run_drift_check()
+        return _ok(result, "Drift check complete")
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/drift/trend", methods=["GET"])
+def animal_face_drift_trend():
+    """Return drift check history from the model_drift_log table.
+
+    Query params:
+      days : int — lookback window in days (default 30)
+    """
+    try:
+        days = int(request.args.get("days", 30))
+        days = max(1, min(365, days))
+        return _ok(get_drift_trend(days=days))
     except Exception as exc:
         return _error(str(exc), 500)
 

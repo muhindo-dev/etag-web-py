@@ -12,9 +12,10 @@ from data_access.extract_animals import AnimalExtractor
 from data_access.extract_events import EventExtractor
 from data_access.extract_farms import FarmExtractor
 from cleaning.rules import clean_table
+from config.settings import get_output_path
 
 
-OUTPUT_DIR = Path("outputs/cleaned")
+OUTPUT_DIR = get_output_path("cleaned")
 
 EXTRACTORS = {
     "animals": AnimalExtractor,

@@ -69,3 +69,22 @@ def get_settings() -> Settings:
         output_dir=output_dir,
         log_level=os.getenv("LOG_LEVEL", "INFO"),
     )
+
+
+def get_output_path(*parts: str) -> Path:
+    """Return an absolute path inside the configured outputs directory.
+
+    Creates the directory if it does not exist.  Every module that needs to
+    write output files should call this instead of hard-coding a relative
+    ``Path("outputs/...")`` so the project works regardless of the current
+    working directory.
+
+    Example::
+
+        OUT = get_output_path("models")           # …/outputs/models/
+        OUT = get_output_path("animal_face", "uploads")
+        OUT = get_output_path()                   # …/outputs/  (root)
+    """
+    path = get_settings().output_dir.joinpath(*parts)
+    path.mkdir(parents=True, exist_ok=True)
+    return path

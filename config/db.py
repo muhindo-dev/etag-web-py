@@ -2,15 +2,41 @@
 
 from __future__ import annotations
 
+import logging
+import time
 from contextlib import contextmanager
 from functools import lru_cache
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from config.settings import get_settings
+
+_slow_query_logger = logging.getLogger("ulits.slow_queries")
+_SLOW_QUERY_MS = 100
+
+
+def _register_slow_query_listener(engine: Engine) -> None:
+    """Attach before/after execute listeners to log queries slower than _SLOW_QUERY_MS."""
+
+    @event.listens_for(engine, "before_cursor_execute")
+    def _before(conn, cursor, statement, parameters, context, executemany):
+        conn.info.setdefault("_qstart", []).append(time.monotonic())
+
+    @event.listens_for(engine, "after_cursor_execute")
+    def _after(conn, cursor, statement, parameters, context, executemany):
+        starts = conn.info.get("_qstart")
+        if not starts:
+            return
+        elapsed_ms = (time.monotonic() - starts.pop()) * 1000
+        if elapsed_ms > _SLOW_QUERY_MS:
+            _slow_query_logger.warning(
+                "Slow query %.1f ms: %.300s",
+                elapsed_ms,
+                statement.replace("\n", " "),
+            )
 
 
 def _build_url(use_fallback: bool = False) -> str:
@@ -48,6 +74,7 @@ def create_db_engine() -> Engine:
             )
             with engine.connect() as connection:
                 connection.execute(text("SELECT 1"))
+            _register_slow_query_listener(engine)
             return engine
         except SQLAlchemyError as exc:
             engine_errors.append(str(exc))
@@ -64,10 +91,37 @@ def get_session_factory() -> sessionmaker:
 
 @contextmanager
 def get_session() -> Session:
+    """Yield a read-write session. Rolls back on exception; caller must commit writes."""
     session_factory = get_session_factory()
     session = session_factory()
     try:
         yield session
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+@contextmanager
+def transaction() -> Session:
+    """Yield a session that auto-commits on clean exit and rolls back on exception.
+
+    Use for all multi-step writes so the transaction boundary is explicit and
+    a forgotten session.commit() cannot silently discard data.
+
+    Example::
+
+        with transaction() as session:
+            session.add(record_a)
+            session.add(record_b)
+            # committed atomically on exit — no explicit session.commit() needed
+    """
+    session_factory = get_session_factory()
+    session = session_factory()
+    try:
+        yield session
+        session.commit()
     except Exception:
         session.rollback()
         raise

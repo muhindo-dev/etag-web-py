@@ -2,135 +2,77 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { animalFaceAPI } from '../services/api';
 import '../styles/AnimalFace.css';
 
-function fmtDate(value) {
-  if (!value) return '—';
-  const dt = new Date(value);
-  if (Number.isNaN(dt.getTime())) return String(value);
-  return dt.toLocaleString();
+/* ─── helpers ───────────────────────────────────────────────────────────────── */
+function fmtDate(v) {
+  if (!v) return '—';
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString();
 }
-
-function fmtPct(v) { return v != null ? `${Number(v).toFixed(1)}%` : '—'; }
+function fmtPct(v, multiplier = 1) {
+  if (v == null) return '—';
+  return `${(Number(v) * multiplier).toFixed(1)}%`;
+}
 function fmtNum(v, dp = 4) { return v != null ? Number(v).toFixed(dp) : '—'; }
 
-function retrainBadgeClass(status) {
-  const s = String(status || '').toLowerCase();
-  if (s === 'running') return 'animal-face-badge is-warn';
-  if (s === 'completed') return 'animal-face-badge is-good';
-  if (s === 'failed') return 'animal-face-badge is-bad';
-  return 'animal-face-badge';
+function StatusPill({ trained }) {
+  return trained
+    ? <span className="af-pill af-pill--green">Model Trained</span>
+    : <span className="af-pill af-pill--red">Not Trained</span>;
 }
 
-function queueItemStatus(item) {
-  const used = Number(item?.used_images || 0);
-  const total = Number(item?.total_images || 0);
-
-  if (used > 0) {
-    return { label: 'Used In Training', className: 'animal-face-badge is-good' };
-  }
-  if (total > 0) {
-    return { label: 'Pending', className: 'animal-face-badge is-warn' };
-  }
-  return { label: 'No Images', className: 'animal-face-badge is-bad' };
+function JobBadge({ status }) {
+  const s = String(status || 'idle').toLowerCase();
+  const cls = s === 'running' ? 'af-pill--amber'
+    : s === 'completed' ? 'af-pill--green'
+    : s === 'failed' ? 'af-pill--red'
+    : 'af-pill--gray';
+  return <span className={`af-pill ${cls}`}>{status || 'idle'}</span>;
 }
 
+function AccuracyBar({ pct, label }) {
+  const col = pct >= 65 ? '#16a34a' : pct >= 35 ? '#d97706' : '#dc2626';
+  return (
+    <div className="af-acc-bar-row">
+      <span className="af-acc-bar-label">{label}</span>
+      <div className="af-acc-bar-track">
+        <div className="af-acc-bar-fill" style={{ width: `${Math.min(100, pct)}%`, background: col }} />
+      </div>
+      <span className="af-acc-bar-pct" style={{ color: col }}>{pct.toFixed(1)}%</span>
+    </div>
+  );
+}
+
+/* ─── Main ──────────────────────────────────────────────────────────────────── */
 export default function AnimalFaceModelStatusPage() {
   const [data, setData] = useState(null);
   const [experiments, setExperiments] = useState([]);
-  const [pendingAnimals, setPendingAnimals] = useState([]);
-  const [pendingSelection, setPendingSelection] = useState({});
   const [loading, setLoading] = useState(false);
   const [retraining, setRetraining] = useState(false);
-  const [retrainingFromFeedback, setRetrainingFromFeedback] = useState(false);
-  const [triggeringSessionId, setTriggeringSessionId] = useState('');
-  const [removingPending, setRemovingPending] = useState(false);
   const [retrainJob, setRetrainJob] = useState(null);
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [activeTab, setActiveTab] = useState('overview');
 
   const loadAll = useCallback(async () => {
     setLoading(true); setError('');
     try {
-      const [statusRes, expRes, selectedRes] = await Promise.allSettled([
+      const [statusRes, expRes] = await Promise.allSettled([
         animalFaceAPI.modelStatus(),
         animalFaceAPI.experiments(20),
-        animalFaceAPI.selectedAnimals(),
       ]);
       if (statusRes.status === 'fulfilled') {
         const payload = statusRes.value.data?.data || null;
         setData(payload);
         setRetrainJob(payload?.retrain_job || null);
-        const pending = payload?.pending_training_animals;
-        if (Array.isArray(pending)) {
-          setPendingAnimals(pending);
-        }
+      } else {
+        setError('Unable to load model status.');
       }
-      else setError(statusRes.reason?.response?.data?.error || 'Unable to load model status.');
       if (expRes.status === 'fulfilled') setExperiments(expRes.value.data?.data || []);
-      if (statusRes.status !== 'fulfilled' && selectedRes?.status === 'fulfilled') {
-        setPendingAnimals(selectedRes.value.data?.data || []);
-      }
     } finally {
       setLoading(false);
     }
   }, []);
-
-  const selectedAnimalIds = Object.entries(pendingSelection)
-    .filter(([, checked]) => Boolean(checked))
-    .map(([id]) => Number(id));
-
-  const togglePendingSelection = (animalId, checked) => {
-    setPendingSelection((prev) => ({ ...prev, [animalId]: checked }));
-  };
-
-  const clearPendingSelection = () => setPendingSelection({});
-
-  const removeSelectedPending = async () => {
-    const idsToRemove = selectedAnimalIds;
-    if (!idsToRemove.length) {
-      setError('Select at least one pending animal to remove.');
-      return;
-    }
-    setRemovingPending(true);
-    setError('');
-    setSuccess('');
-    try {
-      const remainingIds = pendingAnimals
-        .map((row) => Number(row.animal_id))
-        .filter((id) => Number.isFinite(id) && !idsToRemove.includes(id));
-      await animalFaceAPI.saveSelectedAnimals(remainingIds);
-      setSuccess(`Removed ${idsToRemove.length} pending animal(s) from training queue.`);
-      clearPendingSelection();
-      await loadAll();
-    } catch (err) {
-      setError(err?.response?.data?.error || 'Failed to remove selected pending animals.');
-    } finally {
-      setRemovingPending(false);
-    }
-  };
-
-  const removeSinglePending = async (animalId) => {
-    setRemovingPending(true);
-    setError('');
-    setSuccess('');
-    try {
-      const remainingIds = pendingAnimals
-        .map((row) => Number(row.animal_id))
-        .filter((id) => Number.isFinite(id) && id !== Number(animalId));
-      await animalFaceAPI.saveSelectedAnimals(remainingIds);
-      setSuccess(`Removed animal #${animalId} from pending training list.`);
-      setPendingSelection((prev) => {
-        const next = { ...prev };
-        delete next[animalId];
-        return next;
-      });
-      await loadAll();
-    } catch (err) {
-      setError(err?.response?.data?.error || 'Failed to remove pending animal.');
-    } finally {
-      setRemovingPending(false);
-    }
-  };
 
   useEffect(() => { loadAll(); }, [loadAll]);
 
@@ -139,442 +81,406 @@ export default function AnimalFaceModelStatusPage() {
       const res = await animalFaceAPI.retrainStatus();
       const job = res.data?.data || null;
       setRetrainJob(job);
-      if (job?.status === 'running') {
-        setRetraining(false);
-      }
       if (job?.status === 'completed' || job?.status === 'failed') {
         await loadAll();
       }
-    } catch {
-      // Polling errors are intentionally non-blocking for page UX.
-    }
+    } catch (_) {}
   }, [loadAll]);
 
   useEffect(() => {
-    if (!autoRefresh) return undefined;
-    const id = window.setInterval(() => {
-      pollRetrainStatus();
-    }, 3000);
-    return () => window.clearInterval(id);
+    if (!autoRefresh) return;
+    const id = setInterval(pollRetrainStatus, 3000);
+    return () => clearInterval(id);
   }, [autoRefresh, pollRetrainStatus]);
 
-  const onRetrain = async () => {
-    if (!window.confirm('Force a full retrain now? This may take several minutes.')) return;
+  const triggerRetrain = async (source = 'manual') => {
+    if (!window.confirm(`Trigger a full retrain now? This may take a few minutes.`)) return;
     setRetraining(true); setError(''); setSuccess('');
     try {
-      const res = await animalFaceAPI.retrain();
+      const fn = source === 'disk' ? animalFaceAPI.retrainFromDisk : animalFaceAPI.retrain;
+      const res = await fn();
       const payload = res.data?.data || {};
       setRetrainJob(payload.job || null);
-      setSuccess(payload.message || 'Retrain request received.');
-      setTimeout(pollRetrainStatus, 1200);
+      setSuccess(payload.message || 'Retrain started.');
+      setTimeout(pollRetrainStatus, 1500);
     } catch (err) {
-      setError(err?.response?.data?.error || 'Retrain failed.');
+      setError(err?.response?.data?.message || err?.response?.data?.error || 'Retrain failed.');
     } finally {
       setRetraining(false);
     }
   };
 
-  const onRetrainFromFeedback = async () => {
-    const reviewCount = queue?.review_required_feedback ?? 0;
-    const msg = reviewCount > 0
-      ? `Retrain the model incorporating ${reviewCount} feedback correction(s)? This may take several minutes.`
-      : 'No feedback corrections are flagged for review yet. Trigger a feedback retrain anyway (uses all selected training animals)?';
-    if (!window.confirm(msg)) return;
-    setRetrainingFromFeedback(true); setError(''); setSuccess('');
+  const triggerFeedbackRetrain = async () => {
+    if (!window.confirm('Retrain incorporating feedback corrections?')) return;
+    setRetraining(true); setError(''); setSuccess('');
     try {
       const res = await animalFaceAPI.retrainFromFeedback();
       const payload = res.data?.data || {};
       setRetrainJob(payload.job || null);
       setSuccess(payload.message || 'Feedback retrain started.');
-      setTimeout(pollRetrainStatus, 1200);
+      setTimeout(pollRetrainStatus, 1500);
     } catch (err) {
-      const msg409 = err?.response?.data?.data?.message;
-      setError(msg409 || err?.response?.data?.error || 'Feedback retrain failed.');
+      setError(err?.response?.data?.error || 'Feedback retrain failed.');
     } finally {
-      setRetrainingFromFeedback(false);
+      setRetraining(false);
     }
   };
 
-  const triggerSessionTraining = async (sessionId, status) => {
-    const current = String(status || '').toLowerCase();
-    if (current === 'completed') {
-      setError('This session is already completed.');
-      return;
-    }
-    if (current === 'failed') {
-      setError('This session failed previously. Create a new session or retrain now.');
-      return;
-    }
-    if (triggeringSessionId || retraining || isJobRunning) {
-      setError('Another training job is in progress. Please wait.');
-      return;
-    }
-    if (!window.confirm(`Trigger training for session ${sessionId}?`)) return;
-
-    setTriggeringSessionId(sessionId);
-    setError('');
-    setSuccess('');
-    try {
-      await animalFaceAPI.completeTrainingSession(sessionId);
-      setSuccess(`Training triggered for session ${sessionId}.`);
-      await loadAll();
-      setTimeout(pollRetrainStatus, 1000);
-    } catch (err) {
-      setError(err?.response?.data?.error || `Failed to trigger training for session ${sessionId}.`);
-    } finally {
-      setTriggeringSessionId('');
-    }
-  };
-
-  const stats = data?.stats || {};
   const model = data?.model || {};
   const mlStatus = data?.ml_status || {};
   const queue = data?.queue || {};
+  const stats = data?.stats || {};
+  const perAnimalAccuracy = data?.per_animal_accuracy || [];
+  const isTrained = Boolean(mlStatus.is_trained);
   const isJobRunning = String(retrainJob?.status || '').toLowerCase() === 'running';
   const jobProgress = Math.max(0, Math.min(100, Number(retrainJob?.progress || 0)));
-  const metrics = mlStatus.metrics || model.metrics || {};
-  const perAnimal = mlStatus.per_animal || [];
+  const metrics = mlStatus.metrics || {};
+  const top1Pct = metrics.top1_accuracy != null ? metrics.top1_accuracy * 100 : null;
+  const top5Pct = metrics.top5_accuracy != null ? metrics.top5_accuracy * 100 : null;
+
+  const diskCount = model.disk_animal_count ?? stats.disk_animals_with_images ?? 0;
 
   return (
     <div className="animal-face-page">
-      {error && <div className="animal-face-alert animal-face-alert--error">{error}</div>}
-      {success && <div className="animal-face-alert animal-face-alert--success">{success}</div>}
+      {error && <div className="af-alert af-alert--error">{error}</div>}
+      {success && <div className="af-alert af-alert--success">{success}</div>}
 
-      <div className="animal-face-actions-row animal-face-actions-row--right">
-        <button className="btn btn-secondary btn-sm" onClick={loadAll} disabled={loading || retraining}>
-          {loading ? 'Refreshing…' : '↻ Refresh'}
-        </button>
-        <button
-          className="btn btn-primary btn-sm"
-          onClick={onRetrain}
-          disabled={loading || retraining || isJobRunning}
-          style={{ marginLeft: 8 }}
-        >
-          {retraining || isJobRunning ? `Retraining ${jobProgress}%` : 'Retrain Now'}
-        </button>
-        <label className="animal-face-inline-toggle" style={{ marginTop: 0 }}>
-          <input
-            type="checkbox"
-            checked={autoRefresh}
-            onChange={(e) => setAutoRefresh(Boolean(e.target.checked))}
-          />
-          Auto refresh
-        </label>
-      </div>
-
-      <div className="animal-face-card">
-        <div className="animal-face-card-title">Retrain Job</div>
-        <div className="animal-face-retrain-head">
-          <span className={retrainBadgeClass(retrainJob?.status)}>{retrainJob?.status || 'idle'}</span>
-          <span className="animal-face-subtle">Stage: {retrainJob?.stage || 'idle'}</span>
-          <span className="animal-face-subtle">Job: {retrainJob?.job_id || '—'}</span>
+      {/* ── Header row ── */}
+      <div className="af-page-header">
+        <div>
+          <h2 className="af-page-title">Model Status</h2>
+          <p className="af-page-subtitle">Monitor model health, accuracy, and training history</p>
         </div>
-        <div className="animal-face-progress-wrap" aria-label="Retrain progress">
-          <div className="animal-face-progress-bar" style={{ width: `${jobProgress}%` }} />
-        </div>
-        <div className="animal-face-kpi-row">
-          <div className="animal-face-kpi"><strong>Progress</strong><div>{jobProgress}%</div></div>
-          <div className="animal-face-kpi"><strong>Started</strong><div>{fmtDate(retrainJob?.started_at)}</div></div>
-          <div className="animal-face-kpi"><strong>Completed</strong><div>{fmtDate(retrainJob?.completed_at)}</div></div>
-        </div>
-        <p className="animal-face-subtle" style={{ marginTop: 8 }}>{retrainJob?.message || 'No retrain job has run yet.'}</p>
-        {retrainJob?.error ? <div className="animal-face-alert animal-face-alert--error" style={{ marginTop: 8 }}>{retrainJob.error}</div> : null}
-      </div>
-
-      <div className="animal-face-metric-grid">
-        <div className="animal-face-metric-card"><span>Selected Animals</span><strong>{queue.selected_animals ?? 0}</strong></div>
-        <div className="animal-face-metric-card"><span>Ready For Training</span><strong>{queue.selected_animals_ready ?? 0}</strong></div>
-        <div className="animal-face-metric-card"><span>Queued Sessions</span><strong>{queue.queued_training_sessions ?? 0}</strong></div>
-        <div className="animal-face-metric-card"><span>Feedback For Review</span><strong>{queue.review_required_feedback ?? 0}</strong></div>
-        <div className="animal-face-metric-card"><span>Pending Continual Updates</span><strong>{queue.continual_pending_updates ?? 0}</strong></div>
-        <div className="animal-face-metric-card"><span>Learning Loop Health</span><strong>{(queue.selected_animals_ready || 0) >= 2 ? 'Ready' : 'Needs data'}</strong></div>
-      </div>
-
-      <div className="animal-face-card">
-        <div className="animal-face-card-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span>Pending For Training</span>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button
-              className="btn btn-secondary btn-xs"
-              disabled={removingPending || selectedAnimalIds.length === 0}
-              onClick={removeSelectedPending}
-            >
-              Remove Selected ({selectedAnimalIds.length})
-            </button>
-          </div>
-        </div>
-
-        {(pendingAnimals || []).length === 0 ? (
-          <p className="animal-face-subtle">No pending animals. Select animals and attach images in training pages.</p>
-        ) : (
-          <div className="animal-face-table-wrap">
-            <table className="animal-face-table">
-              <thead>
-                <tr>
-                  <th>Select</th>
-                  <th>Animal</th>
-                  <th>Status</th>
-                  <th>Images</th>
-                  <th>Ready</th>
-                  <th>Remove</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pendingAnimals.map((item) => {
-                  const main = item.main_image ? [item.main_image] : [];
-                  const extras = Array.isArray(item.extra_images) ? item.extra_images : [];
-                  const imgs = [...main, ...extras].filter(Boolean).slice(0, 6);
-                  const ready = Number(item.ready_images || 0);
-                  const total = Number(item.total_images || imgs.length || 0);
-                  const qStatus = queueItemStatus(item);
-
-                  return (
-                    <tr key={item.animal_id}>
-                      <td>
-                        <input
-                          type="checkbox"
-                          checked={Boolean(pendingSelection[item.animal_id])}
-                          onChange={(e) => togglePendingSelection(item.animal_id, e.target.checked)}
-                        />
-                      </td>
-                      <td>
-                        <strong>{item.label || `#${item.animal_id}`}</strong>
-                        <div className="animal-face-subtle">#{item.animal_id}</div>
-                      </td>
-                      <td><span className={qStatus.className}>{qStatus.label}</span></td>
-                      <td>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                          {imgs.length === 0 ? (
-                            <span className="animal-face-subtle">No images</span>
-                          ) : imgs.map((img, idx) => {
-                            const p = img?.path;
-                            if (!p) return null;
-                            return (
-                              <img
-                                key={`${item.animal_id}-${idx}`}
-                                src={animalFaceAPI.trainingFileUrl(p)}
-                                alt={`animal-${item.animal_id}-${idx}`}
-                                className="animal-face-preview-mini"
-                                style={{ width: 44, height: 44, borderRadius: 6 }}
-                              />
-                            );
-                          })}
-                        </div>
-                      </td>
-                      <td>{ready} / {total}</td>
-                      <td>
-                        <button
-                          className="btn btn-warning btn-xs"
-                          disabled={removingPending}
-                          onClick={() => removeSinglePending(item.animal_id)}
-                        >
-                          Remove
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-
-      {/* ── Core KPI cards ── */}
-      <div className="animal-face-metric-grid">
-        <div className="animal-face-metric-card"><span>Model Version</span><strong>{model.version || '—'}</strong></div>
-        <div className="animal-face-metric-card"><span>Status</span><strong>{model.status || '—'}</strong></div>
-        <div className="animal-face-metric-card"><span>Registered Animals</span><strong>{stats.registered_animals ?? '—'}</strong></div>
-        <div className="animal-face-metric-card"><span>Training Sessions</span><strong>{stats.training_sessions ?? '—'}</strong></div>
-        <div className="animal-face-metric-card"><span>Predictions</span><strong>{stats.predictions ?? '—'}</strong></div>
-        <div className="animal-face-metric-card"><span>Feedback Items</span><strong>{stats.feedback?.total ?? '—'}</strong></div>
-      </div>
-
-      {/* ── Accuracy metric cards (from ml_status.metrics) ── */}
-      {Object.keys(metrics).length > 0 && (
-        <div className="animal-face-metric-grid">
-          {metrics.top1_accuracy != null && (
-            <div className="animal-face-metric-card animal-face-metric-card--accent">
-              <span>Top-1 Accuracy</span><strong>{fmtPct(metrics.top1_accuracy * 100)}</strong>
-            </div>
-          )}
-          {metrics.top5_accuracy != null && (
-            <div className="animal-face-metric-card animal-face-metric-card--accent">
-              <span>Top-5 Accuracy</span><strong>{fmtPct(metrics.top5_accuracy * 100)}</strong>
-            </div>
-          )}
-          {metrics.auroc != null && (
-            <div className="animal-face-metric-card animal-face-metric-card--accent">
-              <span>AUROC</span><strong>{fmtNum(metrics.auroc)}</strong>
-            </div>
-          )}
-          {metrics.mrr != null && (
-            <div className="animal-face-metric-card animal-face-metric-card--accent">
-              <span>MRR</span><strong>{fmtNum(metrics.mrr)}</strong>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ── Model configuration ── */}
-      <div className="animal-face-card">
-        <div className="animal-face-card-title">Model Stack Configuration</div>
-        <div className="animal-face-kpi-row">
-          <div className="animal-face-kpi"><strong>Detector:</strong> {model.detector || '—'}</div>
-          <div className="animal-face-kpi"><strong>Embedder:</strong> {model.embedder || '—'}</div>
-          <div className="animal-face-kpi"><strong>Retrieval:</strong> {model.retrieval || '—'}</div>
-          <div className="animal-face-kpi"><strong>Augmentation:</strong> {model.augmentation || '—'}</div>
-          <div className="animal-face-kpi"><strong>Tracking:</strong> {model.experiment_tracking || '—'}</div>
-          <div className="animal-face-kpi"><strong>Open-Set Threshold:</strong> {model.open_set_threshold ?? '—'}</div>
-          <div className="animal-face-kpi"><strong>Last Training:</strong> {fmtDate(model.last_training_at)}</div>
-        </div>
-      </div>
-
-      {/* ── MLflow experiment runs ── */}
-      {experiments.length > 0 && (
-        <div className="animal-face-card">
-          <div className="animal-face-card-title">MLflow Experiment Runs</div>
-          <div className="animal-face-table-wrap">
-            <table className="animal-face-table">
-              <thead>
-                <tr>
-                  <th>Run ID</th>
-                  <th>Started</th>
-                  <th>Status</th>
-                  <th>Top-1</th>
-                  <th>Top-5</th>
-                  <th>AUROC</th>
-                  <th>MRR</th>
-                </tr>
-              </thead>
-              <tbody>
-                {experiments.map((run) => (
-                  <tr key={run.run_id}>
-                    <td className="af-mono" style={{ fontSize: 11 }}>{run.run_id}</td>
-                    <td>{fmtDate(run.started_at)}</td>
-                    <td>{run.status || '—'}</td>
-                    <td>{run.metrics?.top1_accuracy != null ? fmtPct(run.metrics.top1_accuracy * 100) : '—'}</td>
-                    <td>{run.metrics?.top5_accuracy != null ? fmtPct(run.metrics.top5_accuracy * 100) : '—'}</td>
-                    <td>{run.metrics?.auroc != null ? fmtNum(run.metrics.auroc) : '—'}</td>
-                    <td>{run.metrics?.mrr != null ? fmtNum(run.metrics.mrr) : '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* ── Per-animal breakdown ── */}
-      {perAnimal.length > 0 && (
-        <div className="animal-face-card">
-          <div className="animal-face-card-title">Per-Animal Recognition Breakdown</div>
-          <div className="animal-face-table-wrap">
-            <table className="animal-face-table">
-              <thead><tr><th>Animal ID</th><th>Top-1 Acc</th><th>Top-5 Acc</th><th>Images</th></tr></thead>
-              <tbody>
-                {perAnimal.map((row) => (
-                  <tr key={row.animal_id}>
-                    <td>#{row.animal_id}</td>
-                    <td>{row.top1_accuracy != null ? fmtPct(row.top1_accuracy * 100) : '—'}</td>
-                    <td>{row.top5_accuracy != null ? fmtPct(row.top5_accuracy * 100) : '—'}</td>
-                    <td>{row.image_count ?? '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* ── Recent training sessions ── */}
-      <div className="animal-face-card">
-        <div className="animal-face-card-title">Recent Training Sessions</div>
-        <div className="animal-face-table-wrap">
-          <table className="animal-face-table">
-            <thead>
-              <tr><th>Session</th><th>Status</th><th>Animals</th><th>Created</th><th>Completed</th><th>Action</th></tr>
-            </thead>
-            <tbody>
-              {(data?.recent_training_sessions || []).length === 0 ? (
-                <tr><td colSpan="6">No training sessions yet.</td></tr>
-              ) : (
-                (data?.recent_training_sessions || []).map((row) => (
-                  <tr key={row.session_id}>
-                    <td>{row.session_id}</td>
-                    <td>{row.status}</td>
-                    <td>{row.animal_count}</td>
-                    <td>{fmtDate(row.created_at)}</td>
-                    <td>{fmtDate(row.completed_at)}</td>
-                    <td>
-                      {String(row.status || '').toLowerCase() === 'queued' || String(row.status || '').toLowerCase() === 'training' ? (
-                        <button
-                          className="btn btn-primary btn-xs"
-                          disabled={
-                            Boolean(triggeringSessionId)
-                            || retraining
-                            || isJobRunning
-                          }
-                          onClick={() => triggerSessionTraining(row.session_id, row.status)}
-                        >
-                          {triggeringSessionId === row.session_id ? 'Triggering…' : 'Trigger'}
-                        </button>
-                      ) : (
-                        <span className="animal-face-subtle">—</span>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* ── Recent feedback ── */}
-      <div className="animal-face-card">
-        <div className="animal-face-card-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span>
-            Recent Feedback
-            {(queue?.review_required_feedback ?? 0) > 0 && (
-              <span className="animal-face-badge is-warn" style={{ marginLeft: 8, fontSize: 11 }}>
-                {queue.review_required_feedback} for review
-              </span>
-            )}
-          </span>
+        <div className="af-header-actions">
+          <button className="btn btn-secondary btn-sm" onClick={loadAll} disabled={loading}>
+            {loading ? 'Refreshing…' : '↻ Refresh'}
+          </button>
           <button
             className="btn btn-primary btn-sm"
-            onClick={onRetrainFromFeedback}
-            disabled={loading || retraining || retrainingFromFeedback || isJobRunning}
-            title="Retrain model using feedback corrections"
+            onClick={() => triggerRetrain(diskCount > 0 ? 'disk' : 'manual')}
+            disabled={retraining || isJobRunning}
           >
-            {retrainingFromFeedback ? 'Starting…' : '⟳ Retrain from Feedback'}
+            {retraining || isJobRunning ? `Retraining ${jobProgress}%…` : 'Retrain Now'}
           </button>
-        </div>
-        <div className="animal-face-table-wrap">
-          <table className="animal-face-table">
-            <thead>
-              <tr><th>Feedback ID</th><th>Prediction</th><th>Status</th><th>Correct Animal</th><th>Review Required</th><th>Created</th></tr>
-            </thead>
-            <tbody>
-              {(data?.recent_feedback || []).length === 0 ? (
-                <tr><td colSpan="6">No feedback records yet.</td></tr>
-              ) : (
-                (data?.recent_feedback || []).map((row) => (
-                  <tr key={row.feedback_id}>
-                    <td>{row.feedback_id}</td>
-                    <td>{row.prediction_id}</td>
-                    <td>{row.status}</td>
-                    <td>{row.correct_animal_id || '—'}</td>
-                    <td>{row.review_required ? 'Yes' : 'No'}</td>
-                    <td>{fmtDate(row.created_at)}</td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+          <label className="af-toggle-label">
+            <input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} />
+            Live
+          </label>
         </div>
       </div>
+
+      {/* ── Health strip ── */}
+      <div className="af-health-strip">
+        <div className="af-health-item">
+          <StatusPill trained={isTrained} />
+          <span className="af-health-sub">{isTrained ? `v${model.version || '—'}` : 'Upload images to train'}</span>
+        </div>
+        {isTrained && top1Pct != null && (
+          <div className="af-health-item">
+            <span className="af-health-big" style={{ color: top1Pct >= 50 ? '#16a34a' : top1Pct >= 30 ? '#d97706' : '#dc2626' }}>
+              {top1Pct.toFixed(0)}%
+            </span>
+            <span className="af-health-sub">Top-1 Accuracy</span>
+          </div>
+        )}
+        {isTrained && top5Pct != null && (
+          <div className="af-health-item">
+            <span className="af-health-big" style={{ color: '#2563eb' }}>{top5Pct.toFixed(0)}%</span>
+            <span className="af-health-sub">Top-5 Accuracy</span>
+          </div>
+        )}
+        {isTrained && (
+          <div className="af-health-item">
+            <span className="af-health-big">{model.n_animals ?? '—'}</span>
+            <span className="af-health-sub">Animals in model</span>
+          </div>
+        )}
+        <div className="af-health-item">
+          <span className="af-health-big">{diskCount}</span>
+          <span className="af-health-sub">Animals on disk</span>
+        </div>
+        <div className="af-health-item">
+          <span className="af-health-big">{stats.predictions ?? 0}</span>
+          <span className="af-health-sub">Predictions made</span>
+        </div>
+        <div className="af-health-item">
+          <span className="af-health-big">{queue.review_required_feedback ?? 0}</span>
+          <span className="af-health-sub">Feedback for review</span>
+        </div>
+      </div>
+
+      {/* ── Retrain job progress ── */}
+      {(isJobRunning || retrainJob?.status === 'completed' || retrainJob?.status === 'failed') && (
+        <div className="af-card">
+          <div className="af-card-title af-card-title--row">
+            <span>Retrain Job</span>
+            <JobBadge status={retrainJob?.status} />
+          </div>
+          <div className="af-progress-track">
+            <div
+              className={`af-progress-fill ${retrainJob?.status === 'failed' ? 'af-progress-fill--red' : ''}`}
+              style={{ width: `${jobProgress}%` }}
+            />
+          </div>
+          <div className="af-kpi-row">
+            <div className="af-kpi"><span>Progress</span><strong>{jobProgress}%</strong></div>
+            <div className="af-kpi"><span>Stage</span><strong>{retrainJob?.stage || '—'}</strong></div>
+            <div className="af-kpi"><span>Started</span><strong>{fmtDate(retrainJob?.started_at)}</strong></div>
+            <div className="af-kpi"><span>Finished</span><strong>{fmtDate(retrainJob?.completed_at)}</strong></div>
+          </div>
+          {retrainJob?.message && <p className="af-hint" style={{ marginTop: 6 }}>{retrainJob.message}</p>}
+          {retrainJob?.error && <div className="af-alert af-alert--error" style={{ marginTop: 8 }}>{retrainJob.error}</div>}
+        </div>
+      )}
+
+      {/* ── Tab navigation ── */}
+      <div className="af-tabs">
+        {[
+          ['overview', 'Overview'],
+          ['per-animal', `Per-Animal (${perAnimalAccuracy.length})`],
+          ['experiments', `Experiment Runs (${experiments.length})`],
+          ['feedback', `Feedback (${stats.feedback?.total ?? 0})`],
+          ['sessions', 'Training Sessions'],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            className={`af-tab ${activeTab === id ? 'af-tab--active' : ''}`}
+            onClick={() => setActiveTab(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {/* ── Tab: Overview ── */}
+      {activeTab === 'overview' && (
+        <>
+          <div className="af-card">
+            <div className="af-card-title">Accuracy Metrics</div>
+            {isTrained ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {top1Pct != null && <AccuracyBar pct={top1Pct} label="Top-1 Accuracy" />}
+                {top5Pct != null && <AccuracyBar pct={top5Pct} label="Top-5 Accuracy" />}
+                {metrics.auroc != null && <AccuracyBar pct={metrics.auroc * 100} label="AUROC" />}
+                {metrics.mrr != null && <AccuracyBar pct={metrics.mrr * 100} label="MRR" />}
+              </div>
+            ) : (
+              <p className="af-hint">Train the model to see accuracy metrics.</p>
+            )}
+          </div>
+
+          <div className="af-card">
+            <div className="af-card-title">Model Configuration</div>
+            <div className="af-kpi-row af-kpi-row--wrap">
+              <div className="af-kpi"><span>Version</span><strong className="af-mono">{model.version || '—'}</strong></div>
+              <div className="af-kpi"><span>Embedder</span><strong>{model.embedder || '—'}</strong></div>
+              <div className="af-kpi"><span>Detector</span><strong>{model.detector || '—'}</strong></div>
+              <div className="af-kpi"><span>Retrieval</span><strong>{model.retrieval || '—'}</strong></div>
+              <div className="af-kpi"><span>Threshold</span><strong>{model.open_set_threshold ?? '—'}</strong></div>
+              <div className="af-kpi"><span>Trained At</span><strong>{fmtDate(model.last_training_at)}</strong></div>
+              <div className="af-kpi"><span>Animals</span><strong>{model.n_animals ?? '—'}</strong></div>
+              <div className="af-kpi"><span>Images</span><strong>{model.n_images ?? '—'}</strong></div>
+              <div className="af-kpi"><span>Replay Buffer</span><strong>{model.replay_buffer_size ?? '—'}</strong></div>
+            </div>
+          </div>
+
+          <div className="af-card">
+            <div className="af-card-title af-card-title--row">
+              <span>Quick Actions</span>
+            </div>
+            <div className="af-action-grid">
+              <button
+                className="af-action-btn"
+                onClick={() => triggerRetrain('disk')}
+                disabled={retraining || isJobRunning || diskCount === 0}
+              >
+                <span className="af-action-icon">🔄</span>
+                <strong>Retrain from Disk</strong>
+                <span>{diskCount} animals available</span>
+              </button>
+              <button
+                className="af-action-btn"
+                onClick={triggerFeedbackRetrain}
+                disabled={retraining || isJobRunning}
+              >
+                <span className="af-action-icon">💬</span>
+                <strong>Retrain from Feedback</strong>
+                <span>{queue.review_required_feedback ?? 0} corrections pending</span>
+              </button>
+              <button
+                className="af-action-btn"
+                onClick={() => triggerRetrain('manual')}
+                disabled={retraining || isJobRunning}
+              >
+                <span className="af-action-icon">⚡</span>
+                <strong>Force Full Retrain</strong>
+                <span>Uses portal queue or disk</span>
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* ── Tab: Per-animal ── */}
+      {activeTab === 'per-animal' && (
+        <div className="af-card">
+          <div className="af-card-title">Per-Animal Recognition Accuracy</div>
+          {perAnimalAccuracy.length === 0 ? (
+            <p className="af-hint">Train the model to see per-animal breakdown.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {perAnimalAccuracy.map((row) => (
+                <div key={row.animal_id} className="af-per-animal-row">
+                  <span className="af-per-animal-id">#{row.animal_id}</span>
+                  <div className="af-acc-bar-track af-acc-bar-track--wide">
+                    <div
+                      className="af-acc-bar-fill"
+                      style={{
+                        width: `${Math.min(100, row.top1_accuracy * 100)}%`,
+                        background: row.top1_accuracy >= 0.6 ? '#16a34a' : row.top1_accuracy >= 0.3 ? '#d97706' : '#dc2626',
+                      }}
+                    />
+                  </div>
+                  <span className="af-per-animal-pct">{(row.top1_accuracy * 100).toFixed(0)}%</span>
+                  <span className="af-per-animal-imgs">{row.image_count} img</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── Tab: Experiment Runs ── */}
+      {activeTab === 'experiments' && (
+        <div className="af-card">
+          <div className="af-card-title">MLflow / JSONL Experiment Runs</div>
+          {experiments.length === 0 ? (
+            <p className="af-hint">No experiment runs recorded yet.</p>
+          ) : (
+            <div className="af-table-wrap">
+              <table className="af-table">
+                <thead>
+                  <tr>
+                    <th>Run ID</th>
+                    <th>Name</th>
+                    <th>Started</th>
+                    <th>Status</th>
+                    <th>Top-1</th>
+                    <th>Top-5</th>
+                    <th>AUROC</th>
+                    <th>MRR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {experiments.map((run) => (
+                    <tr key={run.run_id}>
+                      <td className="af-mono" style={{ fontSize: 11 }}>{run.run_id}</td>
+                      <td>{run.name || '—'}</td>
+                      <td style={{ fontSize: 12 }}>{fmtDate(run.started_at)}</td>
+                      <td>
+                        <span className={`af-pill af-pill--sm ${run.status === 'FINISHED' ? 'af-pill--green' : run.status === 'FAILED' ? 'af-pill--red' : 'af-pill--gray'}`}>
+                          {run.status || '—'}
+                        </span>
+                      </td>
+                      <td>{run.metrics?.top1_accuracy != null ? fmtPct(run.metrics.top1_accuracy, 100) : '—'}</td>
+                      <td>{run.metrics?.top5_accuracy != null ? fmtPct(run.metrics.top5_accuracy, 100) : '—'}</td>
+                      <td>{run.metrics?.auroc != null ? fmtNum(run.metrics.auroc) : '—'}</td>
+                      <td>{run.metrics?.mrr != null ? fmtNum(run.metrics.mrr) : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── Tab: Feedback ── */}
+      {activeTab === 'feedback' && (
+        <div className="af-card">
+          <div className="af-card-title af-card-title--row">
+            <span>Recent Feedback</span>
+            {(queue.review_required_feedback ?? 0) > 0 && (
+              <span className="af-pill af-pill--amber af-pill--sm">{queue.review_required_feedback} for review</span>
+            )}
+            <button
+              className="btn btn-primary btn-sm"
+              onClick={triggerFeedbackRetrain}
+              disabled={retraining || isJobRunning}
+              style={{ marginLeft: 'auto' }}
+            >
+              ⟳ Retrain from Feedback
+            </button>
+          </div>
+          <div className="af-table-wrap">
+            <table className="af-table">
+              <thead>
+                <tr>
+                  <th>Feedback ID</th>
+                  <th>Prediction</th>
+                  <th>Status</th>
+                  <th>Correct Animal</th>
+                  <th>Review Required</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(data?.recent_feedback || []).length === 0 ? (
+                  <tr><td colSpan={6} className="af-hint" style={{ padding: 16 }}>No feedback yet — run some identifications first.</td></tr>
+                ) : (
+                  (data?.recent_feedback || []).map((row) => (
+                    <tr key={row.feedback_id}>
+                      <td className="af-mono" style={{ fontSize: 11 }}>{row.feedback_id}</td>
+                      <td className="af-mono" style={{ fontSize: 11 }}>{row.prediction_id}</td>
+                      <td>
+                        <span className={`af-pill af-pill--sm ${row.status === 'correct' ? 'af-pill--green' : row.status === 'wrong' ? 'af-pill--red' : 'af-pill--gray'}`}>
+                          {row.status}
+                        </span>
+                      </td>
+                      <td>{row.correct_animal_id ? `#${row.correct_animal_id}` : '—'}</td>
+                      <td>{row.review_required ? <span className="af-pill af-pill--amber af-pill--sm">Yes</span> : '—'}</td>
+                      <td style={{ fontSize: 12 }}>{fmtDate(row.created_at)}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* ── Tab: Sessions ── */}
+      {activeTab === 'sessions' && (
+        <div className="af-card">
+          <div className="af-card-title">Training Sessions</div>
+          <div className="af-table-wrap">
+            <table className="af-table">
+              <thead>
+                <tr><th>Session</th><th>Status</th><th>Animals</th><th>Created</th><th>Completed</th></tr>
+              </thead>
+              <tbody>
+                {(data?.recent_training_sessions || []).length === 0 ? (
+                  <tr><td colSpan={5} className="af-hint" style={{ padding: 16 }}>No sessions yet.</td></tr>
+                ) : (
+                  (data?.recent_training_sessions || []).map((row) => (
+                    <tr key={row.session_id}>
+                      <td className="af-mono" style={{ fontSize: 11 }}>{row.session_id}</td>
+                      <td>
+                        <span className={`af-pill af-pill--sm ${row.status === 'completed' ? 'af-pill--green' : row.status === 'failed' ? 'af-pill--red' : 'af-pill--amber'}`}>
+                          {row.status}
+                        </span>
+                      </td>
+                      <td>{row.animal_count ?? '—'}</td>
+                      <td style={{ fontSize: 12 }}>{fmtDate(row.created_at)}</td>
+                      <td style={{ fontSize: 12 }}>{fmtDate(row.completed_at)}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

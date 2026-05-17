@@ -1,13 +1,18 @@
 {
   "model": {
     "name": "animal-face-portal-template",
-    "version": "v0.2",
-    "detector": "SCRFD (planned)",
-    "embedder": "ArcFace (planned)",
-    "retrieval": "FAISS (planned)",
-    "open_set_threshold": 0.62,
-    "last_training_at": "2026-05-03T15:54:22+00:00",
-    "status": "ready"
+    "version": "497cfab4",
+    "detector": "quality_gate_v1",
+    "embedder": "numpy-hog+hsv+spatial",
+    "retrieval": "cosine_similarity_numpy",
+    "open_set_threshold": 0.1,
+    "last_training_at": "2026-05-15T20:36:35+00:00",
+    "status": "ready",
+    "top1_accuracy": 0.28,
+    "top5_accuracy": 0.627,
+    "auroc": 0.7425,
+    "n_animals": 15,
+    "n_images": 75
   },
   "training_sessions": [
     {
@@ -569,6 +574,369 @@
     }
   ],
   "prediction_log": [
+    {
+      "prediction_id": "pred-1778880083",
+      "captured_at": "2026-05-15T21:21:23+00:00",
+      "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/detect_1778880080522_si-5.webp",
+      "image_name": "detect_1778880080522_si-5.webp",
+      "top5": [
+        {
+          "animal_id": 23743,
+          "score": 0.3444,
+          "probability": 0.5324,
+          "percentage": 53.24,
+          "rank": 1,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054569403_1777823239-317898.png"
+        },
+        {
+          "animal_id": 11755,
+          "score": 0.1325,
+          "probability": 0.2526,
+          "percentage": 25.26,
+          "rank": 2,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084802883645_tin-1001847826.jpg"
+        }
+      ],
+      "top5_animal_ids": [
+        23743,
+        11755
+      ],
+      "raw_scores": [
+        0.3444,
+        0.1325
+      ],
+      "calibrated_percentages": [
+        53.24,
+        25.26
+      ],
+      "is_unknown": false,
+      "unknown_threshold": 0.1,
+      "quality_score": 1.0,
+      "confidence_level": "medium",
+      "model_version": "497cfab4",
+      "embedding_version": "torch+timm-efficientnet_b0-497cfab4",
+      "user_feedback": null,
+      "post_review_label": null
+    },
+    {
+      "prediction_id": "pred-1778880048",
+      "captured_at": "2026-05-15T21:20:48+00:00",
+      "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/detect_1778880048035_956000011635569-m.jpeg",
+      "image_name": "detect_1778880048035_956000011635569-m.jpeg",
+      "top5": [
+        {
+          "animal_id": 15793,
+          "score": 0.928,
+          "probability": 0.97,
+          "percentage": 97.0,
+          "rank": 1,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15793/crop_20260502104953816046_crop.jpg"
+        },
+        {
+          "animal_id": 15836,
+          "score": 0.5002,
+          "probability": 0.7357,
+          "percentage": 73.57,
+          "rank": 2,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721153434_956000011636893-m.JPG"
+        },
+        {
+          "animal_id": 15783,
+          "score": 0.4123,
+          "probability": 0.627,
+          "percentage": 62.7,
+          "rank": 3,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502095820567613_crop.jpg"
+        },
+        {
+          "animal_id": 15765,
+          "score": 0.3095,
+          "probability": 0.4825,
+          "percentage": 48.25,
+          "rank": 4,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308547418_956000011636171-m.JPG"
+        },
+        {
+          "animal_id": 15839,
+          "score": 0.2742,
+          "probability": 0.4323,
+          "percentage": 43.23,
+          "rank": 5,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721332776_956000011636302-m.JPG"
+        }
+      ],
+      "top5_animal_ids": [
+        15793,
+        15836,
+        15783,
+        15765,
+        15839
+      ],
+      "raw_scores": [
+        0.928,
+        0.5002,
+        0.4123,
+        0.3095,
+        0.2742
+      ],
+      "calibrated_percentages": [
+        97.0,
+        73.57,
+        62.7,
+        48.25,
+        43.23
+      ],
+      "is_unknown": false,
+      "unknown_threshold": 0.1,
+      "quality_score": 0.803,
+      "confidence_level": "high",
+      "model_version": "497cfab4",
+      "embedding_version": "torch+timm-efficientnet_b0-497cfab4",
+      "user_feedback": null,
+      "post_review_label": null
+    },
+    {
+      "prediction_id": "pred-1778879992",
+      "captured_at": "2026-05-15T21:19:52+00:00",
+      "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/detect_1778879992084_956000011636675-m.jpeg",
+      "image_name": "detect_1778879992084_956000011636675-m.jpeg",
+      "top5": [
+        {
+          "animal_id": 15793,
+          "score": 0.5951,
+          "probability": 0.8275,
+          "percentage": 82.75,
+          "rank": 1,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15793/crop_20260502104953816046_crop.jpg"
+        },
+        {
+          "animal_id": 15836,
+          "score": 0.4786,
+          "probability": 0.7108,
+          "percentage": 71.08,
+          "rank": 2,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15836/remote_20260502093721153434_956000011636893-m.JPG"
+        },
+        {
+          "animal_id": 15783,
+          "score": 0.3969,
+          "probability": 0.6061,
+          "percentage": 60.61,
+          "rank": 3,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502095820567613_crop.jpg"
+        },
+        {
+          "animal_id": 15804,
+          "score": 0.3141,
+          "probability": 0.4891,
+          "percentage": 48.91,
+          "rank": 4,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15804/crop_20260502111801974147_crop.jpg"
+        },
+        {
+          "animal_id": 15800,
+          "score": 0.3033,
+          "probability": 0.4736,
+          "percentage": 47.36,
+          "rank": 5,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15800/crop_20260502105507252725_crop.jpg"
+        }
+      ],
+      "top5_animal_ids": [
+        15793,
+        15836,
+        15783,
+        15804,
+        15800
+      ],
+      "raw_scores": [
+        0.5951,
+        0.4786,
+        0.3969,
+        0.3141,
+        0.3033
+      ],
+      "calibrated_percentages": [
+        82.75,
+        71.08,
+        60.61,
+        48.91,
+        47.36
+      ],
+      "is_unknown": false,
+      "unknown_threshold": 0.1,
+      "quality_score": 0.684,
+      "confidence_level": "high",
+      "model_version": "497cfab4",
+      "embedding_version": "torch+timm-efficientnet_b0-497cfab4",
+      "user_feedback": null,
+      "post_review_label": null
+    },
+    {
+      "prediction_id": "pred-1778879722",
+      "captured_at": "2026-05-15T21:15:22+00:00",
+      "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/detect_1778879722493_remote_20260503155054604309_1777822851-341444.png",
+      "image_name": "detect_1778879722493_remote_20260503155054604309_1777822851-341444.png",
+      "top5": [
+        {
+          "animal_id": 23743,
+          "score": 0.3444,
+          "probability": 0.5324,
+          "percentage": 53.24,
+          "rank": 1,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054569403_1777823239-317898.png"
+        },
+        {
+          "animal_id": 11755,
+          "score": 0.1325,
+          "probability": 0.2526,
+          "percentage": 25.26,
+          "rank": 2,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084802883645_tin-1001847826.jpg"
+        }
+      ],
+      "top5_animal_ids": [
+        23743,
+        11755
+      ],
+      "raw_scores": [
+        0.3444,
+        0.1325
+      ],
+      "calibrated_percentages": [
+        53.24,
+        25.26
+      ],
+      "is_unknown": false,
+      "unknown_threshold": 0.1,
+      "quality_score": 1.0,
+      "confidence_level": "medium",
+      "model_version": "497cfab4",
+      "embedding_version": "torch+timm-efficientnet_b0-497cfab4",
+      "user_feedback": null,
+      "post_review_label": null
+    },
+    {
+      "prediction_id": "pred-1778879486",
+      "captured_at": "2026-05-15T21:11:26+00:00",
+      "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/detect_1778879480135_remote_20260503155054604309_1777822851-341444.png",
+      "image_name": "detect_1778879480135_remote_20260503155054604309_1777822851-341444.png",
+      "top5": [
+        {
+          "animal_id": 23743,
+          "score": 0.3408,
+          "probability": 0.5211,
+          "percentage": 52.11,
+          "rank": 1,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054569403_1777823239-317898.png"
+        },
+        {
+          "animal_id": 11755,
+          "score": 0.1347,
+          "probability": 0.2515,
+          "percentage": 25.15,
+          "rank": 2,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/11755/main_20260502084802883645_tin-1001847826.jpg"
+        }
+      ],
+      "top5_animal_ids": [
+        23743,
+        11755
+      ],
+      "raw_scores": [
+        0.3408,
+        0.1347
+      ],
+      "calibrated_percentages": [
+        52.11,
+        25.15
+      ],
+      "is_unknown": false,
+      "unknown_threshold": 0.1,
+      "quality_score": 1.0,
+      "confidence_level": "medium",
+      "model_version": "497cfab4",
+      "embedding_version": "torch+timm-efficientnet_b0-497cfab4",
+      "user_feedback": null,
+      "post_review_label": null
+    },
+    {
+      "prediction_id": "pred-1778877621",
+      "captured_at": "2026-05-15T20:40:21+00:00",
+      "image_path": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/detect_1778877621311_remote_20260503155054604309_1777822851-341444.png",
+      "image_name": "detect_1778877621311_remote_20260503155054604309_1777822851-341444.png",
+      "top5": [
+        {
+          "animal_id": 23743,
+          "score": 0.3056,
+          "probability": 0.5272,
+          "percentage": 52.72,
+          "rank": 1,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/23743/remote_20260503155054583634_1777823239-331064.png"
+        },
+        {
+          "animal_id": 15839,
+          "score": 0.2425,
+          "probability": 0.476,
+          "percentage": 47.6,
+          "rank": 2,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15839/remote_20260502093721332776_956000011636302-m.JPG"
+        },
+        {
+          "animal_id": 15819,
+          "score": 0.2326,
+          "probability": 0.468,
+          "percentage": 46.8,
+          "rank": 3,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15819/remote_20260502093720795001_956000011636234-5.JPG"
+        },
+        {
+          "animal_id": 15783,
+          "score": 0.2157,
+          "probability": 0.4544,
+          "percentage": 45.44,
+          "rank": 4,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15783/crop_20260502102801550452_crop.jpg"
+        },
+        {
+          "animal_id": 15765,
+          "score": 0.1952,
+          "probability": 0.4379,
+          "percentage": 43.79,
+          "rank": 5,
+          "matched_image": "/Applications/MAMP/htdocs/etag-web-py/outputs/animal_face/uploads/15765/remote_20260502092308550610_956000011636171-5.JPG"
+        }
+      ],
+      "top5_animal_ids": [
+        23743,
+        15839,
+        15819,
+        15783,
+        15765
+      ],
+      "raw_scores": [
+        0.3056,
+        0.2425,
+        0.2326,
+        0.2157,
+        0.1952
+      ],
+      "calibrated_percentages": [
+        52.72,
+        47.6,
+        46.8,
+        45.44,
+        43.79
+      ],
+      "is_unknown": false,
+      "unknown_threshold": 0.1,
+      "quality_score": 1.0,
+      "confidence_level": "medium",
+      "model_version": "497cfab4",
+      "embedding_version": "numpy-hog+hsv+spatial-497cfab4",
+      "user_feedback": null,
+      "post_review_label": null
+    },
     {
       "prediction_id": "pred-1777889245",
       "captured_at": "2026-05-04T10:07:25+00:00",

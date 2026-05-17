@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-05-15T06:30:22.582645+00:00",
+  "days_analyzed": 180,
+  "farms_processed": 0,
+  "contamination_used": 0.05,
+  "best_hyperparams": {},
+  "feature_cols": [],
+  "evaluation": {},
+  "signals": [],
+  "top_anomalies": []
+}

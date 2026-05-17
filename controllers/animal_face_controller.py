@@ -24,8 +24,14 @@ from werkzeug.datastructures import FileStorage
 from werkzeug.utils import secure_filename
 
 from config.db import get_session
+from config.settings import get_output_path
 
-STATE_DIR = Path("outputs") / "animal_face"
+# Confidence log (best-effort DB writes — never raises)
+def _confidence_log():
+    from models.animal_face.confidence_log import ensure_table, log_prediction, update_correctness, get_confidence_trend
+    return ensure_table, log_prediction, update_correctness, get_confidence_trend
+
+STATE_DIR = get_output_path("animal_face")
 STATE_FILE = STATE_DIR / "portal_state.json"
 UPLOADS_DIR = STATE_DIR / "uploads"
 LARAVEL_GALLERY_BASE_URL = os.getenv("ANIMAL_FACE_LARAVEL_API_BASE_URL", "http://localhost:8888/etag-web/api")
@@ -65,6 +71,8 @@ def _sniff_image_type(file_bytes: bytes) -> str:
     return ""
 
 _RETRAIN_STATUS_LOCK = threading.Lock()
+# In-memory state mirrors the DB row for fast reads within a single process.
+# The DB lock is authoritative; this is a write-through cache.
 _RETRAIN_STATUS_STATE: dict[str, Any] = {
     "job_id": None,
     "status": "idle",  # idle | running | completed | failed
@@ -72,7 +80,7 @@ _RETRAIN_STATUS_STATE: dict[str, Any] = {
     "progress": 0,
     "message": "No retrain job has run yet.",
     "started_at": None,
-    "updated_at": _utcnow_iso() if "_utcnow_iso" in globals() else None,
+    "updated_at": None,
     "completed_at": None,
     "error": None,
     "source": None,
@@ -101,61 +109,137 @@ def _utcnow_iso() -> str:
 
 
 def _get_retrain_state() -> dict[str, Any]:
-    with _RETRAIN_STATUS_LOCK:
-        return dict(_RETRAIN_STATUS_STATE)
+    """Read status from DB (authoritative) with in-memory fallback."""
+    try:
+        from models.animal_face.retrain_lock_db import get_status as _db_get_status
+        return _db_get_status()
+    except Exception:
+        with _RETRAIN_STATUS_LOCK:
+            return dict(_RETRAIN_STATUS_STATE)
 
 
 def _update_retrain_state(**updates: Any) -> None:
+    """Update in-memory cache. DB writes happen via the lock module directly."""
     with _RETRAIN_STATUS_LOCK:
         _RETRAIN_STATUS_STATE.update(updates)
         _RETRAIN_STATUS_STATE["updated_at"] = _utcnow_iso()
 
 
+def _try_acquire_retrain(job_id: str, source: str, message: str) -> bool:
+    """Atomically claim the retrain lock. Returns True if acquired.
+
+    Checks DB first (cross-process safe). Falls back to in-memory atomic
+    check-and-set when DB is unavailable (same-process TOCTOU prevention).
+    """
+    try:
+        from models.animal_face.retrain_lock_db import ensure_table, try_acquire as _db_try
+        ensure_table()
+        acquired = _db_try(job_id, source, message)
+        if acquired:
+            _update_retrain_state(
+                job_id=job_id, status="running", stage="queued", progress=2,
+                message=message, source=source, error=None, result=None,
+                started_at=_utcnow_iso(), completed_at=None,
+            )
+        return acquired
+    except Exception:
+        # DB unavailable — fall back to in-memory atomic acquire
+        with _RETRAIN_STATUS_LOCK:
+            if _RETRAIN_STATUS_STATE.get("status") == "running":
+                return False
+            _RETRAIN_STATUS_STATE.update(
+                job_id=job_id, status="running", stage="queued", progress=2,
+                message=message, source=source, error=None, result=None,
+                started_at=_utcnow_iso(), completed_at=None,
+                updated_at=_utcnow_iso(),
+            )
+            return True
+
+
 def _run_retrain_job(job_id: str, source: str) -> None:
-    _update_retrain_state(
-        job_id=job_id,
-        status="running",
-        stage="collecting_data",
-        progress=10,
-        message="Collecting and validating training-ready images.",
-        error=None,
-        result=None,
-        source=source,
-        started_at=_utcnow_iso(),
-        completed_at=None,
-    )
+    """Execute the retrain pipeline and write progress to DB + in-memory cache."""
+    try:
+        from models.animal_face.retrain_lock_db import update_progress as _db_prog, release as _db_release
+        _has_db_lock = True
+    except Exception:
+        _has_db_lock = False
+
+    def _progress(stage: str, pct: int, msg: str) -> None:
+        _update_retrain_state(stage=stage, progress=pct, message=msg)
+        if _has_db_lock:
+            try:
+                _db_prog(job_id, stage=stage, progress=pct, message=msg)
+            except Exception:
+                pass
+
+    _progress("collecting_data", 10, "Collecting and validating training-ready images.")
+
+    import time as _time_mod
+    _retrain_t0 = _time_mod.monotonic()
 
     try:
-        _update_retrain_state(
-            stage="training",
-            progress=45,
-            message="Running full model retraining pipeline.",
-        )
+        _progress("training", 45, "Running full model retraining pipeline.")
         result = retrain_now()
 
+        _progress("evaluating", 85, "Running offline evaluation benchmark (accuracy gate).")
+        try:
+            from models.animal_face.evaluate import check_retrain_gate
+            eval_result = check_retrain_gate(apply_gate=True)
+            eval_metrics = {
+                "top1_accuracy": eval_result.get("top1_accuracy"),
+                "top5_accuracy": eval_result.get("top5_accuracy"),
+                "mrr": eval_result.get("mrr"),
+                "gate_passed": eval_result.get("gate_passed"),
+                "n_images": eval_result.get("n_images"),
+            }
+        except Exception as _eval_exc:  # noqa: BLE001
+            # Eval fixtures missing or model not yet loaded — skip gate, non-fatal
+            import logging as _logging
+            _logging.getLogger(__name__).warning(
+                "Eval gate skipped (%s). Run: python tests/fixtures/generate_eval_fixtures.py",
+                _eval_exc,
+            )
+            eval_metrics = {"gate_skipped": True, "gate_skip_reason": str(_eval_exc)}
+
+        result_payload = {
+            "version": result.get("version"),
+            "n_animals": result.get("n_animals"),
+            "n_images": result.get("n_images"),
+            "metrics": result.get("metrics"),
+            "eval_metrics": eval_metrics,
+        }
+        # Prometheus: record retrain wall-clock duration (best-effort)
+        try:
+            from api.metrics import set_retrain_duration as _prom_retrain
+            _prom_retrain(_time_mod.monotonic() - _retrain_t0)
+        except Exception:
+            pass
+
         _update_retrain_state(
-            status="completed",
-            stage="completed",
-            progress=100,
+            status="completed", stage="completed", progress=100,
             message="Retraining completed successfully.",
-            completed_at=_utcnow_iso(),
-            result={
-                "version": result.get("version"),
-                "n_animals": result.get("n_animals"),
-                "n_images": result.get("n_images"),
-                "metrics": result.get("metrics"),
-            },
-            error=None,
+            completed_at=_utcnow_iso(), result=result_payload, error=None,
         )
+        if _has_db_lock:
+            try:
+                _db_release(
+                    job_id, status="completed",
+                    result=result_payload,
+                    message="Retraining completed successfully.",
+                )
+            except Exception:
+                pass
+
     except Exception as exc:  # noqa: BLE001
         _update_retrain_state(
-            status="failed",
-            stage="failed",
-            progress=100,
-            message="Retraining failed.",
-            completed_at=_utcnow_iso(),
-            error=str(exc),
+            status="failed", stage="failed", progress=100,
+            message="Retraining failed.", completed_at=_utcnow_iso(), error=str(exc),
         )
+        if _has_db_lock:
+            try:
+                _db_release(job_id, status="failed", error=str(exc), message="Retraining failed.")
+            except Exception:
+                pass
 
 
 def get_retrain_job_status() -> dict[str, Any]:
@@ -180,32 +264,20 @@ def start_retrain_from_feedback_job() -> dict[str, Any]:
     ]
     review_items = [row for row in feedback_log if row.get("review_required")]
 
-    current = _get_retrain_state()
-    if current.get("status") == "running":
-        return {
-            "started": False,
-            "message": "A retrain job is already running.",
-            "job": current,
-        }
-
     n_corrections = len(wrong_items)
     n_review = len(review_items)
     job_id = f"retrain-{uuid.uuid4().hex[:12]}"
-    _update_retrain_state(
-        job_id=job_id,
-        status="running",
-        stage="queued",
-        progress=2,
-        message=(
-            f"Feedback retrain queued — {n_corrections} correction(s), "
-            f"{n_review} item(s) flagged for review."
-        ),
-        error=None,
-        result=None,
-        source="feedback",
-        started_at=_utcnow_iso(),
-        completed_at=None,
+    acquire_msg = (
+        f"Feedback retrain queued — {n_corrections} correction(s), "
+        f"{n_review} item(s) flagged for review."
     )
+
+    if not _try_acquire_retrain(job_id, "feedback", acquire_msg):
+        return {
+            "started": False,
+            "message": "A retrain job is already running.",
+            "job": _get_retrain_state(),
+        }
 
     worker = threading.Thread(target=_run_retrain_job, args=(job_id, "feedback"), daemon=True)
     worker.start()
@@ -223,27 +295,14 @@ def start_retrain_from_feedback_job() -> dict[str, Any]:
 
 
 def start_retrain_job(source: str = "manual") -> dict[str, Any]:
-    current = _get_retrain_state()
-    if current.get("status") == "running":
+    job_id = f"retrain-{uuid.uuid4().hex[:12]}"
+
+    if not _try_acquire_retrain(job_id, source, "Retrain job accepted and queued."):
         return {
             "started": False,
             "message": "A retrain job is already running.",
-            "job": current,
+            "job": _get_retrain_state(),
         }
-
-    job_id = f"retrain-{uuid.uuid4().hex[:12]}"
-    _update_retrain_state(
-        job_id=job_id,
-        status="running",
-        stage="queued",
-        progress=2,
-        message="Retrain job accepted and queued.",
-        error=None,
-        result=None,
-        source=source,
-        started_at=_utcnow_iso(),
-        completed_at=None,
-    )
 
     worker = threading.Thread(target=_run_retrain_job, args=(job_id, source), daemon=True)
     worker.start()
@@ -1128,7 +1187,7 @@ def enroll_animal(payload: dict[str, Any]) -> dict[str, Any]:
         )
 
     # Resolve all paths
-    base = Path("outputs") / "animal_face" / "uploads"
+    base = UPLOADS_DIR
     resolved_paths: list[str] = []
     for img in images:
         p = Path(str(img))
@@ -1181,7 +1240,7 @@ def detect_animal_face(payload: dict[str, Any]) -> dict[str, Any]:
     if not resolved.is_absolute():
         # If path already starts with outputs/ or uploads/, don't add the prefix
         if not image_path.startswith("outputs/") and not image_path.startswith("/"):
-            resolved = Path("outputs") / "animal_face" / "uploads" / resolved
+            resolved = UPLOADS_DIR / resolved
 
     pipeline = _get_ml_pipeline()
 
@@ -1226,6 +1285,17 @@ def detect_animal_face(payload: dict[str, Any]) -> dict[str, Any]:
     except Exception:
         pass
 
+    is_unknown = prediction.get("is_unknown", False)
+    top1_prob = top5[0]["probability"] if top5 else 0.0
+    if is_unknown or not top5:
+        confidence_level = "unknown"
+    elif top1_prob >= 0.6:
+        confidence_level = "high"
+    elif top1_prob >= 0.3:
+        confidence_level = "medium"
+    else:
+        confidence_level = "low"
+
     record = {
         "prediction_id": prediction_id,
         "captured_at": _utcnow_iso(),
@@ -1236,9 +1306,10 @@ def detect_animal_face(payload: dict[str, Any]) -> dict[str, Any]:
         "top5_animal_ids": [r["animal_id"] for r in top5],
         "raw_scores": [r["score"] for r in top5],
         "calibrated_percentages": [round(r["probability"] * 100, 2) for r in top5],
-        "is_unknown": prediction.get("is_unknown", False),
+        "is_unknown": is_unknown,
         "unknown_threshold": prediction.get("unknown_threshold"),
         "quality_score": prediction.get("quality_score"),
+        "confidence_level": confidence_level,
         "model_version": model_version,
         "embedding_version": embedding_version,
         # These are populated later via feedback
@@ -1248,6 +1319,28 @@ def detect_animal_face(payload: dict[str, Any]) -> dict[str, Any]:
 
     state["prediction_log"].insert(0, record)
     _save_state(state)
+
+    # Log top-1 confidence to DB for per-animal trend tracking (best-effort)
+    try:
+        if top5:
+            _, log_prediction, _, _ = _confidence_log()
+            top1 = top5[0]
+            log_prediction(
+                animal_id=int(top1["animal_id"]),
+                confidence=float(top1["probability"]),
+                prediction_id=prediction_id,
+            )
+    except Exception:
+        pass
+
+    # Prometheus metrics (best-effort)
+    try:
+        from api.metrics import record_prediction as _prom_record
+        farm_id = str(payload.get("farm_id") or "unknown")
+        _prom_record(farm_id, confidence_level, top1_prob)
+    except Exception:
+        pass
+
     return record
 
 
@@ -1361,13 +1454,34 @@ def submit_feedback(payload: dict[str, Any]) -> dict[str, Any]:
             )
             row["ml_feedback_result"] = ml_result
 
-            # Auto-trigger incremental retraining when enough new samples accumulated
+            # Auto-trigger retrain when enough new samples accumulated or any trigger fires
             try:
                 cl = pipeline.continual_learner
-                if cl is not None and cl.needs_update():
-                    portal_animals = state.get("animal_registry") or []
-                    cl.update(portal_animals, pipeline)
-                    row["retrain_triggered"] = True
+                if cl is not None:
+                    last_trained = None
+                    n_at_last = 0
+                    cur_acc = None
+                    try:
+                        meta = pipeline._metadata or {}
+                        last_trained = meta.get("trained_at")
+                        n_at_last = meta.get("n_animals", 0)
+                        cur_acc = meta.get("top1_accuracy")
+                    except Exception:
+                        pass
+
+                    n_feedback = len(cl._pending_new)
+                    n_now = pipeline.store.n_animals if pipeline.store else 0
+                    _trigger, _reasons = cl.should_retrain(
+                        last_retrain_at=last_trained,
+                        n_feedback_since_last=n_feedback,
+                        current_accuracy=cur_acc,
+                        n_animals_now=n_now,
+                        n_animals_at_last_train=n_at_last,
+                    )
+                    if _trigger or cl.needs_update():
+                        triggered_result = start_retrain_job(source="auto_feedback")
+                        row["retrain_triggered"] = triggered_result.get("started", False)
+                        row["retrain_reasons"] = _reasons
             except Exception as _retrain_err:  # noqa: BLE001
                 row["retrain_error"] = str(_retrain_err)
     except Exception as _ml_err:  # noqa: BLE001
@@ -1386,7 +1500,66 @@ def submit_feedback(payload: dict[str, Any]) -> dict[str, Any]:
             break
 
     _save_state(state)
+
+    # Update confidence log correctness for this prediction (best-effort)
+    try:
+        _, _, update_correctness, _ = _confidence_log()
+        if status in {"correct", "wrong"}:
+            update_correctness(str(prediction_id), status == "correct")
+    except Exception:
+        pass
+
     return row
+
+
+def get_confidence_trend_for_animal(animal_id: int, days: int = 30) -> dict:
+    """Return per-animal confidence trend from the DB log."""
+    _, _, _, get_trend = _confidence_log()
+    return get_trend(animal_id, days=days)
+
+
+def list_model_versions(limit: int = 20) -> list[dict]:
+    """Return model version history from the DB registry."""
+    from models.animal_face.model_registry import list_versions
+    rows = list_versions(limit=limit)
+    # Serialize datetime objects to strings
+    result = []
+    for r in rows:
+        row_dict = {}
+        for k, v in r.items():
+            row_dict[k] = str(v) if hasattr(v, "isoformat") else v
+        result.append(row_dict)
+    return result
+
+
+def activate_model_version(version_uuid: str) -> dict:
+    """Activate a specific model version (rollback or re-activate)."""
+    from models.animal_face.model_registry import activate_version
+    from models.animal_face.pipeline import _MODEL_DIR, _CURRENT_VERSION_FILE
+    result = activate_version(version_uuid, _MODEL_DIR, _CURRENT_VERSION_FILE)
+    if result["success"]:
+        # Reload the pipeline to pick up the new version
+        try:
+            pipeline = _get_ml_pipeline()
+            pipeline._try_load_latest()
+        except Exception:
+            pass
+    return result
+
+
+def run_drift_check() -> dict:
+    """Run MMD+PSI drift check against the training distribution and persist result."""
+    try:
+        pipeline = _get_ml_pipeline()
+        return pipeline.drift_detector.run_drift_check(persist=True)
+    except Exception as exc:
+        return {"error": str(exc), "drift_detected": False}
+
+
+def get_drift_trend(days: int = 30) -> dict:
+    """Return drift check history from DB."""
+    from models.animal_face.drift_detector import get_drift_trend as _get_trend
+    return _get_trend(days=days)
 
 
 def get_model_status() -> dict[str, Any]:
@@ -1420,16 +1593,28 @@ def get_model_status() -> dict[str, Any]:
 
     # Prefer ML pipeline metrics over portal state model dict
     model_info = dict(state.get("model") or {})
+    per_animal_accuracy: list[dict] = []
+    disk_animal_count = 0
+
+    # Count animals with images on disk (for status display)
+    if UPLOADS_DIR.exists():
+        disk_animal_count = sum(
+            1 for d in UPLOADS_DIR.iterdir()
+            if d.is_dir() and d.name.isdigit() and any(d.iterdir())
+        )
+
     if ml_status.get("is_trained"):
         extractor_backend = ml_status.get("extractor_backend", "ResNet50+PCA")
+        metrics = ml_status.get("metrics", {})
         model_info.update({
             "status": "ready",
             "version": ml_status.get("version", model_info.get("version")),
             "n_animals": ml_status.get("n_animals"),
             "n_images": ml_status.get("n_images"),
-            "top1_accuracy": ml_status.get("metrics", {}).get("top1_accuracy"),
-            "top5_accuracy": ml_status.get("metrics", {}).get("top5_accuracy"),
-            "auroc": ml_status.get("metrics", {}).get("auroc"),
+            "top1_accuracy": metrics.get("top1_accuracy"),
+            "top5_accuracy": metrics.get("top5_accuracy"),
+            "auroc": metrics.get("auroc"),
+            "mrr": metrics.get("mrr"),
             "open_set_threshold": ml_status.get("unknown_threshold"),
             "embedder": extractor_backend,
             "detector": "YOLOv8-nano (ultralytics)",
@@ -1437,7 +1622,26 @@ def get_model_status() -> dict[str, Any]:
             "augmentation": "Albumentations (barn-realistic)" if _ALBU_AVAILABLE_FOR_STATUS() else "PIL fallback",
             "experiment_tracking": "MLflow + local JSONL",
             "replay_buffer_size": ml_status.get("replay_buffer_size"),
+            "animal_ids": ml_status.get("animal_ids", []),
+            "disk_animal_count": disk_animal_count,
         })
+
+        # Build per-animal accuracy from model metadata
+        try:
+            from models.animal_face.pipeline import get_pipeline as _gp
+            _meta = _gp()._metadata or {}
+            per_animal_top1 = _meta.get("per_animal_top1") or {}
+            for aid, top1 in per_animal_top1.items():
+                animal_dir = UPLOADS_DIR / str(aid)
+                n_images = sum(1 for p in animal_dir.iterdir() if p.is_file()) if animal_dir.exists() else 0
+                per_animal_accuracy.append({
+                    "animal_id": int(aid),
+                    "top1_accuracy": round(float(top1), 4),
+                    "image_count": n_images,
+                })
+            per_animal_accuracy.sort(key=lambda r: r["top1_accuracy"], reverse=True)
+        except Exception:
+            pass
 
     queued_sessions = [
         row for row in training_sessions
@@ -1456,6 +1660,7 @@ def get_model_status() -> dict[str, Any]:
     return {
         "model": model_info,
         "ml_status": ml_status,
+        "per_animal_accuracy": per_animal_accuracy,
         "retrain_job": get_retrain_job_status(),
         "stats": {
             "registered_animals": len(state.get("animal_registry") or []),
@@ -1463,6 +1668,7 @@ def get_model_status() -> dict[str, Any]:
             "completed_training_sessions": sum(1 for row in training_sessions if row.get("status") == "completed"),
             "predictions": len(prediction_log),
             "feedback": feedback_summary,
+            "disk_animals_with_images": disk_animal_count,
         },
         "queue": {
             "selected_animals": len(selected_animals),
@@ -1496,15 +1702,56 @@ def list_experiment_runs(limit: int = 20) -> list[dict]:
         return []
 
 
+def _discover_portal_animals_from_disk() -> list[dict[str, Any]]:
+    """Scan UPLOADS_DIR for numeric animal folders and build a portal_animals list.
+
+    Used as a fallback when selected_training_animals is empty so that
+    the Retrain button always works if images exist on disk.
+    """
+    IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+    portal_animals: list[dict[str, Any]] = []
+    if not UPLOADS_DIR.exists():
+        return portal_animals
+    for d in sorted(UPLOADS_DIR.iterdir()):
+        if not d.is_dir() or not d.name.isdigit():
+            continue
+        images = sorted(p for p in d.iterdir() if p.suffix.lower() in IMAGE_EXTS and p.is_file())
+        if not images:
+            continue
+        portal_animals.append({
+            "animal_id": int(d.name),
+            "main_image": str(images[0]),
+            "extra_images": [str(p) for p in images[1:]],
+            "is_clean": True,
+            "ready_for_training": True,
+        })
+    return portal_animals
+
+
 def retrain_now() -> dict:
-    """Force a full retrain using selected training animals with uploaded media."""
+    """Force a full retrain using selected training animals with uploaded media.
+
+    Falls back to auto-discovering animals from disk when the portal queue is empty.
+    """
     pipeline = _get_ml_pipeline()
     state = _ensure_state_shape(_load_state())
     selected_animals = state.get("selected_training_animals") or []
+
+    # Auto-discover from disk when the portal queue is empty
     if not selected_animals:
-        raise ValueError(
-            "No selected training animals found. Select animals and upload training images first."
-        )
+        disk_animals = _discover_portal_animals_from_disk()
+        if not disk_animals:
+            raise ValueError(
+                "No training data found. Upload images via the portal or copy images "
+                "to outputs/animal_face/uploads/<animal_id>/ first."
+            )
+        # Train directly from disk — skip normalization since paths are already absolute
+        result = pipeline.train(disk_animals)
+        if "error" in result:
+            raise ValueError(result["error"])
+        result["source"] = "disk_discovery"
+        result["removed_from_pending_queue"] = 0
+        return result
 
     # Keep only animals that have at least one resolvable image path,
     # and normalize paths so pipeline.train can always resolve them.

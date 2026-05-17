@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-05-15T06:20:19.202469+00:00",
+  "model_version": "milk-forecast-v2.0",
+  "forecast_horizon_days": 30,
+  "farms_modeled": 1,
+  "farms_skipped": 5,
+  "avg_cv_mae": 72.32,
+  "avg_cv_rmse": 80.847,
+  "model_backend": "ridge",
+  "benchmark": [
+    {
+      "farm_id": 186,
+      "v1_mae": 34.469,
+      "v2_mae": 72.32,
+      "v1_rmse": 48.179,
+      "v2_rmse": 80.847,
+      "winner": "v1"
+    }
+  ],
+  "forecasts": [
+    {
+      "farm_id": 186,
+      "forecast": [
+        {
+          "date": "2026-05-15",
+          "yhat": 326.85,
+          "yhat_lower": 300.62,
+          "yhat_upper": 353.08
+        },
+        {
+          "date": "2026-05-16",
+          "yhat": 329.45,
+          "yhat_lower": 303.23,
+          "yhat_upper": 355.68
+        },
+        {
+          "date": "2026-05-17",
+          "yhat": 324.79,
+          "yhat_lower": 298.56,
+          "yhat_upper": 351.01
+        },
+        {
+          "date": "2026-05-18",
+          "yhat": 328.4,
+          "yhat_lower": 302.17,
+          "yhat_upper": 354.63
+        },
+        {
+          "date": "2026-05-19",
+          "yhat": 318.13,
+          "yhat_lower": 291.91,
+          "yhat_upper": 344.36
+        },
+        {
+          "date": "2026-05-20",
+          "yhat": 311.4,
+          "yhat_lower": 285.18,
+          "yhat_upper": 337.63
+        },
+        {
+          "date": "2026-05-21",
+          "yhat": 315.63,
+          "yhat_lower": 289.4,
+          "yhat_upper": 341.86
+        },
+        {
+          "date": "2026-05-22",
+          "yhat": 315.57,
+          "yhat_lower": 289.34,
+          "yhat_upper": 341.8
+        },
+        {
+          "date": "2026-05-23",
+          "yhat": 320.08,
+          "yhat_lower": 293.85,
+          "yhat_upper": 346.31
+        },
+        {
+          "date": "2026-05-24",
+          "yhat": 315.54,
+          "yhat_lower": 289.31,
+          "yhat_upper": 341.77
+        },
+        {
+          "date": "2026-05-25",
+          "yhat": 318.72,
+          "yhat_lower": 292.5,
+          "yhat_upper": 344.95
+        },
+        {
+          "date": "2026-05-26",
+          "yhat": 302.13,
+          "yhat_lower": 275.9,
+          "yhat_upper": 328.35
+        },
+        {
+          "date": "2026-05-27",
+          "yhat": 298.84,
+          "yhat_lower": 272.62,
+          "yhat_upper": 325.07
+        },
+        {
+          "date": "2026-05-28",
+          "yhat": 302.22,
+          "yhat_lower": 275.99,
+          "yhat_upper": 328.44
+        },
+        {
+          "date": "2026-05-29",
+          "yhat": 308.99,
+          "yhat_lower": 282.76,
+          "yhat_upper": 335.21
+        },
+        {
+          "date": "2026-05-30",
+          "yhat": 314.62,
+          "yhat_lower": 288.4,
+          "yhat_upper": 340.85
+        },
+        {
+          "date": "2026-05-31",
+          "yhat": 307.08,
+          "yhat_lower": 280.85,
+          "yhat_upper": 333.31
+        },
+        {
+          "date": "2026-06-01",
+          "yhat": 306.17,
+          "yhat_lower": 279.94,
+          "yhat_upper": 332.39
+        },
+        {
+          "date": "2026-06-02",
+          "yhat": 294.34,
+          "yhat_lower": 268.11,
+          "yhat_upper": 320.56
+        },
+        {
+          "date": "2026-06-03",
+          "yhat": 290.75,
+          "yhat_lower": 264.53,
+          "yhat_upper": 316.98
+        },
+        {
+          "date": "2026-06-04",
+          "yhat": 292.68,
+          "yhat_lower": 266.45,
+          "yhat_upper": 318.91
+        },
+        {
+          "date": "2026-06-05",
+          "yhat": 301.9,
+          "yhat_lower": 275.67,
+          "yhat_upper": 328.12
+        },
+        {
+          "date": "2026-06-06",
+          "yhat": 305.07,
+          "yhat_lower": 278.84,
+          "yhat_upper": 331.29
+        },
+        {
+          "date": "2026-06-07",
+          "yhat": 295.77,
+          "yhat_lower": 269.54,
+          "yhat_upper": 321.99
+        },
+        {
+          "date": "2026-06-08",
+          "yhat": 297.61,
+          "yhat_lower": 271.38,
+          "yhat_upper": 323.83
+        },
+        {
+          "date": "2026-06-09",
+          "yhat": 286.89,
+          "yhat_lower": 260.66,
+          "yhat_upper": 313.11
+        },
+        {
+          "date": "2026-06-10",
+          "yhat": 282.25,
+          "yhat_lower": 256.02,
+          "yhat_upper": 308.47
+        },
+        {
+          "date": "2026-06-11",
+          "yhat": 286.73,
+          "yhat_lower": 260.5,
+          "yhat_upper": 312.95
+        },
+        {
+          "date": "2026-06-12",
+          "yhat": 292.62,
+          "yhat_lower": 266.4,
+          "yhat_upper": 318.85
+        },
+        {
+          "date": "2026-06-13",
+          "yhat": 295.21,
+          "yhat_lower": 268.99,
+          "yhat_upper": 321.44
+        }
+      ],
+      "last_known_date": "2026-05-14",
+      "last_known_value": 339.0,
+      "cv_mae": 72.32,
+      "cv_rmse": 80.847,
+      "n_training_days": 353,
+      "model_backend": "ridge",
+      "confidence": "high",
+      "regressors_used": []
+    }
+  ]
+}
