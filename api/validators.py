@@ -89,9 +89,10 @@ class SelectedAnimalsRequest(_Base):
 
 class FeedbackCreate(_Base):
     """POST /api/animal-face/feedback"""
-    animal_id: int = Field(gt=0)
-    is_correct: bool
+    prediction_id: str = Field(min_length=1, max_length=256)
+    status: Literal["correct", "wrong", "unknown"] = "correct"
     predicted_animal_id: Optional[int] = Field(None, gt=0)
+    correct_animal_id: Optional[int] = Field(None, gt=0)
     confidence: Optional[float] = Field(None, ge=0.0, le=1.0)
     notes: Optional[str] = Field(None, max_length=1000)
     model_config = ConfigDict(extra="allow", str_strip_whitespace=True)

@@ -15,7 +15,7 @@ from uuid import uuid4
 # Fix OpenMP duplicate-library crash on macOS (faiss-cpu + torch both use libomp)
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
-from flask import Flask, jsonify, request, Response, send_file, g
+from flask import Flask, jsonify, request, Response, send_file, g, stream_with_context
 
 # Allow running as `python api/app.py` by adding project root to import path.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -66,27 +66,36 @@ def _set_request_id() -> None:
     g._request_start = datetime.now(timezone.utc)
 
 
+@app.before_request
+def handle_preflight():
+    """Return 204 immediately for all CORS preflight requests."""
+    if request.method == "OPTIONS":
+        resp = Response(status=204)
+        origin = request.headers.get("Origin")
+        if origin and origin in ALLOWED_ORIGINS:
+            resp.headers["Access-Control-Allow-Origin"] = origin
+        else:
+            resp.headers["Access-Control-Allow-Origin"] = "*"
+        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, user"
+        resp.headers["Vary"] = "Origin"
+        return resp
+
+
 @app.after_request
 def add_default_headers(response: Response):
-    """Apply CORS and security headers. Only allowlisted origins receive ACAO."""
+    """Apply CORS and security headers."""
     origin = request.headers.get("Origin")
-    # Always set Vary: Origin so caches/proxies don't serve wrong ACAO to clients
     response.headers["Vary"] = "Origin"
     if origin and origin in ALLOWED_ORIGINS:
         response.headers["Access-Control-Allow-Origin"] = origin
-    # No wildcard fallback — unlisted origins receive no ACAO header
-
+    else:
+        response.headers["Access-Control-Allow-Origin"] = "*"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, user"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["X-Request-ID"] = getattr(g, "request_id", "")
     return response
-
-
-@app.route("/api/<path:_path>", methods=["OPTIONS"])
-def api_options(_path: str):
-    """CORS preflight handler for API routes."""
-    return ("", 204)
 
 
 # ── Admin: logs ──────────────────────────────────────────────────────────────
@@ -1920,7 +1929,7 @@ from controllers.animal_face_controller import (  # noqa: E402
     start_retrain_from_feedback_job,
     get_retrain_job_status,
     save_selected_training_animals,
-    submit_feedback,
+    submit_feedback as submit_animal_face_feedback,
     attach_training_images,
     training_image_absolute_path,
     update_training_image_flags,
@@ -1929,6 +1938,8 @@ from controllers.animal_face_controller import (  # noqa: E402
     activate_model_version,
     run_drift_check,
     get_drift_trend,
+    enroll_animals_from_gallery_batch,
+    enroll_animals_from_gallery_stream,
 )
 
 
@@ -2074,7 +2085,7 @@ def monitoring_upsert_farm():
         return err
     try:
         result = upsert_profile(validated.model_dump())
-        return _ok(result), 201
+        return _ok(result, http_code=201)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2203,7 +2214,7 @@ def monitoring_live_run():
                 },
                 "runs": run_payloads,
             }
-        return _ok(payload), 201
+        return _ok(payload, http_code=201)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -2313,7 +2324,7 @@ def monitoring_create_resolution():
         return err
     try:
         row = create_issue_resolution(validated.model_dump())
-        return _ok(row), 201
+        return _ok(row, http_code=201)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2362,7 +2373,7 @@ def monitoring_resolve_kpi(snapshot_id: int, kpi_name: str):
         return err
     try:
         result = resolve_kpi_result(snapshot_id, kpi_name, validated.model_dump())
-        return _ok(result), 201
+        return _ok(result, http_code=201)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2475,7 +2486,7 @@ def animal_face_training_session_create():
         return err
     try:
         row = create_training_session(validated.model_dump(exclude_none=True))
-        return _ok(row), 201
+        return _ok(row, http_code=201)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2674,8 +2685,8 @@ def animal_face_feedback():
     if err:
         return err
     try:
-        row = submit_feedback(validated.model_dump())
-        return _ok(row), 201
+        row = submit_animal_face_feedback(validated.model_dump())
+        return _ok(row, http_code=201)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -2701,9 +2712,63 @@ def animal_face_enroll():
         else:
             body = request.get_json(force=True, silent=True) or {}
             result = enroll_animal(body)
-        return _ok(result), 201
+        return _ok(result, http_code=201)
     except ValueError as exc:
         return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+@app.route("/api/animal-face/enroll-from-gallery/stream", methods=["POST"])
+def animal_face_enroll_from_gallery_stream():
+    """SSE stream of per-animal enrollment progress.
+
+    Body: { "animal_ids": [int], "limit": int }
+    Events: { step, progress, total, animal_id?, success?, imported?, error?, message }
+    Final:  { step:"done", success, failed, total_imported, message }
+    """
+    body = request.get_json(force=True, silent=True) or {}
+    animal_ids = body.get("animal_ids") or []
+    if not isinstance(animal_ids, list) or len(animal_ids) == 0:
+        return _error("animal_ids must be a non-empty list of integers", 400)
+    try:
+        limit = max(1, min(50, int(body.get("limit", 12))))
+    except (TypeError, ValueError):
+        return _error("limit must be an integer", 400)
+
+    gen = enroll_animals_from_gallery_stream(
+        [int(aid) for aid in animal_ids], limit=limit
+    )
+    return Response(
+        stream_with_context(gen),
+        content_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@app.route("/api/animal-face/enroll-from-gallery", methods=["POST"])
+def animal_face_enroll_from_gallery():
+    """Batch-enroll animals using their existing Laravel gallery images.
+
+    No need to add them to the training portal first — this is the one-tap
+    mobile path.  Body: { "animal_ids": [int], "limit": int, "auto_retrain": bool }
+    """
+    body = request.get_json(force=True, silent=True) or {}
+    animal_ids = body.get("animal_ids") or []
+    if not isinstance(animal_ids, list) or len(animal_ids) == 0:
+        return _error("animal_ids must be a non-empty list of integers", 400)
+    try:
+        limit = max(1, min(50, int(body.get("limit", 12))))
+    except (TypeError, ValueError):
+        return _error("limit must be an integer", 400)
+    auto_retrain = bool(body.get("auto_retrain", False))
+    try:
+        result = enroll_animals_from_gallery_batch(
+            [int(aid) for aid in animal_ids],
+            limit=limit,
+            auto_retrain=auto_retrain,
+        )
+        return _ok(result)
     except Exception as exc:
         return _error(str(exc), 500)
 
@@ -2783,7 +2848,7 @@ def animal_face_retrain():
     try:
         result = start_retrain_job(source="manual")
         status_code = 202 if result.get("started") else 200
-        return _ok(result), status_code
+        return _ok(result, http_code=status_code)
     except ValueError as exc:
         return _error(str(exc), 400)
     except Exception as exc:
@@ -3165,6 +3230,91 @@ def animal_face_drift_trend():
         days = int(request.args.get("days", 30))
         days = max(1, min(365, days))
         return _ok(get_drift_trend(days=days))
+    except Exception as exc:
+        return _error(str(exc), 500)
+
+
+# ============================================================================
+# General model feedback endpoint
+# ============================================================================
+
+@app.route("/api/feedback", methods=["POST"])
+def submit_feedback():
+    """Accept user feedback for any prediction type (disease, milk, mortality, growth).
+
+    Body (JSON):
+      model_type   : str  — "disease_risk" | "milk_forecast" | "mortality_risk" | "growth"
+      entity_id    : int  — animal_id or farm_id the prediction was for
+      entity_type  : str  — "animal" | "farm"
+      prediction   : any  — the value that was predicted (for logging)
+      label        : any  — the correct outcome the user observed
+      user_id      : int  — the reporting user (optional)
+      notes        : str  — free-text context (optional)
+    """
+    try:
+        body = request.get_json(force=True, silent=True) or {}
+        model_type  = str(body.get("model_type", "")).strip()
+        entity_id   = body.get("entity_id")
+        entity_type = str(body.get("entity_type", "animal")).strip()
+        prediction  = body.get("prediction")
+        label       = body.get("label")
+        user_id     = body.get("user_id")
+        notes       = str(body.get("notes", "")).strip()
+
+        if not model_type:
+            return _error("model_type is required", 400)
+        if entity_id is None:
+            return _error("entity_id is required", 400)
+
+        # Persist to a JSONL log so the feedback can be used for future retraining
+        feedback_dir = get_output_path("feedback")
+        feedback_dir.mkdir(parents=True, exist_ok=True)
+        feedback_file = feedback_dir / f"feedback_{model_type}.jsonl"
+
+        record = {
+            "model_type":  model_type,
+            "entity_id":   entity_id,
+            "entity_type": entity_type,
+            "prediction":  prediction,
+            "label":       label,
+            "user_id":     user_id,
+            "notes":       notes,
+            "submitted_at": datetime.now(timezone.utc).isoformat(),
+        }
+        with feedback_file.open("a") as fh:
+            fh.write(json.dumps(record) + "\n")
+
+        logger.info("Feedback recorded: model=%s entity=%s/%s", model_type, entity_type, entity_id)
+        return _ok({"recorded": True}, "Feedback recorded. Thank you!")
+    except Exception as exc:
+        logger.exception("Failed to record feedback")
+        return _error(str(exc), 500)
+
+
+@app.route("/api/feedback/<model_type>", methods=["GET"])
+def get_feedback(model_type: str):
+    """Return stored feedback records for a given model type.
+
+    Query params:
+      limit : int — max records to return (default 100, max 1000)
+    """
+    try:
+        limit = min(int(request.args.get("limit", 100)), 1000)
+        feedback_dir = get_output_path("feedback")
+        feedback_file = feedback_dir / f"feedback_{model_type}.jsonl"
+        if not feedback_file.exists():
+            return _ok({"records": [], "count": 0})
+        records = []
+        with feedback_file.open() as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    try:
+                        records.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        continue
+        records = records[-limit:]
+        return _ok({"records": records, "count": len(records), "model_type": model_type})
     except Exception as exc:
         return _error(str(exc), 500)
 

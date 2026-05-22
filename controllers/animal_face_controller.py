@@ -34,8 +34,10 @@ def _confidence_log():
 STATE_DIR = get_output_path("animal_face")
 STATE_FILE = STATE_DIR / "portal_state.json"
 UPLOADS_DIR = STATE_DIR / "uploads"
-LARAVEL_GALLERY_BASE_URL = os.getenv("ANIMAL_FACE_LARAVEL_API_BASE_URL", "http://localhost:8888/etag-web/api")
-LARAVEL_PUBLIC_BASE_URL = os.getenv("ANIMAL_FACE_LARAVEL_PUBLIC_BASE_URL", "http://localhost:8888/etag-web/public")
+LARAVEL_GALLERY_BASE_URL = os.getenv("ANIMAL_FACE_LARAVEL_API_BASE_URL", "https://u-lits.com/api")
+LARAVEL_PUBLIC_BASE_URL = os.getenv("ANIMAL_FACE_LARAVEL_PUBLIC_BASE_URL", "https://u-lits.com/public")
+# Public base URL of this Python API (used to build fallback photo URLs from training images)
+PYTHON_API_BASE_URL = os.getenv("ANIMAL_FACE_SELF_BASE_URL", "https://data.u-lits.com")
 SUPPORTED_TRAINING_IMAGE_EXTENSIONS = {"jpg", "jpeg", "png", "webp", "bmp"}
 SUPPORTED_TRAINING_IMAGE_MIME_TYPES = {
     "image/jpeg",
@@ -404,6 +406,19 @@ def _safe_filename(name: str) -> str:
     if not base:
         base = "image.jpg"
     return re.sub(r"[^a-zA-Z0-9._-]", "_", base)
+
+
+def _laravel_site_base() -> str:
+    """Return https://u-lits.com (strips the /public suffix from LARAVEL_PUBLIC_BASE_URL)."""
+    return str(LARAVEL_PUBLIC_BASE_URL).rstrip("/").replace("/public", "")
+
+
+def _laravel_photo_url(photo_field: Any) -> str | None:
+    """Build a full storage URL for a Laravel animal photo field, or None if empty."""
+    basename = _photo_basename(photo_field)
+    if not basename:
+        return None
+    return f"{_laravel_site_base()}/storage/images/{basename}"
 
 
 def _photo_basename(value: Any) -> str:
@@ -989,11 +1004,7 @@ def list_training_candidates(
                 "label": _animal_label(row),
                 "status": row.get("status"),
                 "photo": row.get("photo"),
-                "photo_url": (
-                    f"{str(LARAVEL_PUBLIC_BASE_URL).rstrip('/')}/storage/images/{_photo_basename(row.get('photo'))}"
-                    if _photo_basename(row.get("photo"))
-                    else None
-                ),
+                "photo_url": _laravel_photo_url(row.get("photo")),
                 "sex": row.get("sex"),
                 "dob": row.get("dob"),
                 "created_at": row.get("created_at"),
@@ -1222,6 +1233,77 @@ def enroll_animal(payload: dict[str, Any]) -> dict[str, Any]:
     return enrollment_record
 
 
+_animal_info_cache: dict[int, tuple[dict, float]] = {}
+_ANIMAL_INFO_TTL = 300  # seconds
+
+
+def _fetch_animal_info(animal_id: int) -> dict[str, Any]:
+    """Fetch animal details from Laravel API with 5-minute in-memory cache."""
+    import time
+    now = time.time()
+    cached = _animal_info_cache.get(animal_id)
+    if cached and (now - cached[1]) < _ANIMAL_INFO_TTL:
+        return cached[0]
+
+    base = str(LARAVEL_GALLERY_BASE_URL).rstrip("/") + "/"
+    url = urljoin(base, f"animals/{animal_id}")
+    try:
+        raw = _download_bytes(url, timeout_seconds=5).decode("utf-8")
+        payload_resp = json.loads(raw)
+        data = payload_resp.get("data") or {}
+        if isinstance(data, list):
+            data = data[0] if data else {}
+
+        # Resolve profile photo URL — match Flutter's Utils.img() pattern:
+        # https://u-lits.com/storage/images/{filename}
+        photo_raw = str(data.get("photo") or "").strip()
+        photo = ""
+        if photo_raw:
+            if photo_raw.startswith("http://") or photo_raw.startswith("https://"):
+                photo = photo_raw
+            else:
+                resolved = _laravel_photo_url(photo_raw)
+                if resolved:
+                    photo = resolved
+
+        # Fallback: if Laravel has no profile photo, serve from local training images
+        if not photo:
+            animal_dir = UPLOADS_DIR / str(animal_id)
+            if animal_dir.is_dir():
+                for ext in ("jpg", "jpeg", "png", "webp"):
+                    hits = sorted(animal_dir.glob(f"*.{ext}"))
+                    if hits:
+                        rel = f"{animal_id}/{hits[0].name}"
+                        api_base = str(PYTHON_API_BASE_URL).rstrip("/")
+                        photo = f"{api_base}/api/animal-face/training/files/{rel}"
+                        break
+
+        info = {
+            "v_id": str(data.get("v_id") or ""),
+            "e_id": str(data.get("e_id") or ""),
+            "species": str(data.get("species") or data.get("species_id") or ""),
+            "breed": str(data.get("breed") or data.get("breed_id") or ""),
+            "sex": str(data.get("sex") or ""),
+            "farm_text": str(data.get("farm_text") or data.get("farm") or ""),
+            "status": str(data.get("status") or ""),
+            "photo_url": photo,
+        }
+        _animal_info_cache[animal_id] = (info, now)
+        return info
+    except Exception as exc:
+        return {"v_id": "", "e_id": "", "species": "", "breed": "", "sex": "", "farm_text": "", "status": "", "photo_url": "", "_fetch_error": str(exc)}
+
+
+def _enrich_top5(top5: list[dict]) -> list[dict]:
+    """Add Laravel animal details to each top5 candidate."""
+    enriched = []
+    for r in top5:
+        aid = r.get("animal_id")
+        info = _fetch_animal_info(int(aid)) if aid is not None else {}
+        enriched.append({**r, **info})
+    return enriched
+
+
 def detect_animal_face(payload: dict[str, Any]) -> dict[str, Any]:
     """Run real ML inference on an uploaded/specified image."""
     # Resolve image path — accept image_path, image_name, or image_filename
@@ -1275,6 +1357,9 @@ def detect_animal_face(payload: dict[str, Any]) -> dict[str, Any]:
         }
         for r in prediction.get("top_results", [])
     ]
+
+    # Enrich top5 with Laravel animal details (v_id, breed, farm, photo_url …)
+    top5 = _enrich_top5(top5)
 
     prediction_id = f"pred-{int(datetime.now(timezone.utc).timestamp())}"
     extractor_backend = "unknown"
@@ -1702,6 +1787,228 @@ def list_experiment_runs(limit: int = 20) -> list[dict]:
         return []
 
 
+def enroll_animals_from_gallery_stream(
+    animal_ids: list[int],
+    limit: int = 12,
+) -> "Generator[str, None, None]":
+    """SSE generator — yields one event per animal then a 'done' summary event."""
+    import json as _json
+    total = len(animal_ids)
+
+    def _sse(payload: dict) -> str:
+        return f"data: {_json.dumps(payload)}\n\n"
+
+    yield _sse({"step": "start", "progress": 0, "total": total,
+                "message": f"Starting enrollment for {total} animal{'s' if total != 1 else ''}…"})
+
+    success_count = 0
+    total_imported = 0
+
+    for i, animal_id in enumerate(animal_ids):
+        try:
+            result = _enroll_animal_from_gallery_direct(int(animal_id), int(limit))
+        except Exception as exc:  # noqa: BLE001
+            result = {"animal_id": animal_id, "success": False, "error": str(exc), "imported": 0}
+
+        ok = result.get("success", False)
+        imported = result.get("imported", 0)
+        if ok:
+            success_count += 1
+            total_imported += imported
+
+        yield _sse({
+            "step": "animal",
+            "progress": i + 1,
+            "total": total,
+            "animal_id": result.get("animal_id", animal_id),
+            "success": ok,
+            "imported": imported,
+            "error": result.get("error") if not ok else None,
+            "message": f"Processed {i + 1}/{total}",
+        })
+
+    yield _sse({
+        "step": "done",
+        "progress": total,
+        "total": total,
+        "success": success_count,
+        "failed": total - success_count,
+        "total_imported": total_imported,
+        "message": f"{success_count}/{total} animals enrolled · {total_imported} images imported",
+    })
+
+
+def enroll_animals_from_gallery_batch(
+    animal_ids: list[int],
+    limit: int = 12,
+    auto_retrain: bool = False,
+) -> dict[str, Any]:
+    """Download Laravel gallery images for each animal directly to the uploads dir.
+
+    Does NOT require animals to be in the portal selected list first — it auto-adds
+    them.  Suitable for one-tap bulk enroll from the mobile app.
+
+    Returns:
+        { results: [...], summary: {total, success, total_imported}, retrain_started: bool }
+    """
+    results: list[dict[str, Any]] = []
+    for aid in animal_ids:
+        try:
+            result = _enroll_animal_from_gallery_direct(int(aid), int(limit))
+        except Exception as exc:  # noqa: BLE001
+            result = {"animal_id": aid, "success": False, "error": str(exc), "imported": 0}
+        results.append(result)
+
+    total_imported = sum(r.get("imported", 0) for r in results)
+    total_success  = sum(1 for r in results if r.get("success"))
+
+    retrain_started = False
+    if auto_retrain and total_imported > 0:
+        try:
+            retrain_result = start_retrain_job(source="gallery_import")
+            retrain_started = bool(retrain_result.get("started"))
+        except Exception:  # noqa: BLE001
+            pass
+
+    return {
+        "results": results,
+        "summary": {
+            "total": len(animal_ids),
+            "success": total_success,
+            "total_imported": total_imported,
+        },
+        "retrain_started": retrain_started,
+    }
+
+
+def _enroll_animal_from_gallery_direct(animal_id: int, limit: int = 12) -> dict[str, Any]:
+    """Download Laravel gallery images for one animal and register them in the portal.
+
+    Steps:
+      1. Call Laravel gallery API to get image URLs
+      2. Download each image to outputs/animal_face/uploads/<animal_id>/
+      3. Auto-add / update the animal in selected_training_animals portal state
+    """
+    base = str(LARAVEL_GALLERY_BASE_URL).rstrip("/") + "/"
+    gallery_url = urljoin(base, f"animals/{animal_id}/gallery?limit={limit}")
+
+    try:
+        payload = json.loads(_download_bytes(gallery_url).decode("utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        return {"animal_id": animal_id, "success": False,
+                "error": f"Gallery fetch failed: {exc}", "imported": 0}
+
+    images = (payload.get("data") or {}).get("images") or []
+    if not images:
+        return {"animal_id": animal_id, "success": False,
+                "error": "No gallery images found for this animal", "imported": 0}
+
+    animal_dir = UPLOADS_DIR / str(animal_id)
+    animal_dir.mkdir(parents=True, exist_ok=True)
+
+    imported = 0
+    failed = 0
+    saved_paths: list[str] = []
+
+    for img in images:
+        if not isinstance(img, dict):
+            continue
+        if img.get("exists") is False:
+            continue
+        url = str(img.get("url") or "").strip()
+        if not url:
+            src = str(img.get("src") or "").strip()
+            url = urljoin(base, src.lstrip("/")) if src else ""
+        if not url:
+            continue
+        # Laravel gallery sometimes returns /public/storage/... but the correct
+        # public path is /storage/... (the public dir is already the web root)
+        url = url.replace("/public/storage/", "/storage/")
+
+        filename = _safe_filename(
+            str(img.get("filename") or _guess_filename_from_url(url))
+        )
+        dest = animal_dir / filename
+        if dest.exists():
+            saved_paths.append(str(dest.relative_to(UPLOADS_DIR)))
+            imported += 1
+            continue
+
+        try:
+            data = _download_bytes(url)
+            if data:
+                dest.write_bytes(data)
+                saved_paths.append(str(dest.relative_to(UPLOADS_DIR)))
+                imported += 1
+        except Exception:  # noqa: BLE001
+            failed += 1
+
+    # Register in portal selected_training_animals so retrain sees it
+    if saved_paths:
+        _upsert_selected_training_animal(animal_id, saved_paths)
+
+    return {
+        "animal_id": animal_id,
+        "success": imported > 0,
+        "imported": imported,
+        "failed": failed,
+        "total_images": len(images),
+        "paths": saved_paths,
+    }
+
+
+def _upsert_selected_training_animal(animal_id: int, rel_paths: list[str]) -> None:
+    """Add or update an animal in selected_training_animals portal state."""
+    state = _ensure_state_shape(_load_state())
+    selected: list[dict[str, Any]] = state.get("selected_training_animals") or []
+
+    now = _utcnow_iso()
+    existing = next((a for a in selected if a.get("animal_id") == animal_id), None)
+
+    def _make_img_row(rel: str) -> dict[str, Any]:
+        return {
+            "path": rel,
+            "uploaded_at": now,
+            "filename": Path(rel).name,
+            "usage_count": 0,
+            "last_used_at": None,
+            "is_cropped": False,
+            "is_clean": True,
+            "ready_for_training": True,
+            "source": "laravel_gallery",
+        }
+
+    img_rows = [_make_img_row(r) for r in rel_paths]
+
+    if existing is None:
+        main = img_rows[0] if img_rows else None
+        extras = img_rows[1:] if len(img_rows) > 1 else []
+        selected.append({
+            "animal_id": animal_id,
+            "added_at": now,
+            "main_image": main,
+            "extra_images": extras,
+            "source": "mobile_gallery_import",
+        })
+    else:
+        # Merge new paths, skip duplicates
+        existing_names = {
+            str((existing.get("main_image") or {}).get("filename") or "")
+        }
+        for e in existing.get("extra_images") or []:
+            existing_names.add(str(e.get("filename") or ""))
+        if existing.get("main_image") is None and img_rows:
+            existing["main_image"] = img_rows[0]
+            img_rows = img_rows[1:]
+        for row in img_rows:
+            if row["filename"] not in existing_names:
+                (existing.setdefault("extra_images", [])).append(row)
+                existing_names.add(row["filename"])
+
+    state["selected_training_animals"] = selected
+    _save_state(state)
+
+
 def _discover_portal_animals_from_disk() -> list[dict[str, Any]]:
     """Scan UPLOADS_DIR for numeric animal folders and build a portal_animals list.
 
@@ -1884,11 +2191,7 @@ def lookup_animals_by_ids(ids: list[int]) -> dict[int, dict]:
             "label": _animal_label(row),
             "farm_id": row.get("farm_id"),
             "status": row.get("status"),
-            "photo_url": (
-                f"{str(LARAVEL_PUBLIC_BASE_URL).rstrip('/')}/storage/images/{_photo_basename(row.get('photo'))}"
-                if _photo_basename(row.get("photo"))
-                else None
-            ),
+            "photo_url": _laravel_photo_url(row.get("photo")),
         }
     return result
 
@@ -2084,11 +2387,7 @@ def get_animal_editor_payload(animal_id: int, gallery_limit: int = 24) -> dict[s
         "breed": data.get("breed"),
         "color": data.get("color"),
         "photo": data.get("photo"),
-        "photo_url": (
-            f"{str(LARAVEL_PUBLIC_BASE_URL).rstrip('/')}/storage/images/{_photo_basename(data.get('photo'))}"
-            if _photo_basename(data.get("photo"))
-            else None
-        ),
+        "photo_url": _laravel_photo_url(data.get("photo")),
         "created_at": data.get("created_at"),
         "updated_at": data.get("updated_at"),
     }
