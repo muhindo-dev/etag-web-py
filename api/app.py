@@ -3320,20 +3320,591 @@ def get_feedback(model_type: str):
 
 
 # ============================================================================
-# Entrypoint
+# AI / ML endpoints — Drug Recommendation, Health Risk, Drug Anomaly, Survival
 # ============================================================================
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5001))
-    debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
-    print(f"Starting Analytics API on http://localhost:{port}")
-    app.run(
-        debug=debug_mode,
-        use_reloader=debug_mode,
-        host="0.0.0.0",
-        port=port,
-    )
+@app.route("/api/ai/drug-recommendation/<int:farm_id>", methods=["GET"])
+def ai_drug_recommendation(farm_id: int):
+    """Return drug demand forecast and order recommendations for a farm.
 
+    Loads the most recent persisted drug demand report for this farm.
+    If none exists, triggers a fresh training run (may be slow on first call).
+
+    Query params:
+      months_back   : int — training window in months (default 30)
+      force_retrain : 1   — force fresh training even if cached report exists
+    """
+    try:
+        from models.train_drug_demand import load_latest_report, get_drug_recommendations
+
+        force = request.args.get("force_retrain", "0") == "1"
+        report = None if force else load_latest_report(farm_id)
+
+        if report is None:
+            months_back = int(request.args.get("months_back", 30))
+            months_back = max(6, min(60, months_back))
+            logger.info("No cached drug demand report for farm %d — training now", farm_id)
+            recommendations = get_drug_recommendations(farm_id=farm_id, months_back=months_back)
+            return _ok({
+                "farm_id": farm_id,
+                "source": "fresh_training",
+                "recommendations": [vars(r) if hasattr(r, "__dict__") else r
+                                    for r in recommendations],
+                "count": len(recommendations),
+            })
+
+        forecasts = report.get("forecasts", [])
+        forecasts = [f for f in forecasts if f.get("farm_id") == farm_id or "farm_id" not in f]
+        return _ok({
+            "farm_id":         farm_id,
+            "source":          "cached",
+            "model_version":   report.get("model_version"),
+            "generated_at":    report.get("generated_at"),
+            "recommendations": forecasts,
+            "count":           len(forecasts),
+        })
+    except Exception as exc:
+        logger.exception("Drug recommendation failed for farm %d", farm_id)
+        return _error(f"Drug recommendation failed: {exc}", 500)
+
+
+@app.route("/api/ai/drug-recommendation/<int:farm_id>/run", methods=["POST"])
+def ai_drug_recommendation_run(farm_id: int):
+    """Trigger fresh drug demand training for a specific farm (synchronous).
+
+    Body params (JSON, optional):
+      months_back : int — training window (default 30)
+    """
+    try:
+        from models.train_drug_demand import get_drug_recommendations
+        body = request.get_json(silent=True) or {}
+        months_back = int(body.get("months_back", 30))
+        months_back = max(6, min(60, months_back))
+
+        recommendations = get_drug_recommendations(farm_id=farm_id, months_back=months_back)
+        return _ok({
+            "status":          "ok",
+            "farm_id":         farm_id,
+            "months_back":     months_back,
+            "recommendations": [vars(r) if hasattr(r, "__dict__") else r
+                                for r in recommendations],
+            "count":           len(recommendations),
+        })
+    except Exception as exc:
+        logger.exception("Drug recommendation training failed for farm %d", farm_id)
+        return _error(f"Training failed: {exc}", 500)
+
+
+@app.route("/api/ai/health-risk/<int:farm_id>", methods=["GET"])
+def ai_health_risk(farm_id: int):
+    """Return cattle disease risk predictions for a farm.
+
+    Reads the latest v2 (XGBoost/proxy) report from disk and filters
+    per-animal scores to those belonging to the requested farm.
+
+    Query params:
+      min_risk : float — minimum risk score to include (0.0–1.0, default 0.0)
+      limit    : int   — max animals to return (default 100)
+    """
+    try:
+        # Use v2 report first; fall back to v1 baseline
+        path = _latest_file("models", "disease_risk_v2") or _latest_file("models", "disease_risk")
+        if not path:
+            return _error(
+                f"No health risk data found. "
+                f"Run: python -m models.train_disease_risk_v2",
+                404,
+            )
+        report = _load_json(path)
+        if report is None:
+            return _error("Failed to read health risk report from disk.", 500)
+
+        min_risk = float(request.args.get("min_risk", 0.0))
+        limit    = min(int(request.args.get("limit", 100)), 1000)
+
+        per_animal = report.get("per_animal_risk", report.get("top_risks", []))
+        # Filter by farm_id where available
+        if per_animal and per_animal[0].get("farm_id") is not None:
+            per_animal = [a for a in per_animal if a.get("farm_id") == farm_id]
+        if min_risk > 0:
+            per_animal = [a for a in per_animal
+                          if (a.get("risk_score") or a.get("risk_probability") or 0) >= min_risk]
+        per_animal = per_animal[:limit]
+
+        return _ok({
+            "farm_id":           farm_id,
+            "model_type":        report.get("model_type", "unknown"),
+            "generated_at":      report.get("generated_at"),
+            "model_version":     report.get("model_version"),
+            "cv_auc_mean":       report.get("cv_auc_mean"),
+            "animals_scored":    report.get("animals_scored"),
+            "high_risk_animals": report.get("high_risk_animals"),
+            "per_animal_risk":   per_animal,
+            "count":             len(per_animal),
+        })
+    except Exception as exc:
+        logger.exception("Health risk query failed for farm %d", farm_id)
+        return _error(f"Health risk query failed: {exc}", 500)
+
+
+@app.route("/api/ai/health-risk/<int:farm_id>/run", methods=["POST"])
+def ai_health_risk_run(farm_id: int):
+    """Trigger fresh disease risk model training (synchronous, system-wide).
+
+    The v2 model trains on all enrolled farms at once — farm_id is used
+    for the response summary only.
+
+    Body params (JSON, optional):
+      days_back : int — training window in days (default 365)
+    """
+    try:
+        from models.train_disease_risk_v2 import run_disease_risk_v2
+        body     = request.get_json(silent=True) or {}
+        days_back = int(body.get("days_back", 365))
+        days_back = max(90, min(730, days_back))
+
+        result = run_disease_risk_v2(days_back=days_back)
+        return _ok({
+            "status":            "ok",
+            "farm_id":           farm_id,
+            "days_back":         days_back,
+            "model_type":        result.get("model_type"),
+            "cv_auc_mean":       result.get("cv_auc_mean"),
+            "animals_scored":    result.get("animals_scored"),
+            "high_risk_animals": result.get("high_risk_animals"),
+            "saved_to":          Path(result.get("_output_path", "")).name,
+        })
+    except ImportError as exc:
+        return _error(f"Disease risk module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Health risk training failed for farm %d", farm_id)
+        return _error(f"Training failed: {exc}", 500)
+
+
+@app.route("/api/ai/drug-anomaly", methods=["GET"])
+def ai_drug_anomaly():
+    """Return drug usage anomaly signals (all enrolled farms or one farm).
+
+    Loads the most recent persisted drug anomaly report.
+
+    Query params:
+      farm_id  : int — filter to a single farm (optional)
+      severity : str — filter to 'high' | 'medium' | 'low' (optional)
+    """
+    try:
+        from anomaly.drug_usage import load_latest_drug_anomaly_report
+
+        farm_id_str = request.args.get("farm_id")
+        farm_id = int(farm_id_str) if farm_id_str else None
+        severity = request.args.get("severity")
+
+        report = load_latest_drug_anomaly_report(farm_id=farm_id)
+        if report is None:
+            return _error(
+                "No drug anomaly data. Run: python -m anomaly.drug_usage",
+                404,
+            )
+
+        signals = report.get("signals", [])
+        if farm_id:
+            signals = [s for s in signals if s.get("entity_id") == farm_id]
+        if severity:
+            signals = [s for s in signals if s.get("severity") == severity]
+
+        return _ok({
+            "generated_at":    report.get("generated_at"),
+            "months_analyzed": report.get("months_analyzed"),
+            "farms_processed": report.get("farms_processed"),
+            "total_signals":   report.get("total_signals"),
+            "high_severity":   report.get("high_severity"),
+            "medium_severity": report.get("medium_severity"),
+            "low_severity":    report.get("low_severity"),
+            "signals_returned": len(signals),
+            "signals":         signals,
+        })
+    except Exception as exc:
+        logger.exception("Drug anomaly API failed")
+        return _error(f"Drug anomaly query failed: {exc}", 500)
+
+
+@app.route("/api/ai/drug-anomaly/run", methods=["POST"])
+def ai_drug_anomaly_run():
+    """Trigger fresh drug anomaly detection (synchronous).
+
+    Body params (JSON, optional):
+      farm_id     : int — restrict to one farm (optional)
+      months_back : int — training window (default 24)
+    """
+    try:
+        from anomaly.drug_usage import run_drug_anomaly_detection, save_drug_anomaly_report
+        body = request.get_json(silent=True) or {}
+        farm_id = body.get("farm_id")
+        if farm_id is not None:
+            farm_id = int(farm_id)
+        months_back = int(body.get("months_back", 24))
+        months_back = max(6, min(60, months_back))
+
+        report = run_drug_anomaly_detection(farm_id=farm_id, months_back=months_back)
+        path = save_drug_anomaly_report(report)
+
+        return _ok({
+            "status":          "ok",
+            "farm_id":         farm_id,
+            "months_back":     months_back,
+            "farms_processed": report.farms_processed,
+            "total_signals":   report.total_signals,
+            "high_severity":   report.high_severity,
+            "medium_severity": report.medium_severity,
+            "low_severity":    report.low_severity,
+            "saved_to":        path.name,
+        })
+    except Exception as exc:
+        logger.exception("Drug anomaly run failed")
+        return _error(f"Drug anomaly detection failed: {exc}", 500)
+
+
+@app.route("/api/ai/survival/<int:farm_id>", methods=["GET"])
+def ai_survival_report(farm_id: int):
+    """Return the latest cattle survival analysis report for a farm.
+
+    Includes Kaplan-Meier breed curves, Cox PH hazard ratios, and RSF C-index.
+    """
+    try:
+        from models.train_survival_model import load_latest_survival_report
+        report = load_latest_survival_report(farm_id=farm_id)
+        if report is None:
+            return _error(
+                f"No survival report for farm {farm_id}. "
+                f"Run: python -m models.train_survival_model --farm {farm_id}",
+                404,
+            )
+        return _ok(report)
+    except ImportError as exc:
+        return _error(f"Survival model module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Survival report query failed for farm %d", farm_id)
+        return _error(f"Survival report query failed: {exc}", 500)
+
+
+@app.route("/api/ai/survival/<int:farm_id>/run", methods=["POST"])
+def ai_survival_run(farm_id: int):
+    """Trigger fresh survival model training for a farm (synchronous)."""
+    try:
+        from models.train_survival_model import train_survival_model
+        report = train_survival_model(farm_id=farm_id)
+        return _ok({
+            "status":      "ok",
+            "farm_id":     farm_id,
+            "n_animals":   getattr(report, "n_animals_total", None),
+            "n_deaths":    getattr(report, "n_deaths", None),
+            "rsf_c_index": getattr(report, "rsf_concordance_index", None),
+        })
+    except ImportError as exc:
+        return _error(f"Survival model module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Survival training failed for farm %d", farm_id)
+        return _error(f"Survival training failed: {exc}", 500)
+
+
+# ============================================================================
+# AI — Outbreak Detection
+# ============================================================================
+
+@app.route("/api/ai/outbreak-risk", methods=["GET"])
+def ai_outbreak_report():
+    """Return the latest district-level outbreak early-warning report.
+
+    Query params:
+      district_id : int — filter to one district (optional)
+      farm_id     : int — filter to one farm (optional)
+      level       : str — filter alert level: watch|warning|alert|critical (optional)
+    """
+    try:
+        from models.train_outbreak_detector import load_latest_outbreak_report
+        report = load_latest_outbreak_report()
+        if report is None:
+            return _error(
+                "No outbreak report found. "
+                "Run: python -m models.train_outbreak_detector",
+                404,
+            )
+
+        district_id = request.args.get("district_id")
+        farm_id     = request.args.get("farm_id")
+        level       = request.args.get("level")
+
+        district_alerts = report.get("district_alerts", [])
+        farm_alerts     = report.get("farm_alerts", [])
+
+        if district_id:
+            try:
+                did = int(district_id)
+                district_alerts = [a for a in district_alerts if a.get("district_id") == did]
+                farm_alerts     = [a for a in farm_alerts     if a.get("district_id") == did]
+            except (ValueError, TypeError):
+                pass
+        if farm_id:
+            try:
+                fid = int(farm_id)
+                farm_alerts = [a for a in farm_alerts if a.get("farm_id") == fid]
+            except (ValueError, TypeError):
+                pass
+        if level:
+            district_alerts = [a for a in district_alerts if a.get("alert_level") == level]
+            farm_alerts     = [a for a in farm_alerts     if a.get("alert_level") == level]
+
+        # Derive overall_level from severity counts stored in the JSON
+        c = report.get("critical_count", 0) or 0
+        a = report.get("alert_count",    0) or 0
+        w = report.get("warning_count",  0) or 0
+        wt = report.get("watch_count",   0) or 0
+        overall = ("critical" if c > 0 else
+                   "alert"    if a > 0 else
+                   "warning"  if w > 0 else
+                   "watch"    if wt > 0 else "none")
+
+        return _ok({
+            "generated_at":          report.get("generated_at"),
+            "overall_level":         overall,
+            "total_district_alerts": report.get("total_district_alerts", len(district_alerts)),
+            "total_farm_alerts":     report.get("total_farm_alerts", len(farm_alerts)),
+            "critical_count":        c,
+            "alert_count":           a,
+            "warning_count":         w,
+            "watch_count":           wt,
+            "district_alerts":       district_alerts,
+            "farm_alerts":           farm_alerts[:50],
+            "notes":                 report.get("notes", []),
+        })
+    except ImportError as exc:
+        return _error(f"Outbreak detector module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Outbreak report query failed")
+        return _error(f"Outbreak report query failed: {exc}", 500)
+
+
+@app.route("/api/ai/outbreak-risk/run", methods=["POST"])
+def ai_outbreak_run():
+    """Trigger a fresh outbreak detection run (synchronous).
+
+    Body params (JSON, optional):
+      district_id : int — restrict to one district
+      farm_id     : int — restrict to one farm
+      months_back : int — look-back window (default 3)
+    """
+    try:
+        from models.train_outbreak_detector import run_outbreak_detection
+        body        = request.get_json(silent=True) or {}
+        district_id = body.get("district_id")
+        farm_id     = body.get("farm_id")
+        months_back = int(body.get("months_back", 3))
+        months_back = max(1, min(24, months_back))
+
+        from models.train_outbreak_detector import save_outbreak_report
+        report = run_outbreak_detection(
+            district_id=int(district_id) if district_id else None,
+            farm_id=int(farm_id) if farm_id else None,
+            months_back=months_back,
+        )
+        saved = save_outbreak_report(report)
+        # Derive overall level from severity counts
+        if report.critical_count > 0:
+            overall = "critical"
+        elif report.alert_count > 0:
+            overall = "alert"
+        elif report.warning_count > 0:
+            overall = "warning"
+        elif report.watch_count > 0:
+            overall = "watch"
+        else:
+            overall = "none"
+        return _ok({
+            "status":                "ok",
+            "overall_level":         overall,
+            "total_district_alerts": report.total_district_alerts,
+            "total_farm_alerts":     report.total_farm_alerts,
+            "critical_count":        report.critical_count,
+            "alert_count":           report.alert_count,
+            "warning_count":         report.warning_count,
+            "watch_count":           report.watch_count,
+            "saved_to":              saved.name,
+        })
+    except ImportError as exc:
+        return _error(f"Outbreak detector module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Outbreak detection run failed")
+        return _error(f"Outbreak detection run failed: {exc}", 500)
+
+
+# ============================================================================
+# AI — Causal Effects
+# ============================================================================
+
+@app.route("/api/ai/causal-effects/<int:farm_id>", methods=["GET"])
+def ai_causal_effects_report(farm_id: int):
+    """Return the latest causal treatment-effect estimates for a farm.
+
+    Query params:
+      drug : str — canonical drug name to filter (optional)
+    """
+    try:
+        from models.train_causal_effects import load_latest_causal_report
+        report = load_latest_causal_report(farm_id=farm_id)
+        if report is None:
+            return _error(
+                f"No causal effects report for farm {farm_id}. "
+                f"Run: python -m models.train_causal_effects --farm {farm_id}",
+                404,
+            )
+
+        drug_filter = request.args.get("drug")
+        effects = report.get("drug_effects", [])
+        if drug_filter:
+            effects = [e for e in effects if e.get("drug_canonical") == drug_filter]
+
+        return _ok({
+            "generated_at":    report.get("generated_at"),
+            "farm_id":         report.get("farm_id"),
+            "months_back":     report.get("months_back"),
+            "n_drugs_analyzed": report.get("n_drugs_analyzed"),
+            "n_drugs_skipped":  report.get("n_drugs_skipped"),
+            "drug_effects":    effects,
+            "notes":           report.get("notes", []),
+        })
+    except ImportError as exc:
+        return _error(f"Causal effects module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Causal effects query failed for farm %d", farm_id)
+        return _error(f"Causal effects query failed: {exc}", 500)
+
+
+@app.route("/api/ai/causal-effects/<int:farm_id>/run", methods=["POST"])
+def ai_causal_effects_run(farm_id: int):
+    """Trigger causal effect estimation for a farm (synchronous).
+
+    Body params (JSON, optional):
+      drug        : str — canonical drug name to analyse (optional; runs all if omitted)
+      months_back : int — look-back window (default 12)
+    """
+    try:
+        from models.train_causal_effects import estimate_causal_effects
+        body        = request.get_json(silent=True) or {}
+        drug        = body.get("drug")
+        months_back = int(body.get("months_back", 12))
+        months_back = max(1, min(36, months_back))
+
+        from models.train_causal_effects import save_causal_report
+        report = estimate_causal_effects(
+            farm_id=farm_id,
+            drug_canonical=drug,
+            months_back=months_back,
+        )
+        saved = save_causal_report(report)
+        return _ok({
+            "status":           "ok",
+            "farm_id":          farm_id,
+            "n_drugs_analyzed": report.n_drugs_analyzed,
+            "saved_to":         saved.name,
+        })
+    except ImportError as exc:
+        return _error(f"Causal effects module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Causal effects run failed for farm %d", farm_id)
+        return _error(f"Causal effects run failed: {exc}", 500)
+
+
+# ============================================================================
+# AI — Drift Monitoring
+# ============================================================================
+
+@app.route("/api/ai/drift-report", methods=["GET"])
+def ai_drift_report():
+    """Return the latest ML feature drift monitoring report.
+
+    Compares current week's feature distributions against an 8-week reference
+    window using PSI and KS tests. Optionally uses Evidently for richer output.
+
+    Query params:
+      dataset : str — filter to 'drug_demand' | 'cattle_health' | 'spatial' (optional)
+      level   : str — filter drift level: none|moderate|significant (optional)
+    """
+    try:
+        from orchestration.run_drift_monitoring import load_latest_drift_report
+        report = load_latest_drift_report()
+        if report is None:
+            return _error(
+                "No drift report found. "
+                "Run: python -m orchestration.run_drift_monitoring",
+                404,
+            )
+
+        dataset_filter = request.args.get("dataset")
+        level_filter   = request.args.get("level")
+
+        feature_drift = report.get("feature_drift", [])
+        top_drifting  = report.get("top_drifting_features", [])
+
+        if dataset_filter:
+            feature_drift = [f for f in feature_drift if f.get("dataset") == dataset_filter]
+            top_drifting  = [f for f in top_drifting  if f.get("dataset") == dataset_filter]
+        if level_filter:
+            feature_drift = [f for f in feature_drift if f.get("drift_level") == level_filter]
+
+        return _ok({
+            "generated_at":          report.get("generated_at"),
+            "farm_id":               report.get("farm_id"),
+            "reference_window_start": report.get("reference_window_start"),
+            "current_window_start":  report.get("current_window_start"),
+            "overall_drift_level":   report.get("overall_drift_level"),
+            "features_analyzed":     report.get("features_analyzed"),
+            "significant_drifts":    report.get("significant_drifts"),
+            "moderate_drifts":       report.get("moderate_drifts"),
+            "evidently_used":        report.get("evidently_used"),
+            "notes":                 report.get("notes", []),
+            "top_drifting_features": top_drifting[:10],
+            "feature_drift":         feature_drift,
+        })
+    except ImportError as exc:
+        return _error(f"Drift monitoring module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Drift report query failed")
+        return _error(f"Drift report query failed: {exc}", 500)
+
+
+@app.route("/api/ai/drift-report/run", methods=["POST"])
+def ai_drift_run():
+    """Trigger a fresh weekly drift monitoring run (synchronous).
+
+    Body params (JSON, optional):
+      farm_id : int — restrict to one farm (optional)
+    """
+    try:
+        from orchestration.run_drift_monitoring import run_drift_monitoring
+        body    = request.get_json(silent=True) or {}
+        farm_id = body.get("farm_id")
+
+        report = run_drift_monitoring(
+            farm_id=int(farm_id) if farm_id else None,
+        )
+        return _ok({
+            "status":             "ok",
+            "overall_drift_level": report["overall_drift_level"],
+            "features_analyzed":  report["features_analyzed"],
+            "significant_drifts": report["significant_drifts"],
+            "moderate_drifts":    report["moderate_drifts"],
+            "evidently_used":     report["evidently_used"],
+            "saved_to":           report.get("_saved_path"),
+        })
+    except ImportError as exc:
+        return _error(f"Drift monitoring module not available: {exc}", 503)
+    except Exception as exc:
+        logger.exception("Drift monitoring run failed")
+        return _error(f"Drift monitoring run failed: {exc}", 500)
+
+
+# ============================================================================
+# Entrypoint
+# ============================================================================
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))

@@ -89,7 +89,7 @@ def _fetch_event_signals(since_date: str) -> pd.DataFrame:
             SUM(CASE WHEN type = 'Vaccination' THEN 1 ELSE 0 END) AS vaccination_events,
             SUM(CASE WHEN type = 'Abortion' THEN 1 ELSE 0 END) AS abortion_events,
             SUM(CASE WHEN type = 'Weight check' THEN 1 ELSE 0 END) AS weight_check_events,
-            SUM(CASE WHEN temperature > 40 THEN 1 ELSE 0 END) AS high_temp_events,
+            SUM(CASE WHEN CAST(temperature AS DECIMAL(5,2)) > 40 THEN 1 ELSE 0 END) AS high_temp_events,
             MAX(DATE(created_at)) AS last_event_date
         FROM events
         WHERE created_at >= :since_date

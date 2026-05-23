@@ -76,9 +76,11 @@ def clean_animals(df: pd.DataFrame) -> tuple[pd.DataFrame, CleaningReport]:
 
     Rules applied:
     1. Drop rows missing both farm_id and administrator_id (orphaned records)
-    2. Coerce weight to numeric; cap at [0, 2000] kg
-    3. Coerce dob to datetime; flag future-dated DOBs as NaT
-    4. Forward-fill species within same farm group where missing
+    2. Coerce weight to numeric; weight == 0 → NaN (sentinel for "not weighed");
+       cap at (0, 2000] kg
+    3. Coerce dob to datetime; null future dates; add dob_is_year_only flag
+       (Jan-1 DOBs are often year-only precision, not a real birthday)
+    4. Forward/backward-fill 'type' (species) within same farm group where missing
     5. Drop exact duplicates on (farm_id, v_id, e_id)
     """
     rules: list[str] = []
@@ -96,40 +98,69 @@ def clean_animals(df: pd.DataFrame) -> tuple[pd.DataFrame, CleaningReport]:
             warnings.append(f"Dropped {dropped} rows missing both farm_id and administrator_id")
         rules.append("Drop rows where farm_id AND administrator_id are both null")
 
-    # Rule 2: numeric weight with bounds
+    # Rule 2: numeric weight — 0 means "not weighed" (sentinel value in DB)
     if "weight" in df.columns:
         df, c = _coerce_numeric(df, ["weight"])
         coerced.update(c)
+        # Treat weight == 0 as missing (not a real measurement)
+        zero_weight = int((df["weight"] == 0).sum())
+        if zero_weight:
+            df.loc[df["weight"] == 0, "weight"] = np.nan
+            warnings.append(f"Converted {zero_weight} zero weight values to NaN (sentinel for not-weighed)")
+        # Also null truly out-of-range values
         invalid_weight = ((df["weight"] < 0) | (df["weight"] > 2000)).sum()
         if invalid_weight:
             df.loc[(df["weight"] < 0) | (df["weight"] > 2000), "weight"] = np.nan
-            warnings.append(f"Nulled {invalid_weight} out-of-range weight values (0–2000 kg)")
-        rules.append("Coerce weight to numeric; null values outside [0, 2000] kg")
+            warnings.append(f"Nulled {int(invalid_weight)} out-of-range weight values (outside 0–2000 kg)")
+        rules.append("Coerce weight to numeric; treat 0 as NaN; null values outside (0, 2000] kg")
 
-    # Rule 3: dob datetime + future-date correction
+    # Rule 3: dob — coerce, null future dates, add precision flag
     if "dob" in df.columns:
         df, c = _coerce_datetime(df, ["dob"])
         coerced.update(c)
         today = pd.Timestamp(date.today())
-        future_dobs = (df["dob"] > today).sum()
+
+        future_dobs = int((df["dob"] > today).sum())
         if future_dobs:
             df.loc[df["dob"] > today, "dob"] = pd.NaT
             warnings.append(f"Nulled {future_dobs} future-dated dob values")
-        rules.append("Coerce dob to datetime; null future dates")
 
-    # Rule 4: forward-fill species within farm group
-    if "species" in df.columns and "farm_id" in df.columns:
-        before_null = int(df["species"].isna().sum())
-        df["species"] = (
-            df.sort_values("id")
-              .groupby("farm_id", group_keys=False)["species"]
+        # Year-only precision: DOB recorded as YYYY-01-01 (January 1st) is almost
+        # certainly a year approximation, not a real birthday. Flag it so downstream
+        # models can treat age as approximate for these animals.
+        df["dob_is_year_only"] = (
+            df["dob"].notna()
+            & (df["dob"].dt.month == 1)
+            & (df["dob"].dt.day == 1)
+        ).astype(int)
+        year_only_count = int(df["dob_is_year_only"].sum())
+        if year_only_count:
+            warnings.append(
+                f"Flagged {year_only_count} animals with year-only DOB precision "
+                f"(dob_is_year_only=1; DOB is YYYY-01-01)"
+            )
+
+        rules.append(
+            "Coerce dob to datetime; null future dates; add dob_is_year_only flag "
+            "(1 = only birth year known, DOB stored as YYYY-01-01)"
+        )
+
+    # Rule 4: forward/backward-fill 'type' (species) within farm group
+    # Column is 'type' in the animals table, not 'species'
+    type_col = "type" if "type" in df.columns else ("species" if "species" in df.columns else None)
+    if type_col and "farm_id" in df.columns:
+        before_null = int(df[type_col].isna().sum())
+        sort_col = "id" if "id" in df.columns else df.columns[0]
+        df[type_col] = (
+            df.sort_values(sort_col)
+              .groupby("farm_id", group_keys=False)[type_col]
               .transform(lambda s: s.ffill().bfill())
         )
-        after_null = int(df["species"].isna().sum())
+        after_null = int(df[type_col].isna().sum())
         filled = before_null - after_null
         if filled > 0:
-            imputed["species"] = filled
-        rules.append("Forward/backward fill species within farm group")
+            imputed[type_col] = filled
+        rules.append(f"Forward/backward fill '{type_col}' (species) within farm group")
 
     # Rule 5: drop exact duplicates on key fields
     key_cols = [c for c in ["farm_id", "v_id", "e_id"] if c in df.columns]

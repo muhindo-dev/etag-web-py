@@ -61,7 +61,17 @@ _FEATURE_COLS = [
 
 
 def _fetch_animal_features(days_back: int = 365) -> pd.DataFrame:
-    """Build per-animal feature matrix from the DB, matching the label pipeline."""
+    """Build per-animal feature matrix from the DB, matching the label pipeline.
+
+    Fixes applied vs. original:
+    - a.date_of_birth → a.dob  (actual column name in animals table)
+    - a.species       → a.type (actual column name; cattle filtered with = 'Cattle')
+    - e.temperature > 40 → CAST(e.temperature AS DECIMAL) > 40  (temperature stored as TEXT)
+    - e.drug → e.medicine_name  (e.drug column does not exist)
+    - Added enrollment gate JOIN on farm_monitoring_profiles
+    - Added cattle-only filter: a.type = 'Cattle'
+    - GROUP BY corrected to use actual column names
+    """
     from datetime import timedelta, date
     from config.db import get_session
 
@@ -72,22 +82,34 @@ def _fetch_animal_features(days_back: int = 365) -> pd.DataFrame:
         SELECT
             a.id                                AS animal_id,
             a.farm_id,
-            a.species,
-            DATEDIFF(:anchor, a.date_of_birth) / 365.25   AS age_years,
+            a.type                              AS species,
+            DATEDIFF(:anchor, a.dob) / 365.25  AS age_years,
             COUNT(e.id)                         AS events_total,
-            SUM(CASE WHEN e.type = 'Treatment' THEN 1 ELSE 0 END) AS treatment_events,
-            SUM(CASE WHEN e.type = 'Vaccination' THEN 1 ELSE 0 END) AS vaccination_events,
-            SUM(CASE WHEN e.temperature > 40   THEN 1 ELSE 0 END) AS fever_events,
-            SUM(CASE WHEN e.type = 'Abortion'  THEN 1 ELSE 0 END) AS abortion_events,
-            AVG(CASE WHEN e.milk IS NOT NULL AND e.milk > 0 THEN e.milk END) AS avg_milk,
-            STDDEV(CASE WHEN e.milk IS NOT NULL AND e.milk > 0 THEN e.milk END) AS std_milk,
-            MAX(DATE(e.created_at))             AS last_event_date,
-            COUNT(DISTINCT e.drug)              AS drug_diversity_index,
-            DATEDIFF(:anchor, MAX(CASE WHEN e.type='Vaccination' THEN DATE(e.created_at) END)) AS days_since_vax
+            SUM(CASE WHEN e.type = 'Treatment' THEN 1 ELSE 0 END)       AS treatment_events,
+            SUM(CASE WHEN e.type = 'Vaccination' THEN 1 ELSE 0 END)     AS vaccination_events,
+            SUM(CASE WHEN CAST(e.temperature AS DECIMAL(5,2)) > 40
+                     THEN 1 ELSE 0 END)                                  AS fever_events,
+            SUM(CASE WHEN e.type = 'Abortion'  THEN 1 ELSE 0 END)       AS abortion_events,
+            AVG(CASE WHEN e.milk IS NOT NULL AND e.milk > 0
+                     THEN e.milk END)                                    AS avg_milk,
+            STDDEV(CASE WHEN e.milk IS NOT NULL AND e.milk > 0
+                        THEN e.milk END)                                 AS std_milk,
+            MAX(DATE(e.created_at))                                      AS last_event_date,
+            COUNT(DISTINCT e.medicine_name)                              AS drug_diversity_index,
+            DATEDIFF(:anchor, MAX(
+                CASE WHEN e.type = 'Vaccination' THEN DATE(e.created_at) END
+            ))                                                           AS days_since_vax
         FROM animals a
-        LEFT JOIN events e ON e.animal_id = a.id AND e.created_at >= :since
-        WHERE a.status NOT IN ('disposed', 'slaughtered', 'sold')
-        GROUP BY a.id, a.farm_id, a.species, a.date_of_birth
+        INNER JOIN farm_monitoring_profiles fmp
+               ON fmp.farm_id = a.farm_id
+              AND fmp.is_active = TRUE
+        LEFT JOIN events e
+               ON e.animal_id = a.id
+              AND e.created_at >= :since
+        WHERE a.type = 'Cattle'
+          AND a.status = 'Active'
+          AND (fmp.tracking_start_date IS NULL OR a.created_at >= fmp.tracking_start_date)
+        GROUP BY a.id, a.farm_id, a.type, a.dob
     """)
 
     try:
