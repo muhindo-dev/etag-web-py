@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-05-23T18:18:33.286358+00:00",
+  "farm_id": 186,
+  "reference_window_start": "2026-03-28",
+  "current_window_start": "2026-05-16",
+  "reference_weeks": 8,
+  "current_days": 7,
+  "overall_drift_level": "none",
+  "features_analyzed": 0,
+  "significant_drifts": 0,
+  "moderate_drifts": 0,
+  "evidently_used": false,
+  "notes": [
+    "spatial: could not save baseline (install pyarrow)"
+  ],
+  "feature_drift": [],
+  "top_drifting_features": []
+}

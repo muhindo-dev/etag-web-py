@@ -1,0 +1,625 @@
+{
+  "model_type": "proxy_fallback",
+  "model_version": "disease-risk-v1-proxy",
+  "generated_at": "2026-05-23T18:46:34.408434+00:00",
+  "days_analyzed": 365,
+  "label_readiness": {
+    "ready": false,
+    "n_labeled": 0,
+    "n_positive": 0,
+    "positive_rate": 0.0,
+    "collection_days": 0,
+    "missing_days": 90,
+    "missing_labels": 50,
+    "recommendations": [
+      "No disease labels yet. Vets should start logging outcomes via admin UI.",
+      "Target: \u226550 labeled animals over 90+ days."
+    ]
+  },
+  "farms_scored": 24153,
+  "high_risk_farms": 0,
+  "medium_risk_farms": 4,
+  "low_risk_farms": 24149,
+  "top_risks": [
+    {
+      "farm_id": 24232,
+      "risk_score": 0.5756,
+      "risk_probability": 0.6115,
+      "risk_level": "medium"
+    },
+    {
+      "farm_id": 21486,
+      "risk_score": 0.5233,
+      "risk_probability": 0.5348,
+      "risk_level": "medium"
+    },
+    {
+      "farm_id": 186,
+      "risk_score": 0.5005,
+      "risk_probability": 0.5007,
+      "risk_level": "medium"
+    },
+    {
+      "farm_id": 128,
+      "risk_score": 0.4608,
+      "risk_probability": 0.4415,
+      "risk_level": "medium"
+    },
+    {
+      "farm_id": 24122,
+      "risk_score": 0.4201,
+      "risk_probability": 0.3824,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 21785,
+      "risk_score": 0.404,
+      "risk_probability": 0.3598,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23571,
+      "risk_score": 0.39,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23569,
+      "risk_score": 0.39,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23570,
+      "risk_score": 0.39,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16893,
+      "risk_score": 0.39,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 14041,
+      "risk_score": 0.39,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16778,
+      "risk_score": 0.39,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 12536,
+      "risk_score": 0.39,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 12933,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 24262,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 13154,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23468,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3407,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16892,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 12677,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23352,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16918,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23619,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23622,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 14575,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 22405,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 309,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 9562,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 14242,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16898,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 21208,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23615,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23616,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23617,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23618,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23624,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3406,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 19653,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 19622,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 20375,
+      "risk_score": 0.3899,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 14301,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 24261,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16777,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 14574,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 24145,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 9666,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23353,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16897,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 6122,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 21131,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 24146,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 788,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16772,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 20376,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 6482,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3405,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 388,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 19552,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 20933,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 20466,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 6483,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 449,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 541,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 4189,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 1372,
+      "risk_score": 0.3898,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 42,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 4244,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 4292,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 793,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 1491,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23370,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 5450,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 13157,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 9647,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3404,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 7515,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 24148,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16896,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16894,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 14100,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 80,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 7666,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23375,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 1499,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 7357,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 7740,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23612,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 24150,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 7788,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 13174,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23623,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 5287,
+      "risk_score": 0.3897,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 6319,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 23611,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3403,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16754,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 14104,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 16895,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 3329,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 13358,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 17273,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 19842,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 22764,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 8066,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    },
+    {
+      "farm_id": 19587,
+      "risk_score": 0.3896,
+      "risk_probability": 0.3402,
+      "risk_level": "low"
+    }
+  ]
+}

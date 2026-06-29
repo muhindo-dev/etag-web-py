@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-05-23T18:46:35.117570+00:00",
+  "farm_id": 186,
+  "model_version": "survival-20260523T184635Z",
+  "n_animals_total": 83,
+  "n_deaths": 0,
+  "n_censored": 83,
+  "median_follow_up_days": 2325.0,
+  "breed_curves": [],
+  "cox_covariates": [],
+  "rsf_concordance_index": null,
+  "rsf_top_features": [],
+  "notes": [
+    "Only 0 mortality events found in enrolled cattle. Survival curves will be unreliable \u2014 accumulate more data. Cox PH and RSF require \u2265 5 events."
+  ]
+}

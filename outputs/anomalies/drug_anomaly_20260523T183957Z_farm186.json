@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-05-23T18:39:57.833166+00:00",
+  "months_analyzed": 24,
+  "farm_id": 186,
+  "farms_processed": 1,
+  "pairs_analyzed": 11,
+  "total_signals": 5,
+  "high_severity": 3,
+  "medium_severity": 2,
+  "low_severity": 0,
+  "contamination_used": 0.125,
+  "multivariate_drug_cols": [
+    "bupanor_ecf",
+    "oxytetracycline",
+    "unknown",
+    "unknown_drug_163",
+    "unknown_drug_164",
+    "unknown_drug_169",
+    "unknown_drug_171",
+    "unknown_drug_175"
+  ],
+  "signals": [
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_usage_spike",
+      "severity": "medium",
+      "metric_value": 743.0,
+      "expected_range": [
+        51.1,
+        424.8
+      ],
+      "detection_method": "zscore",
+      "reason": "Drug 'unknown' usage spike in 2024-10: 743 treatments (farm avg 238.0, z=2.70)",
+      "recommended_action": "Investigate disease outbreak or mass treatment event for 'unknown' on this farm",
+      "detected_on": "2024-10-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_new_introduction",
+      "severity": "medium",
+      "metric_value": 7.0,
+      "expected_range": [
+        0.0,
+        0.0
+      ],
+      "detection_method": "rule_based",
+      "reason": "New drug 'unknown_drug_151' introduced on farm 186 from 2026-04 (7 recent treatments)",
+      "recommended_action": "Confirm new drug 'unknown_drug_151' is intentional and appropriate for current disease conditions on this farm",
+      "detected_on": "2026-04-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_multivariate_anomaly",
+      "severity": "high",
+      "metric_value": 0.6735,
+      "expected_range": [
+        0.3312,
+        0.4871
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "Unusual drug usage pattern in 2025-09 (IF score=0.674): unknown_drug_171=358; unknown=198; unknown_drug_169=124",
+      "recommended_action": "Investigate unusual drug co-usage pattern \u2014 may indicate unreported disease event or data entry error",
+      "detected_on": "2025-09-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_multivariate_anomaly",
+      "severity": "high",
+      "metric_value": 0.6303,
+      "expected_range": [
+        0.3312,
+        0.4871
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "Unusual drug usage pattern in 2026-04 (IF score=0.630): unknown=590; unknown_drug_163=160; oxytetracycline=5",
+      "recommended_action": "Investigate unusual drug co-usage pattern \u2014 may indicate unreported disease event or data entry error",
+      "detected_on": "2026-04-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_multivariate_anomaly",
+      "severity": "high",
+      "metric_value": 0.5801,
+      "expected_range": [
+        0.3312,
+        0.4871
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "Unusual drug usage pattern in 2025-10 (IF score=0.580): unknown=276; oxytetracycline=13; bupanor_ecf=1",
+      "recommended_action": "Investigate unusual drug co-usage pattern \u2014 may indicate unreported disease event or data entry error",
+      "detected_on": "2025-10-01"
+    }
+  ],
+  "top_anomalies": [
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_multivariate_anomaly",
+      "severity": "high",
+      "metric_value": 0.6735,
+      "expected_range": [
+        0.3312,
+        0.4871
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "Unusual drug usage pattern in 2025-09 (IF score=0.674): unknown_drug_171=358; unknown=198; unknown_drug_169=124",
+      "recommended_action": "Investigate unusual drug co-usage pattern \u2014 may indicate unreported disease event or data entry error",
+      "detected_on": "2025-09-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_multivariate_anomaly",
+      "severity": "high",
+      "metric_value": 0.6303,
+      "expected_range": [
+        0.3312,
+        0.4871
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "Unusual drug usage pattern in 2026-04 (IF score=0.630): unknown=590; unknown_drug_163=160; oxytetracycline=5",
+      "recommended_action": "Investigate unusual drug co-usage pattern \u2014 may indicate unreported disease event or data entry error",
+      "detected_on": "2026-04-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_multivariate_anomaly",
+      "severity": "high",
+      "metric_value": 0.5801,
+      "expected_range": [
+        0.3312,
+        0.4871
+      ],
+      "detection_method": "isolation_forest",
+      "reason": "Unusual drug usage pattern in 2025-10 (IF score=0.580): unknown=276; oxytetracycline=13; bupanor_ecf=1",
+      "recommended_action": "Investigate unusual drug co-usage pattern \u2014 may indicate unreported disease event or data entry error",
+      "detected_on": "2025-10-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_usage_spike",
+      "severity": "medium",
+      "metric_value": 743.0,
+      "expected_range": [
+        51.1,
+        424.8
+      ],
+      "detection_method": "zscore",
+      "reason": "Drug 'unknown' usage spike in 2024-10: 743 treatments (farm avg 238.0, z=2.70)",
+      "recommended_action": "Investigate disease outbreak or mass treatment event for 'unknown' on this farm",
+      "detected_on": "2024-10-01"
+    },
+    {
+      "entity_id": 186,
+      "entity_type": "farm",
+      "anomaly_type": "drug_new_introduction",
+      "severity": "medium",
+      "metric_value": 7.0,
+      "expected_range": [
+        0.0,
+        0.0
+      ],
+      "detection_method": "rule_based",
+      "reason": "New drug 'unknown_drug_151' introduced on farm 186 from 2026-04 (7 recent treatments)",
+      "recommended_action": "Confirm new drug 'unknown_drug_151' is intentional and appropriate for current disease conditions on this farm",
+      "detected_on": "2026-04-01"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-05-23T18:39:40.086866+00:00",
+  "farm_id": 186,
+  "farms_processed": 1,
+  "pairs_trained": 0,
+  "pairs_skipped_sparse": 16,
+  "pairs_fallback": 2,
+  "model_version": "drug-demand-lgbm-20260523T183940Z",
+  "forecasts": [
+    {
+      "farm_id": 186,
+      "drug_canonical": "bupanor_ecf",
+      "forecast_1m": 0.0,
+      "forecast_3m": 0.0,
+      "forecast_6m": 0.0,
+      "forecast_qty_1m": 0.0,
+      "forecast_qty_3m": 0.0,
+      "forecast_qty_6m": 0.0,
+      "recommended_order_qty": 0.0,
+      "order_qty_lower": 0.0,
+      "order_qty_upper": 0.0,
+      "confidence_level": "low",
+      "model_type": "rolling_avg",
+      "mae_cv": 0.0,
+      "rmse_cv": 0.0,
+      "top_features": [],
+      "months_of_history": 3,
+      "last_use_month": "2025-10"
+    },
+    {
+      "farm_id": 186,
+      "drug_canonical": "tetranor",
+      "forecast_1m": 2.0,
+      "forecast_3m": 6.0,
+      "forecast_6m": 12.0,
+      "forecast_qty_1m": 110.0,
+      "forecast_qty_3m": 330.0,
+      "forecast_qty_6m": 660.0,
+      "recommended_order_qty": 235.7,
+      "order_qty_lower": 0.0,
+      "order_qty_upper": 265.2,
+      "confidence_level": "low",
+      "model_type": "rolling_avg",
+      "mae_cv": 0.0,
+      "rmse_cv": 0.0,
+      "top_features": [],
+      "months_of_history": 5,
+      "last_use_month": "2026-05"
+    }
+  ]
+}

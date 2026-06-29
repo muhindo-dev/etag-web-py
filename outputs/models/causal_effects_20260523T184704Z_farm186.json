@@ -1,0 +1,691 @@
+{
+  "generated_at": "2026-05-23T18:47:02.356603+00:00",
+  "farm_id": 186,
+  "months_back": 12,
+  "drug_effects": [
+    {
+      "drug_canonical": "baclean",
+      "farm_id": 186,
+      "n_treated": 4,
+      "n_control": 4012,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 4 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 4 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "bupanor_ecf",
+      "farm_id": 186,
+      "n_treated": 31,
+      "n_control": 3985,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 31 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 31 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "dexamethasone_steroid",
+      "farm_id": 186,
+      "n_treated": 1,
+      "n_control": 4015,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 1 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 1 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "dexanor",
+      "farm_id": 186,
+      "n_treated": 3,
+      "n_control": 4013,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 3 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 3 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "ivermectin",
+      "farm_id": 186,
+      "n_treated": 1,
+      "n_control": 4015,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 1 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 1 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "levafas_diamond_dewormer",
+      "farm_id": 186,
+      "n_treated": 2,
+      "n_control": 4014,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 2 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 2 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "multinor",
+      "farm_id": 186,
+      "n_treated": 3,
+      "n_control": 4013,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 3 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 3 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "norodine",
+      "farm_id": 186,
+      "n_treated": 1,
+      "n_control": 4015,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 1 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 1 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "norotraz_acaricide",
+      "farm_id": 186,
+      "n_treated": 3,
+      "n_control": 4013,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 3 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 3 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "oxy gen 10%",
+      "farm_id": 186,
+      "n_treated": 1,
+      "n_control": 4015,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 1 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 1 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "oxytetracycline",
+      "farm_id": 186,
+      "n_treated": 37,
+      "n_control": 3979,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 37 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 37 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "penicillin_streptomycin",
+      "farm_id": 186,
+      "n_treated": 3,
+      "n_control": 4013,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 3 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 3 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "tetranor",
+      "farm_id": 186,
+      "n_treated": 27,
+      "n_control": 3989,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 27 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 27 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown",
+      "farm_id": 186,
+      "n_treated": 2860,
+      "n_control": 1156,
+      "ate_estimate": 0.07225,
+      "ate_std_err": 0.0139,
+      "ate_95ci_lower": 0.04501,
+      "ate_95ci_upper": 0.09949,
+      "interpretation": "'unknown' is associated with a +7.2% higher 30-day recovery rate (95% CI: +4.5% to +9.9%). Consider prioritising this drug for similar cases.",
+      "cate_subgroups": [
+        {
+          "subgroup": "breed=Ayrshire",
+          "n": 75,
+          "cate": 0.1708,
+          "se": 0.1015
+        },
+        {
+          "subgroup": "age_band=calf_0-1y",
+          "n": 1627,
+          "cate": 0.0986,
+          "se": 0.0212
+        },
+        {
+          "subgroup": "age_band=adult_3-7y",
+          "n": 927,
+          "cate": 0.0902,
+          "se": 0.0286
+        },
+        {
+          "subgroup": "sex=female",
+          "n": 3016,
+          "cate": 0.0738,
+          "se": 0.016
+        },
+        {
+          "subgroup": "breed=Friesian",
+          "n": 3324,
+          "cate": 0.0705,
+          "se": 0.0155
+        },
+        {
+          "subgroup": "breed=Crossbred",
+          "n": 517,
+          "cate": 0.0684,
+          "se": 0.0357
+        },
+        {
+          "subgroup": "sex=male",
+          "n": 1000,
+          "cate": 0.0677,
+          "se": 0.0279
+        },
+        {
+          "subgroup": "age_band=young_1-3y",
+          "n": 548,
+          "cate": 0.0549,
+          "se": 0.0452
+        },
+        {
+          "subgroup": "age_band=mature_7y+",
+          "n": 914,
+          "cate": 0.0175,
+          "se": 0.0269
+        }
+      ],
+      "notes": [],
+      "data_insufficient": false
+    },
+    {
+      "drug_canonical": "unknown_drug_146",
+      "farm_id": 186,
+      "n_treated": 2,
+      "n_control": 4014,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 2 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 2 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown_drug_151",
+      "farm_id": 186,
+      "n_treated": 7,
+      "n_control": 4009,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 7 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 7 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown_drug_158",
+      "farm_id": 186,
+      "n_treated": 1,
+      "n_control": 4015,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 1 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 1 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown_drug_160",
+      "farm_id": 186,
+      "n_treated": 4,
+      "n_control": 4012,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 4 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 4 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown_drug_164",
+      "farm_id": 186,
+      "n_treated": 263,
+      "n_control": 3753,
+      "ate_estimate": -0.16277,
+      "ate_std_err": 0.01487,
+      "ate_95ci_lower": -0.19191,
+      "ate_95ci_upper": -0.13363,
+      "interpretation": "'unknown_drug_164' is associated with a -16.3% lower 30-day recovery rate. This may reflect confounding (sicker animals receive this drug). Interpret with caution.",
+      "cate_subgroups": [
+        {
+          "subgroup": "breed=Ayrshire",
+          "n": 75,
+          "cate": -0.2156,
+          "se": 0.1684
+        },
+        {
+          "subgroup": "age_band=adult_3-7y",
+          "n": 927,
+          "cate": -0.2131,
+          "se": 0.0375
+        },
+        {
+          "subgroup": "sex=male",
+          "n": 1000,
+          "cate": -0.1925,
+          "se": 0.0316
+        },
+        {
+          "subgroup": "age_band=calf_0-1y",
+          "n": 1627,
+          "cate": -0.1803,
+          "se": 0.0222
+        },
+        {
+          "subgroup": "breed=Crossbred",
+          "n": 517,
+          "cate": -0.1693,
+          "se": 0.0428
+        },
+        {
+          "subgroup": "breed=Friesian",
+          "n": 3324,
+          "cate": -0.1629,
+          "se": 0.0162
+        },
+        {
+          "subgroup": "sex=female",
+          "n": 3016,
+          "cate": -0.1529,
+          "se": 0.0168
+        },
+        {
+          "subgroup": "age_band=mature_7y+",
+          "n": 914,
+          "cate": -0.1247,
+          "se": 0.0287
+        },
+        {
+          "subgroup": "age_band=young_1-3y",
+          "n": 548,
+          "cate": -0.0891,
+          "se": 0.0346
+        }
+      ],
+      "notes": [],
+      "data_insufficient": false
+    },
+    {
+      "drug_canonical": "unknown_drug_167",
+      "farm_id": 186,
+      "n_treated": 12,
+      "n_control": 4004,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 12 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 12 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown_drug_168",
+      "farm_id": 186,
+      "n_treated": 4,
+      "n_control": 4012,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 4 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 4 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown_drug_169",
+      "farm_id": 186,
+      "n_treated": 124,
+      "n_control": 3892,
+      "ate_estimate": -0.10324,
+      "ate_std_err": 0.01348,
+      "ate_95ci_lower": -0.12965,
+      "ate_95ci_upper": -0.07683,
+      "interpretation": "'unknown_drug_169' is associated with a -10.3% lower 30-day recovery rate. This may reflect confounding (sicker animals receive this drug). Interpret with caution.",
+      "cate_subgroups": [
+        {
+          "subgroup": "sex=male",
+          "n": 1000,
+          "cate": -0.1409,
+          "se": 0.031
+        },
+        {
+          "subgroup": "age_band=calf_0-1y",
+          "n": 1627,
+          "cate": -0.1284,
+          "se": 0.0222
+        },
+        {
+          "subgroup": "age_band=adult_3-7y",
+          "n": 927,
+          "cate": -0.1125,
+          "se": 0.0305
+        },
+        {
+          "subgroup": "breed=Friesian",
+          "n": 3324,
+          "cate": -0.104,
+          "se": 0.0149
+        },
+        {
+          "subgroup": "breed=Crossbred",
+          "n": 517,
+          "cate": -0.1004,
+          "se": 0.0371
+        },
+        {
+          "subgroup": "sex=female",
+          "n": 3016,
+          "cate": -0.0908,
+          "se": 0.0147
+        },
+        {
+          "subgroup": "breed=Ayrshire",
+          "n": 75,
+          "cate": -0.09,
+          "se": 0.1219
+        },
+        {
+          "subgroup": "age_band=mature_7y+",
+          "n": 914,
+          "cate": -0.0816,
+          "se": 0.0265
+        },
+        {
+          "subgroup": "age_band=young_1-3y",
+          "n": 548,
+          "cate": -0.0489,
+          "se": 0.0279
+        }
+      ],
+      "notes": [],
+      "data_insufficient": false
+    },
+    {
+      "drug_canonical": "unknown_drug_170",
+      "farm_id": 186,
+      "n_treated": 2,
+      "n_control": 4014,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 2 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 2 treated (need 50)"
+      ],
+      "data_insufficient": true
+    },
+    {
+      "drug_canonical": "unknown_drug_171",
+      "farm_id": 186,
+      "n_treated": 358,
+      "n_control": 3658,
+      "ate_estimate": -0.22968,
+      "ate_std_err": 0.01712,
+      "ate_95ci_lower": -0.26323,
+      "ate_95ci_upper": -0.19613,
+      "interpretation": "'unknown_drug_171' is associated with a -23.0% lower 30-day recovery rate. This may reflect confounding (sicker animals receive this drug). Interpret with caution.",
+      "cate_subgroups": [
+        {
+          "subgroup": "age_band=young_1-3y",
+          "n": 548,
+          "cate": -0.3326,
+          "se": 0.0561
+        },
+        {
+          "subgroup": "age_band=adult_3-7y",
+          "n": 927,
+          "cate": -0.2752,
+          "se": 0.0341
+        },
+        {
+          "subgroup": "breed=Crossbred",
+          "n": 517,
+          "cate": -0.2683,
+          "se": 0.0525
+        },
+        {
+          "subgroup": "sex=female",
+          "n": 3016,
+          "cate": -0.2427,
+          "se": 0.0205
+        },
+        {
+          "subgroup": "breed=Friesian",
+          "n": 3324,
+          "cate": -0.2258,
+          "se": 0.0188
+        },
+        {
+          "subgroup": "age_band=calf_0-1y",
+          "n": 1627,
+          "cate": -0.2063,
+          "se": 0.0249
+        },
+        {
+          "subgroup": "sex=male",
+          "n": 1000,
+          "cate": -0.1906,
+          "se": 0.03
+        },
+        {
+          "subgroup": "age_band=mature_7y+",
+          "n": 914,
+          "cate": -0.1635,
+          "se": 0.0368
+        },
+        {
+          "subgroup": "breed=Ayrshire",
+          "n": 75,
+          "cate": -0.1277,
+          "se": 0.0804
+        }
+      ],
+      "notes": [],
+      "data_insufficient": false
+    },
+    {
+      "drug_canonical": "unknown_drug_175",
+      "farm_id": 186,
+      "n_treated": 260,
+      "n_control": 3756,
+      "ate_estimate": 0.37175,
+      "ate_std_err": 0.02693,
+      "ate_95ci_lower": 0.31897,
+      "ate_95ci_upper": 0.42452,
+      "interpretation": "'unknown_drug_175' is associated with a +37.2% higher 30-day recovery rate (95% CI: +31.9% to +42.5%). Consider prioritising this drug for similar cases.",
+      "cate_subgroups": [
+        {
+          "subgroup": "age_band=calf_0-1y",
+          "n": 1627,
+          "cate": 0.4385,
+          "se": 0.0504
+        },
+        {
+          "subgroup": "sex=male",
+          "n": 1000,
+          "cate": 0.4373,
+          "se": 0.0614
+        },
+        {
+          "subgroup": "age_band=young_1-3y",
+          "n": 548,
+          "cate": 0.4339,
+          "se": 0.0686
+        },
+        {
+          "subgroup": "breed=Friesian",
+          "n": 3324,
+          "cate": 0.3929,
+          "se": 0.031
+        },
+        {
+          "subgroup": "age_band=adult_3-7y",
+          "n": 927,
+          "cate": 0.3601,
+          "se": 0.0501
+        },
+        {
+          "subgroup": "sex=female",
+          "n": 3016,
+          "cate": 0.35,
+          "se": 0.0295
+        },
+        {
+          "subgroup": "breed=Crossbred",
+          "n": 517,
+          "cate": 0.283,
+          "se": 0.0547
+        },
+        {
+          "subgroup": "age_band=mature_7y+",
+          "n": 914,
+          "cate": 0.2274,
+          "se": 0.0405
+        },
+        {
+          "subgroup": "breed=Ayrshire",
+          "n": 75,
+          "cate": 0.1755,
+          "se": 0.0666
+        }
+      ],
+      "notes": [],
+      "data_insufficient": false
+    },
+    {
+      "drug_canonical": "vitamin_supplement",
+      "farm_id": 186,
+      "n_treated": 2,
+      "n_control": 4014,
+      "ate_estimate": NaN,
+      "ate_std_err": NaN,
+      "ate_95ci_lower": NaN,
+      "ate_95ci_upper": NaN,
+      "interpretation": "Insufficient data for causal estimation: only 2 treated (need 50). Accumulate more treatment history before relying on this estimate.",
+      "cate_subgroups": [],
+      "notes": [
+        "only 2 treated (need 50)"
+      ],
+      "data_insufficient": true
+    }
+  ],
+  "n_drugs_analyzed": 5,
+  "n_drugs_skipped": 21,
+  "notes": []
+}

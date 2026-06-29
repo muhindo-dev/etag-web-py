@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-05-23T12:36:24.227541+00:00",
+  "farm_id": 186,
+  "farms_processed": 1,
+  "pairs_trained": 2,
+  "pairs_skipped_sparse": 14,
+  "pairs_fallback": 2,
+  "model_version": "drug-demand-lgbm-20260523T123624Z",
+  "forecasts": [
+    {
+      "farm_id": 186,
+      "drug_canonical": "bupanor_ecf",
+      "forecast_1m": 0.0,
+      "forecast_3m": 0.0,
+      "forecast_6m": 0.0,
+      "forecast_qty_1m": 0.0,
+      "forecast_qty_3m": 0.0,
+      "forecast_qty_6m": 0.0,
+      "recommended_order_qty": 0.0,
+      "order_qty_lower": 0.0,
+      "order_qty_upper": 0.0,
+      "confidence_level": "low",
+      "model_type": "rolling_avg",
+      "mae_cv": 0.0,
+      "rmse_cv": 0.0,
+      "top_features": [],
+      "months_of_history": 3,
+      "last_use_month": "2025-10"
+    },
+    {
+      "farm_id": 186,
+      "drug_canonical": "oxytetracycline",
+      "forecast_1m": 0.0,
+      "forecast_3m": 1.29,
+      "forecast_6m": 2.48,
+      "forecast_qty_1m": 0.0,
+      "forecast_qty_3m": 56.74,
+      "forecast_qty_6m": 79.86,
+      "recommended_order_qty": 89.8,
+      "order_qty_lower": 0.0,
+      "order_qty_upper": 110.9,
+      "confidence_level": "medium",
+      "model_type": "lgbm",
+      "mae_cv": 2.5591,
+      "rmse_cv": 3.852,
+      "top_features": [
+        {
+          "feature": "disease_events",
+          "importance": 176.0
+        },
+        {
+          "feature": "months_since_start",
+          "importance": 152.0
+        },
+        {
+          "feature": "months_since_last_use",
+          "importance": 90.0
+        },
+        {
+          "feature": "month_cos",
+          "importance": 75.0
+        },
+        {
+          "feature": "month_sin",
+          "importance": 66.0
+        }
+      ],
+      "months_of_history": 6,
+      "last_use_month": "2026-04"
+    },
+    {
+      "farm_id": 186,
+      "drug_canonical": "tetranor",
+      "forecast_1m": 2.0,
+      "forecast_3m": 6.0,
+      "forecast_6m": 12.0,
+      "forecast_qty_1m": 110.0,
+      "forecast_qty_3m": 330.0,
+      "forecast_qty_6m": 660.0,
+      "recommended_order_qty": 235.7,
+      "order_qty_lower": 0.0,
+      "order_qty_upper": 265.2,
+      "confidence_level": "low",
+      "model_type": "rolling_avg",
+      "mae_cv": 0.0,
+      "rmse_cv": 0.0,
+      "top_features": [],
+      "months_of_history": 5,
+      "last_use_month": "2026-05"
+    },
+    {
+      "farm_id": 186,
+      "drug_canonical": "unknown",
+      "forecast_1m": 184.66,
+      "forecast_3m": 123.68,
+      "forecast_6m": 322.83,
+      "forecast_qty_1m": 184.66,
+      "forecast_qty_3m": 123.68,
+      "forecast_qty_6m": 322.83,
+      "recommended_order_qty": 354.3,
+      "order_qty_lower": 0.0,
+      "order_qty_upper": 394.1,
+      "confidence_level": "high",
+      "model_type": "lgbm",
+      "mae_cv": 161.9016,
+      "rmse_cv": 205.8616,
+      "top_features": [
+        {
+          "feature": "disease_events",
+          "importance": 237.0
+        },
+        {
+          "feature": "treatment_count_lag_2m",
+          "importance": 125.0
+        },
+        {
+          "feature": "month_sin",
+          "importance": 85.0
+        },
+        {
+          "feature": "treatment_count_lag_6m",
+          "importance": 68.0
+        },
+        {
+          "feature": "treatment_count_roll_std_3m",
+          "importance": 60.0
+        }
+      ],
+      "months_of_history": 29,
+      "last_use_month": "2026-05"
+    }
+  ]
+}

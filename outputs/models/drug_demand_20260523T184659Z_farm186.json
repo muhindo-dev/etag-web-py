@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-05-23T18:46:59.934402+00:00",
+  "farm_id": 186,
+  "farms_processed": 1,
+  "pairs_trained": 0,
+  "pairs_skipped_sparse": 7,
+  "pairs_fallback": 1,
+  "model_version": "drug-demand-lgbm-20260523T184659Z",
+  "forecasts": [
+    {
+      "farm_id": 186,
+      "drug_canonical": "oxytetracycline",
+      "forecast_1m": 1.6666666666666667,
+      "forecast_3m": 5.0,
+      "forecast_6m": 10.0,
+      "forecast_qty_1m": 50.0,
+      "forecast_qty_3m": 150.0,
+      "forecast_qty_6m": 300.0,
+      "recommended_order_qty": 139.8,
+      "order_qty_lower": 0.0,
+      "order_qty_upper": 160.9,
+      "confidence_level": "low",
+      "model_type": "rolling_avg",
+      "mae_cv": 0.0,
+      "rmse_cv": 0.0,
+      "top_features": [],
+      "months_of_history": 4,
+      "last_use_month": "2026-04"
+    }
+  ]
+}
